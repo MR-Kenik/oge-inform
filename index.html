@@ -1,0 +1,1360 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>ОГЭ Информатика · Практика 14–16</title>
+<style>
+:root{--ink:#172938;--muted:#526773;--paper:#f0f5f2;--white:#fff;--line:#d5e0dc;--green:#006451;--mint:#dff4e8;--gold:#ffdf88;--red:#992b31;--radius:18px}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 system-ui,-apple-system,'Segoe UI',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:var(--green)}:focus-visible{outline:3px solid #276bea;outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed}.frame{width:min(1200px,100% - 36px);margin:auto}.mast{background:#102e34;color:white;padding:18px 0 52px;background-image:radial-gradient(ellipse at 82% 10%,#14685c 0,transparent 58%)}.top,.hero,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top,.hero{justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.logo{background:var(--gold);display:grid;place-items:center;color:#142d32;width:41px;height:41px;border-radius:12px;font-weight:900}.tag,.eyebrow{font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.tag{color:#bcf4df}.hero{padding-top:27px}.hero h1{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.04;letter-spacing:-.043em;margin:8px 0 10px}.hero p{color:#e0efed;margin:0;max-width:660px}.meterbox{min-width:190px;background:#ffffff14;border:1px solid #ffffff40;border-radius:15px;padding:12px 16px}.meterbox strong{font-size:1.4rem}progress{width:100%;height:8px;display:block;margin:8px 0 4px;accent-color:#6cdfaf}.hint-small{font-size:.84rem;color:var(--muted)}.mast .hint-small{color:#c4e3de}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-28px 0 20px}.tab{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;min-height:72px;color:var(--ink);font-weight:750;text-align:left;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px #16312e09}.tab span{flex:0 0 34px;background:#eef3f1;text-align:center;padding:5px;border-radius:10px}.tab[aria-selected=true]{border:2px solid var(--green);padding:11px;background:var(--mint)}.tab[aria-selected=true] span{background:var(--green);color:white}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}.box{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 4px 18px #16312e08}.sidebar{align-self:start}.sidebar summary{font-weight:800;cursor:pointer}.sidebar .hint-small{margin:4px 0 12px}.variants{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.variant{min-width:0;height:37px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font-weight:700}.variant.done{background:var(--mint);color:var(--green)}.variant[aria-current=true]{border:2px solid var(--green)}.work h2{margin:2px 0 12px;font-size:clamp(1.35rem,3.3vw,2.1rem);line-height:1.18}.eyebrow{color:var(--green)}.work p{margin:8px 0 12px}.actions{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}.btn,button:not(.variant):not(.tab){border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:8px 12px;font-weight:650}.btn.primary,button.primary{background:var(--green)!important;color:white!important;border-color:var(--green)!important}.mast .btn{background:transparent!important;color:white!important;border-color:#ffffff64!important}.feedback{padding:10px 12px;border-radius:10px;margin-top:13px;background:#fff2df;white-space:pre-wrap;overflow-wrap:anywhere}.feedback.good{background:var(--mint);color:#075844}.feedback.bad{background:#fff1f0;color:#7e2630}.feedback:empty{display:none}.reveal{margin-top:12px;border-left:3px solid #81b9a2;padding:8px 12px;background:#f3f8f6;white-space:pre-wrap;overflow-wrap:anywhere}.reveal[hidden]{display:none}pre{white-space:pre-wrap;background:#f2f6f5;padding:12px;border-radius:10px;overflow:auto}code,textarea{font-family:ui-monospace,Consolas,monospace}textarea{width:100%;min-height:210px;line-height:1.5;resize:vertical;tab-size:4}input,textarea,select{border:1px solid #acbfb8;border-radius:9px;padding:8px 9px;background:#fbfefd;color:var(--ink);max-width:100%}input[type=number]{width:100%}label{display:block;font-weight:650}.grid2,.grid3{display:grid;gap:12px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.tablewrap{overflow:auto;max-height:270px;border:1px solid var(--line);border-radius:10px;margin:12px 0}.tablewrap table{width:100%;border-collapse:collapse;min-width:440px;font-size:.92rem}.tablewrap td,.tablewrap th{padding:6px 11px;text-align:left;border-bottom:1px solid #e8efeb}.tablewrap th{background:#e5f1ec;position:sticky;top:0}.tablewrap tbody tr:nth-child(even){background:#f5f8f6}.chart{max-width:100%;background:#f5f9f7;border-radius:12px;margin:12px 0}.chart svg,.work svg{max-width:100%;height:auto}.foot{padding:20px 0 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9rem}.foot button{font-size:.88rem}.details{margin:12px 0}.details summary{cursor:pointer;color:var(--green);font-weight:750}.exercise p{overflow-wrap:anywhere}dialog{border:1px solid var(--line);border-radius:16px;padding:22px;max-width:min(94vw,480px)}dialog::backdrop{background:#11312f88}.linkbtn{text-decoration:none;display:inline-block}small{line-height:1.4}
+@media(max-width:740px){.frame{width:calc(100% - 22px)}.layout,.grid2{grid-template-columns:1fr}.sidebar{padding:13px}.variants{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.variant{padding:0}.tab{font-size:.84rem;min-height:62px;padding:7px;gap:5px}.tab[aria-selected=true]{padding:6px}.tab span{flex-basis:26px}.hero{gap:16px}.meterbox{width:100%}.box{padding:14px}.grid3{gap:6px}.mast{padding-bottom:46px}.top .btn{font-size:.87rem}}@media(max-width:560px){.tab{display:block;overflow-wrap:anywhere}.tab span{display:inline-block;margin-bottom:3px;width:28px}.variants{grid-template-columns:repeat(6,1fr)}}@media(prefers-reduced-motion:no-preference){.btn,.variant,.tab{transition:background .15s,border-color .15s}}
+/* MODULE_STYLES */
+#lesson{margin:0 0 1.4rem}#lesson>details{border:1px solid #aacdc3;background:#f2f8f6;padding:14px;border-radius:12px}#lesson summary{cursor:pointer;font-weight:700;color:#005d50}#lesson details details{border-top:1px solid #cfe2dc;padding:.65rem 0}#lesson pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-radius:8px;padding:.7rem}#lesson fieldset{min-width:0;margin:.65rem 0;border:1px solid #aacdc3;border-radius:8px}#lesson legend{font-weight:700}#practiceLabel{scroll-margin:20px}.robot-case{font-weight:700;color:#005d50;margin-bottom:0}
+#lesson .term{display:inline;padding:0 .12em;margin:0;min-height:0;min-width:0;background:#e6f4f0;border:0;border-bottom:1px dashed #137567;border-radius:3px;color:#06584d;font:inherit;white-space:nowrap;box-shadow:none}#lesson .term[aria-pressed=true]{background:#ffe5a0;color:#3e2800;border-bottom:2px solid #92520b}#lesson .term-note{font-size:.92em;margin:.4rem 0;color:#174e45}#lesson .term:focus-visible{outline:2px solid #156eaa;outline-offset:1px}
+.x-paper{line-height:1.55}.x-paper ol{padding-left:1.45rem}.x-paper li{margin:.65rem 0}.x-preview{overflow:auto;margin:.85rem 0}.x-preview table{border-collapse:collapse;min-width:0;width:auto;margin:auto;color:#121212}.x-preview th,.x-preview td{border:1px solid #676767;padding:.28rem .65rem;background:#fff;white-space:nowrap}.x-preview th{background:#e9e9e9;text-align:center}.work,.exercise,.x-book,.x-grid-wrap{min-width:0;max-width:100%}@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}}.x-book{border:1px solid #7f9d8c;margin-top:1rem;background:#fff;color:#152019;border-radius:8px;overflow:hidden;font:14px/1.35 "Segoe UI",sans-serif}.x-caption,.x-ribbon,.x-tools,.x-form,.x-footer{display:flex;align-items:center;gap:.45rem;padding:.45rem .65rem;flex-wrap:wrap}.x-caption{background:#107c41;color:#fff;justify-content:space-between}.x-ribbon,.x-tools,.x-form,.x-footer{background:#f3f5f4;border-bottom:1px solid #c8d6ce}.x-ribbon button,.x-book button{min-height:30px;padding:4px 8px;border-radius:4px}.x-ribbon button[aria-pressed=true]{color:#056530;border-bottom:3px solid #107c41;background:#fff}.x-form{flex-wrap:nowrap}.x-form input,.x-charttools input,.x-charttools select{min-width:0;padding:4px 6px;border-radius:3px}.x-form #x-name{width:7.3rem;flex:none}.x-form #x-formula{flex:1}.x-charttools:not([hidden]){display:flex;flex-wrap:wrap;gap:.55rem;align-items:end;padding:.55rem;background:#f4faf6}.x-charttools label{width:10rem}.x-grid-wrap{height:clamp(340px,51vh,505px);overflow:auto;position:relative;overscroll-behavior:contain}.x-grid{border-collapse:separate;border-spacing:0;min-width:1270px;width:max-content;font-family:Calibri,"Segoe UI",sans-serif;font-size:14px;table-layout:fixed}.x-grid th,.x-grid td{padding:0 6px;border:0;border-bottom:1px solid #d5dad6;border-right:1px solid #d5dad6;height:25px;box-sizing:border-box;min-width:92px;text-align:left;white-space:nowrap}.x-grid thead th{position:sticky;top:0;z-index:5;text-align:center;background:#eef0ef;color:#303530}.x-grid th:first-child{position:sticky;left:0;min-width:39px;background:#eef0ef;text-align:right;z-index:4}.x-grid thead th:first-child{z-index:6}.x-grid td{position:relative;cursor:cell;background:#fff}.x-grid td span{display:block;max-width:142px;overflow:hidden;text-overflow:ellipsis}.x-grid tbody td:nth-child(3),.x-grid tbody td:nth-child(4){min-width:138px}.x-grid .x-selected{background:#e1f1e7}.x-grid .x-active{outline:2px solid #107c41;outline-offset:-2px}.x-chart{position:absolute;left:0;top:0;width:310px;min-height:125px;background:#fff;border:1px solid #aeb8b2;z-index:3;box-shadow:0 4px 16px #163c2533;cursor:default}.x-chart svg{display:block;width:100%}.x-footer b{color:#107c41}.x-footer{min-height:32px}.x14-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .75rem}.x14-lesson .details{margin:.6rem 0}.x14-lesson p{line-height:1.55}.x14-lesson pre{white-space:pre-wrap;overflow-wrap:anywhere}.x14-lesson h2{margin-bottom:.3rem}@media(max-width:520px){.x-form #x-name{width:4.7rem}.x-caption span{font-size:.77rem}.x-grid-wrap{height:390px}}
+.r15-figures{display:flex;flex-wrap:wrap;gap:14px}.r15-figures figure{margin:0;max-width:100%}.r15-figures figcaption{font-size:.875rem}.r-lab-title{margin:.65rem 0}.actions button[aria-pressed=true]{background:#e2f3ed;color:#085544}
+[hidden]{display:none!important}
+.home-frame{width:min(1080px,100% - 48px);margin-inline:auto}
+.home-shell{color:#152f2b;background:linear-gradient(155deg,#e1f3eb 0,#f6f7ed 48%,#f0f5f2 78%);padding:56px 0 42px;border-bottom:1px solid #d5e0dc}
+.home-intro{display:grid;grid-template-columns:1fr minmax(290px,32%);gap:clamp(22px,6vw,88px);align-items:center}
+.home-kicker{display:flex;align-items:center;gap:8px;font-size:.81rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#285d50}
+.home-kicker::before{content:'';width:8px;height:8px;border-radius:50%;background:#297c5a}
+.home-intro h1{font-size:clamp(2.35rem,5.25vw,4.4rem);line-height:1.04;letter-spacing:-.055em;font-weight:850;margin:.19em 0 .22em;max-width:12ch}
+.home-lead{margin:0;max-width:43ch;color:#37594f;font-size:clamp(1rem,2vw,1.15rem)}
+.home-actions{display:flex;gap:10px;flex-wrap:wrap;margin:23px 0 0}
+#oge-home .home-actions button,#home-back{min-height:44px;padding:10px 16px}
+#oge-home .home-actions button:hover,.home-card:hover{box-shadow:0 5px 16px #173a2d16}
+.resume-line{margin:8px 0 0;font-weight:650;font-size:.92rem;color:#315d50}
+.home-guide{background:#153a34;color:#fcfffd;border-radius:21px;padding:22px 24px;box-shadow:0 8px 24px #12362b18}
+.home-guide h2{margin:0 0 13px;font-size:1.09rem;color:#fff}
+.home-guide ol{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:10px}
+.home-guide li{display:flex;gap:10px;align-items:center;counter-increment:step;color:#e3f2eb;font-size:.91rem}
+.home-guide li::before{content:counter(step);flex:0 0 24px;height:24px;display:grid;place-items:center;background:#e2f4e8;color:#255744;border-radius:50%;font-weight:800;font-size:.8rem}
+.home-topics{padding:27px 0 12px}
+.home-topics h2{margin:0 0 13px;font-size:1.43rem;letter-spacing:-.02em}
+.home-grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-card{min-width:0;display:grid;align-content:start;grid-template-rows:auto auto 1fr auto;gap:8px;background:#fff;border:1px solid #d5e0dc;border-radius:17px;padding:18px}
+.home-number{justify-self:start;display:inline-grid;place-items:center;min-width:33px;height:32px;border-radius:9px;background:#e3f3e8;color:#205544;font-weight:800}
+.home-card:nth-child(2) .home-number{background:#f9edcf;color:#69490c}
+.home-card:nth-child(3) .home-number{background:#e8ecf9;color:#344a85}
+.home-card h3{margin:0;color:#163833;font-size:1.16rem;line-height:1.24}
+.home-card p{color:#426259;margin:0;font-size:.95rem}
+#oge-home .home-card button{justify-self:start;margin-top:3px;min-height:44px;background:#f5fbf7;color:#235344}
+.home-note{padding:0 0 18px;font-size:.89rem;color:#48655b}
+.home-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mast.home-mast{padding:14px 0;background:#133a34}
+.mast .home-brand{font-weight:800}
+.foot{padding-top:12px}
+@media(max-width:720px){.home-intro{grid-template-columns:1fr;gap:21px}.home-guide{width:100%}.home-frame{width:calc(100% - 30px)}.home-shell{padding:30px 0 26px}.home-grid{grid-template-columns:1fr}.home-card{padding:15px;gap:6px;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto auto}.home-number{grid-row:1/4}.home-card h3,.home-card p,.home-card button{grid-column:2}.home-topics{padding-top:22px}}
+@media(max-width:400px){#oge-home .home-actions button{width:100%;text-align:left}.home-note{padding-bottom:10px}.home-intro h1{font-size:2.55rem}}
+.guide14-mode .layout{grid-template-columns:minmax(0,1fr)}
+.guide14-mode .sidebar,.guide14-mode .work>.actions{display:none}
+.guide14-mode .work{width:min(100%,850px);margin-inline:auto}
+.guide14-mode #lesson{margin-bottom:0}
+.guide14-mode .mast{padding-bottom:44px}
+.guide14-mode #study-hero{display:none}
+.guide14-mode #study{padding-top:0}
+.guide14-mode #study .tabs{margin:-28px 0 14px}
+.g14{margin-top:14px;min-width:0}
+.g14-head{display:flex;align-items:center;justify-content:space-between;gap:7px 14px;flex-wrap:wrap}
+.g14-head h2{flex-basis:100%}
+.g14-kicker{font-size:.84rem;font-weight:800;letter-spacing:.055em;color:#29634f;text-transform:uppercase}
+.g14-progress{display:flex;gap:5px;width:min(144px,100%);height:7px}
+.g14-progress span{width:25%;background:#dfebe2;border-radius:20px}
+.g14-progress .has-step{background:#08775a}
+.g14-sheet{background:#f1f8f3;border:1px solid #c1d9cb;border-radius:14px;padding:11px 12px;min-width:0}
+.g14-sheet p,.g14-feedback p{margin:0}
+.g14-formbar{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:6px;margin-bottom:8px;color:#294a3d;font-size:.92rem}
+.g14-formbar output{min-width:43px;background:white;padding:5px 9px;border:1px solid #aebfb4;border-radius:5px;color:#183d2d}
+.g14-formbar span:last-child{padding:5px 7px;background:white;border:1px solid #d5e0dc;border-radius:5px}
+.g14-addresses{border-collapse:collapse;table-layout:fixed;width:100%;text-align:center}
+.g14-addresses th,.g14-addresses td{border:1px solid #c2d6c9}
+.g14-addresses th{background:#e2eee5;font-size:.89rem}
+.g14-addresses th:first-child{width:30px}
+#lesson .g14-addresses button{border:0;border-radius:0;width:100%;min-height:44px;padding:4px;background:#fff;color:#254639}
+#lesson .g14-addresses button[aria-pressed=true]{background:#e0f6e8;box-shadow:inset 0 0 0 2px #007658}
+.g14-rows{display:grid;gap:5px;margin:6px 0 10px}
+.g14-row-header,.g14-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.3fr) 44px;align-items:center;gap:6px;text-align:left}
+.g14-row-header{padding:0 10px;color:#315d50;font-weight:750;font-size:.84rem}
+#lesson .g14-row{min-height:42px;width:100%;padding:7px 9px;font-size:.93rem}
+#lesson .g14-row[aria-pressed=true],#lesson .g14-choice[aria-pressed=true]{background:#dff5e8;border-color:#35896a;color:#173c2c}
+.g14-row span:nth-child(3){overflow-wrap:anywhere}
+.g14-choices{display:flex;gap:7px 10px;flex-wrap:wrap;margin:8px 0}
+#lesson .g14-choice,#lesson .g14-controls button{min-height:44px}
+.g14-feedback{background:#eaf3f8;border-radius:10px;padding:10px 12px;margin:9px 0;color:#224656;min-height:43px}
+.g14-feedback.good{background:#e0f5e8;color:#07523a}.g14-feedback.bad{background:#fff1df;color:#643914}
+.g14-code{padding:9px 10px;background:#f1f8f3;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
+.g14-code code{font-size:.87rem}
+.g14-term-note{color:#254d40;font-size:.88rem;margin:5px 0!important}
+.g14-controls{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.g14-pie{display:flex;align-items:center;gap:12px;padding:8px 0}
+.g14-pie span{width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:conic-gradient(#2c8669 0 40%,#3571a4 40% 80%,#ffc760 80%)}
+.g14-pie ul{margin:0;padding-left:17px;font-size:.89rem}
+@media(max-width:430px){.g14-sheet{padding-inline:7px}.g14-row-header,.g14-row{gap:4px}.g14-row-header{padding-inline:7px}.g14-controls button.primary{flex:1;min-width:145px}.g14-control-group{display:flex;gap:7px;flex-wrap:wrap}}
+.g14 button{-webkit-tap-highlight-color:transparent}
+@media(max-width:560px){.guide14-mode .tab{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center}.guide14-mode .tab span{flex-basis:auto;margin:0}}
+body:has(#lesson>.guided15[open]) #study-hero,
+body:has(#lesson>.guided15[open]) #study .sidebar,
+body:has(#lesson>.guided15[open]) #panel>:not(#lesson){display:none}
+body:has(#lesson>.guided15[open]) .layout{grid-template-columns:minmax(0,1fr)}
+body:has(#lesson>.guided15[open]) .work{width:min(100%,850px);margin-inline:auto}
+#lesson>.guided15[open]{border:0;background:transparent;padding:0}
+#lesson>.guided15[open]>summary{margin-bottom:10px}
+#lesson>.guided15[open] .g15{padding-bottom:2px}
+.g15-boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:9px 0}
+.g15-board{background:#edf6f1;border:1px solid #bfd7cc;border-radius:12px;padding:10px;color:#245241;min-width:0}
+.g15-board strong{display:block;font-size:.92rem;margin-bottom:6px}
+.g15-field{display:inline-flex;max-width:100%;border:2px solid #385347;background:#fff}
+.g15-cell{width:clamp(35px,10vw,52px);height:46px;display:grid;place-items:center;position:relative;border-right:1px solid #aebfb5;padding-inline:3px}
+.g15-cell:last-child{border-right:0}
+.g15-cell.g15-painted{background:#9ee3bb}
+.g15-cell.g15-goal:not(.g15-painted){background:#f9f1d4}
+.g15-cell b{color:#3943a2;font-size:1.55rem;line-height:1}
+.g15-cell small{position:absolute;bottom:1px;left:4px;font-size:.62rem;color:#39594a}
+.g15-cell i{position:absolute;bottom:0;right:4px;font-size:.72rem;color:#1c422e;font-style:normal;font-weight:800}
+.g15-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.g15-buttons button,.g15 button{min-height:44px;-webkit-tap-highlight-color:transparent}
+#lesson .g15-editor{min-height:155px;margin-top:3px}
+#lesson .g15-pre{margin:8px 0;background:#eaf3ed;line-height:1.45}
+.g15-line{color:#783923;background:#fff2de;border-radius:8px;padding:6px 9px;overflow-wrap:anywhere}
+.g15-nav{margin:7px 0 15px}
+.g15-nav button{min-height:44px}
+@media(max-width:560px){
+ body:has(#lesson>.guided15[open]) .tab{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center}
+ body:has(#lesson>.guided15[open]) .tab span{flex-basis:auto;margin:0}
+}
+.g16-progress span{width:25%}
+.g16-meter{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+.g16-meter strong{padding:6px 9px;border-radius:8px;background:#dff1e7;color:#23593f;font:700 .94rem ui-monospace,Consolas,monospace}
+.g16-trace{border-collapse:collapse;width:100%;margin:7px 0;text-align:left}
+.g16-trace th,.g16-trace td{border-bottom:1px solid #d5e0dc;padding:7px 9px}
+.g16-trace th{background:#e2eee7;font-size:.88rem}
+.g16-trace tbody tr:last-child{background:#f3f8f6}
+.g16-example{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.g16-example span{background:#edf5ee;border-radius:8px;padding:7px 10px;display:grid;gap:4px;min-width:105px}
+.g16-example{align-items:flex-start}
+.g16-input{display:grid;line-height:1.28}
+.g16-input b{color:#145944;border-bottom:1px solid #bcdbca;margin-bottom:3px}
+#lesson #g16-editor{min-height:188px}
+.g16-io{padding:10px 12px;border:1px solid #bfd7cc;border-radius:12px;background:#f0f8f3}
+.g16-io label{display:grid;grid-template-columns:minmax(0,1fr) min(41%,140px);align-items:center;gap:8px;margin:5px 0}
+.g16-io input{width:100%;min-height:44px}
+.g16-io ol{margin:8px 0;padding-left:22px}
+.g16-io ol:empty{display:none}
+.g16-io li{padding:4px 0;overflow-wrap:anywhere}
+.g16-io li code,.g16-io li span{display:block}
+.g16-io li code{font-size:.89rem;font-weight:650;color:#0d5d42}
+.g16-io li span,.g16-compare p{font-size:.9rem}
+.g16-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.g16-compare-grid>div{min-width:0}
+.g16-io-math #g16-math{overflow-wrap:anywhere;font-weight:650}
+@media(max-width:615px){.g16-compare-grid{grid-template-columns:minmax(0,1fr)}}
+.g16-compare summary{-webkit-tap-highlight-color:transparent}
+.g16-compare{border:1px solid #c5dace;border-radius:10px;padding:8px 10px;background:#f8fbf8}
+#lesson .g16-compare details{border:0}
+#attempt-result{scroll-margin:20px}
+#correction-code{margin:8px 0;padding:8px 10px;background:#fff2df;color:#672f12;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#correction-jump{margin:8px 0 0;min-height:44px;background:#e8f4ec;color:#174e3d}
+#reveal{scroll-margin:14px;min-width:0}
+.correction-actions{display:flex;gap:8px;flex-wrap:wrap}
+#correction-hint{margin:8px 0 0;min-height:44px}
+.correction-actions button{-webkit-tap-highlight-color:transparent}
+</style></head><body>
+<header class="mast home-mast"><div class="frame"><div class="top"><div class="brand"><div class="logo">ОГЭ</div>Информатика</div><div class="home-bar"><button type="button" id="home-back" class="btn" hidden>На главную</button><button type="button" id="export" class="btn">Мои результаты</button></div></div><div class="hero" id="study-hero" hidden><div><div class="tag">Практическая часть</div><h1>Задания 14–16</h1><p>Работай с таблицами, программируй Робота и решай задачи на Python. Начинай без регистрации и возвращайся к своим решениям.</p></div><div class="meterbox"><div><strong id="score">0</strong><span id="scoreTotal"></span></div><progress id="progressBar" value="0" max="1" aria-label="Общий прогресс"></progress><div class="hint-small">Решено заданий</div></div></div></div></header>
+<main>
+<section id="oge-home" aria-labelledby="home-title">
+  <div class="home-shell"><div class="home-frame home-intro">
+    <div><div class="home-kicker">Практическая часть ОГЭ · 14–16</div>
+      <h1 id="home-title" tabindex="-1">ОГЭ по информатике</h1>
+      <p class="home-lead">Разберись с таблицами, Роботом и Python. Можно начать без подготовки или сразу решить вариант.</p>
+      <div class="home-actions"><button type="button" class="primary" id="start-main">Начать с нуля <span aria-hidden="true">→</span></button><button type="button" id="start-practice">Перейти к заданиям</button></div>
+      <p class="resume-line" id="resume-line" hidden></p>
+    </div>
+    <aside class="home-guide"><h2>Как проходит обучение</h2><ol><li>Смотри короткий разбор</li><li>Пробуй на учебном примере</li><li>Решай похожее задание сам</li></ol></aside>
+  </div></div>
+  <div class="home-frame home-topics" id="home-topics">
+    <h2>Выбери тему</h2>
+    <div class="home-grid">
+      <article class="home-card"><span class="home-number" aria-hidden="true">14</span><h3>Таблицы и формулы</h3><p>Посчитай нужные строки, найди среднее и построй диаграмму.</p><button type="button" data-home-lesson="14" aria-label="Открыть урок 14: таблицы и формулы">Открыть урок</button></article>
+      <article class="home-card"><span class="home-number" aria-hidden="true">15</span><h3>Робот и команды</h3><p>Проведи Робота вдоль стен и закрась нужные клетки.</p><button type="button" data-home-lesson="15" aria-label="Открыть урок 15: Робот и команды">Открыть урок</button></article>
+      <article class="home-card"><span class="home-number" aria-hidden="true">16</span><h3>Программа на Python</h3><p>Прочитай числа, проверь условие и выведи ответ.</p><button type="button" data-home-lesson="16" aria-label="Открыть урок 16: программа на Python">Открыть урок</button></article>
+    </div>
+  </div>
+  <div class="home-frame home-note" id="home-storage"></div>
+</section>
+<section class="frame" id="study" hidden>
+<div class="tabs" role="tablist" aria-label="Номер задания"><button type="button" class="tab" id="tab14" role="tab" aria-controls="panel" data-section="14"><span>14</span>Таблицы</button><button type="button" class="tab" id="tab15" role="tab" aria-controls="panel" data-section="15"><span>15</span>Робот</button><button type="button" class="tab" id="tab16" role="tab" aria-controls="panel" data-section="16"><span>16</span>Python</button></div>
+<div class="layout"><aside class="sidebar box"><details id="choose" open><summary>Варианты</summary><p class="hint-small" id="sectionProgress"></p><div class="variants" id="variants"></div></details><div class="hint-small" style="margin-top:12px" id="storageStatus"></div></aside>
+<article class="work box" id="panel" role="tabpanel"><section id="lesson" aria-label="Обучение"></section><div id="practiceLabel" class="eyebrow" tabindex="-1">Самостоятельная практика</div><div id="position" class="eyebrow"></div><h2 id="title" tabindex="-1"></h2><div id="exercise" class="exercise"></div><div class="actions"><button type="button" id="check" class="primary">Проверить</button><button type="button" id="hint">Подсказка</button><button type="button" id="solution">Разбор</button><button type="button" id="next">Следующее →</button></div><div id="attempt-result"><div id="feedback" class="feedback" role="status" aria-live="polite"></div><p id="correction-code" hidden></p><div class="correction-actions"><button type="button" id="correction-jump" hidden></button><button type="button" id="correction-hint" hidden>Объяснить ошибку</button></div><div id="reveal" class="reveal" role="status" tabindex="-1" hidden></div></div></article></div>
+</section><footer class="foot home-frame"><span>Авторские варианты в формате ОГЭ, не официальный банк ФИПИ.</span><button type="button" id="reset">Сбросить прогресс…</button></footer></main>
+<dialog id="exportDialog"><h2>Мои результаты</h2><p id="result-count"></p><p>ФИО и введённые решения не выгружаются. В отчёте: номер и вариант задания, попытки, результат, использование подсказки и разбора.</p><div class="actions"><button type="button" id="csv" class="primary">Скачать CSV</button><button type="button" id="json">Скачать JSON</button><button type="button" id="closeExport">Закрыть</button></div></dialog>
+<script>
+const tableBanks=[
+ ['Школьная олимпиада','Школа','Предмет','Баллы',['Север','Центр','Юг'],['Математика','Информатика','Физика'],1],
+ ['Городской турнир','Команда','Дисциплина','Баллы',['Альфа','Бета','Гамма'],['Робототехника','Сети','Веб'],2],
+ ['Школьная библиотека','Класс','Жанр','Страницы',['7 класс','8 класс','9 класс'],['Фантастика','Приключения','Наука'],3],
+ ['Прокат велосипедов','Пункт','Тариф','Минуты',['Парк','Вокзал','Набережная'],['Базовый','Льготный','Дневной'],4],
+ ['Музейные экскурсии','День','Программа','Посетители',['Пятница','Суббота','Воскресенье'],['История','Живопись','Наука'],5],
+ ['Результаты забегов','Район','Дистанция','Секунды',['Север','Восток','Запад'],['400 м','800 м','1500 м'],6]
+];
+const tableRel=(op,n)=>op===0?'не меньше '+n:op===1?'строго больше '+n:'не больше '+n;
+const tableSign=['>=','>','<='];
+const xesc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function excelVariant(index){
+ const [name,ha,hb,hc,aa,bb,seed]=tableBanks[index%tableBanks.length], band=Math.floor(index/tableBanks.length), op=(index+band)%3, a=aa[(index+1)%3], b=bb[(index+2)%3], threshold=43+(index*7)%27;
+ let rand=(seed*9071+band*613)|0;
+ const next=n=>{rand=(Math.imul(rand,1664525)+1013904223)|0;return (rand>>>0)%n};
+ const rows=Array.from({length:54+band*18},(_,i)=>[i+1,aa[(i+next(17))%3],bb[(i*2+next(13))%3],20+next(81)]);
+ rows[15]=[16,a,b,threshold];rows[16]=[17,a,b,threshold+1];rows[17]=[18,a,b,threshold-1];
+ const q1=rows.filter(r=>r[1]===a && (op===0?r[3]>=threshold:op===1?r[3]>threshold:r[3]<=threshold)).length;
+ const sample=rows.filter(r=>r[1]===a && r[2]===b).map(r=>r[3]);
+ const q2=Math.round(100*sample.reduce((s,n)=>s+n,0)/sample.length)/100;
+ const counts=aa.map(x=>rows.filter(r=>r[1]===x && r[2]===b).length);
+ const sheet=[['№',ha,hb,hc],...rows], n=rows.length+1;
+ const kind=band===1?'bar':'pie';
+ const solution='H2: '+q1+' · =СЧЁТЕСЛИМН(B2:B'+n+';"'+a+'";D2:D'+n+';"'+tableSign[op]+threshold+'")\nH3: '+q2+' · =ОКРУГЛ(СРЗНАЧЕСЛИМН(D2:D'+n+';B2:B'+n+';"'+a+'";C2:C'+n+';"'+b+'");2)\nДиаграмма: '+aa.map((x,i)=>x+': '+counts[i]).join('; ')+'. Впишите категории и значения в соседние столбцы, выделите их, затем «Вставка», нужный тип и G6.';
+ return examSheet({name,sheet,aa,b,ha,hb,hc,a,op,threshold,n,counts,q1,q2,kind,index,solution});
+}
+function makeOds(sheet){
+ const mime='application/vnd.oasis.opendocument.spreadsheet';
+ const office='urn:oasis:names:tc:opendocument:xmlns:office:1.0', table='urn:oasis:names:tc:opendocument:xmlns:table:1.0', tx='urn:oasis:names:tc:opendocument:xmlns:text:1.0';
+ const xml='<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="'+office+'" xmlns:table="'+table+'" xmlns:text="'+tx+'" office:version="1.2"><office:body><office:spreadsheet><table:table table:name="Данные">'+sheet.map(row=>'<table:table-row>'+row.map(v=>typeof v==='number'?'<table:table-cell office:value-type="float" office:value="'+v+'"><text:p>'+v+'</text:p></table:table-cell>':'<table:table-cell office:value-type="string"><text:p>'+xesc(v)+'</text:p></table:table-cell>').join('')+'</table:table-row>').join('')+'</table:table></office:spreadsheet></office:body></office:document-content>';
+ const manifest='<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:media-type="'+mime+'"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/></manifest:manifest>';
+ return zipStore([['mimetype',mime],['content.xml',xml],['META-INF/manifest.xml',manifest]]);
+}
+function zipStore(files){
+ const enc=new TextEncoder(), chunks=[], central=[];let offset=0,cs=0;
+ function header(n){const a=new Uint8Array(n),v=new DataView(a.buffer);return [a,(p,x)=>v.setUint16(p,x,true),(p,x)=>v.setUint32(p,x,true)]}
+ function crc(bytes){let n=0xffffffff;for(const b of bytes){n^=b;for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0)}return (n^0xffffffff)>>>0}
+ for(const [name,value] of files){const fn=enc.encode(name),data=enc.encode(value),c=crc(data),len=data.length;
+   let [h,s,l]=header(30);l(0,0x04034b50);s(4,20);l(14,c);l(18,len);l(22,len);s(26,fn.length);chunks.push(h,fn,data);
+   let [k,ks,kl]=header(46);kl(0,0x02014b50);ks(4,20);ks(6,20);kl(16,c);kl(20,len);kl(24,len);ks(28,fn.length);kl(42,offset);central.push(k,fn);cs+=k.length+fn.length;offset+=h.length+fn.length+len;
+ }
+ let [end,s,l]=header(22);l(0,0x06054b50);s(8,files.length);s(10,files.length);l(12,cs);l(16,offset);return new Blob([...chunks,...central,end]);
+}
+
+let r15Demo, robotLessonApi;
+const robot = (() => {
+const D=['вправо','вниз','влево','вверх'], S=['справа','снизу','слева','сверху'], V=[[1,0],[0,1],[-1,0],[0,-1]], K=(x,y)=>x+','+y, E=(a,b)=>a<b?a+'|'+b:b+'|'+a, all='закрасить';
+const names=['Прямой коридор','Два колена','Три участка','Длинная лестница','Пять участков','Шесть участков'];
+const goals=['Закрась все клетки коридора, включая старт и финиш.','Закрась все клетки, кроме стартовой.','Закрась только клетки поворотов и финиш.'];
+function maps(i,t){if(i>=18)return openMap(i,t);const n=1+i%6,mode=Math.floor(i/6), a=(n-1+mode)%4,b=(a+((n+mode)%2?1:3))%4, dirs=Array.from({length:n},(_,k)=>k%2?b:a);let x=t%2,y=t%3;const path=[K(x,y)], edges=new Set(),ends=[];
+dirs.forEach((d,k)=>{let l=1+((k*7+i*3+t*(k+1))%4);for(let z=0;z<l;z++){const p=K(x,y);x+=V[d][0];y+=V[d][1];const q=K(x,y);path.push(q);edges.add(E(p,q));}ends.push(K(x,y));});return {path,edges,dirs,start:path[0],end:path.at(-1),targets:new Set(mode===0?path:mode===1?path.slice(1):ends)};}
+
+function openMap(i,t){
+ const v=i-18, rectangle=v>=6, code=v%6, rot=code%4, flip=code>=4;
+ const shift=d=>(rot+(flip?(6-d)%4:d))%4;
+ function point(x,y){if(flip)x=-x;for(let j=0;j<rot;j++)[x,y]=[-y,x];return K(x,y);}
+ const w=4+(code+2*t)%5,h=5+(code+3*t)%5;
+ const leftAt=1+(t+code)%(h-3),leftLen=1+(t+code)%Math.min(3,h-1-leftAt);
+ const botAt=1+(2*t+code)%(w-2),botLen=1+(t+1)%Math.min(3,w-1-botAt);
+ const inLeft=y=>y>=leftAt&&y<leftAt+leftLen, inBottom=x=>x>=botAt&&x<botAt+botLen;
+ const walls=new Set(),targets=new Set(),path=[],edges=new Set();
+ const wall=(x,y,nx,ny)=>walls.add(E(point(x,y),point(nx,ny)));
+ if(rectangle){
+   for(let x=0;x<w;x++){
+     wall(x,0,x,-1);targets.add(point(x,0));
+     if(!inBottom(x)){wall(x,h-1,x,h);targets.add(point(x,h-1));}
+   }
+   for(let y=0;y<h;y++){
+     wall(w-1,y,w,y);targets.add(point(w-1,y));
+     if(!inLeft(y)){wall(0,y,-1,y);targets.add(point(0,y));}
+   }
+ }else{
+   for(let x=0;x<w;x++){wall(x,0,x,1);targets.add(point(x,0));}
+ }
+ for(let y=-2;y<=(rectangle?h+1:2);y++)for(let x=-2;x<=w+1;x++)path.push(point(x,y));
+ const known=new Set(path);
+ for(const p of path){const [x,y]=p.split(',').map(Number);for(const [dx,dy] of V){const q=K(x+dx,y+dy);if(known.has(q)&&!walls.has(E(p,q)))edges.add(E(p,q));}}
+ const words=['справа','снизу','слева','сверху'];
+ const side=d=>words[shift(d)],move=d=>D[shift(d)],free=d=>side(d)+' свободно';
+ const angle=rot===0&&!flip?'': ' Поле повёрнуто: направления ниже указаны относительно рисунка.';
+ const edge=d=>['правой','нижней','левой','верхней'][shift(d)];
+ let instructions,lines,hint;
+ const loop=(condition,body)=>['нц пока '+condition,...body.map(x=>'  '+x),'кц'];
+ const when=(condition,body)=>['если '+condition+' то',...body.map(x=>'  '+x),'все'];
+ if(rectangle){
+   instructions='Четыре стены образуют прямоугольник. В '+edge(2)+' и '+edge(1)+' стенах есть по одному проходу. Проходы не примыкают к углам. Робот находится снаружи, у угла между этими стенами, и стартует рядом с '+edge(2)+' стеной. Размер прямоугольника, положение и ширина проходов неизвестны.'+angle+' Закрасьте изнутри все клетки, прилегающие к стенам, но не клетки проходов. Конечная клетка произвольна.';
+   lines=[...loop('не '+free(0),[move(3)]),move(0),...loop(free(3),[move(3)]),...loop(free(0),[all,move(0)]),all,...loop(free(1),[move(1),all]),...loop(free(2),[...when('не '+free(1),[all]),move(2)]),...loop(free(3),[...when('не '+free(2),[all]),move(3)])];
+   hint='Снаружи двигайся '+move(3)+' вдоль стены, пока '+side(0)+' закрыто. В проходе сделай шаг в комнату. Затем обойди рамку изнутри. Когда идёшь вдоль стены с проёмом, отдельно проверяй стену сбоку: отсутствие стены означает, что клетку прохода красить нельзя.';
+ }else{
+   instructions='На поле есть прямая стена неизвестной длины. Робот начинает у её первого участка с той стороны, которую показывает рисунок. От старта стена тянется в направлении «'+move(0)+'». Нужно закрасить все клетки рядом со стеной на стороне Робота. Не закрашивайте первую клетку за концом стены. Конечная клетка произвольна.';
+   lines=loop('не '+free(1),[all,move(0)]);
+   hint='Идти нужно «'+move(0)+'», а проверять стену надо '+side(1)+'. Свобода хода впереди не говорит, что стена всё ещё рядом.';
+ }
+ return {path,edges,known,walls,start:rectangle?point(-1,h-1):point(0,0),end:null,targets,unbounded:true,instructions,hint,title:rectangle?'Прямоугольник с двумя проходами':'Вдоль открытой стены',solution:['алг','нач',...lines.map(x=>'  '+x),'кон'].join('\n')};
+}
+function renderRobotExamples(parent){
+ const add=(p,tag,text)=>{const n=document.createElement(tag);n.textContent=text;p.append(n);return n;};
+ const h=add(parent,'h3','Почему команды нельзя менять местами');h.className='r-lab-title';
+ add(parent,'p','Попробуй три записи. Старт слева, закрасить нужно весь коридор. После каждого шага смотри, где стоит Робот и какая клетка закрасилась.');
+ const tabs=add(parent,'div','');tabs.className='actions';
+ const board=add(parent,'div',''),view=add(board,'div',''),code=add(board,'pre',''),msg=add(board,'p','');msg.setAttribute('role','status');
+ const btn=add(board,'button','Следующий шаг');btn.type='button';
+ const cases=[
+   ['Пример 1 · порядок','закрасить\nвправо','Красит старт, потом переходит. Чтобы закрасить и финиш, в конце нужна ещё одна команда.'],
+   ['Пример 2 · наоборот','вправо\nзакрасить','Робот уже справа, поэтому старт остался белым. Такой порядок годится, если старт красить не нужно.'],
+   ['Пример 3 · любая длина','закрасить\nнц пока справа свободно\n  вправо\n  закрасить\nкц','Сначала красим старт. Цикл красит следующие клетки, пока проверка не обнаружит стену.']];
+ let frames=[],at=0,g=null,current=0,length=2, switches=[];
+ function choose(i,n=length){
+   current=i;length=n;switches.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   const path=Array.from({length:n},(_,k)=>K(k,0)),edges=new Set(path.slice(1).map((p,k)=>E(path[k],p)));
+   g={path,edges,start:path[0],end:path.at(-1),targets:new Set(path),hideTargets:true};frames=[{pos:g.start,paint:new Set(),step:'Исходное положение. Нажми «Следующий шаг».'}];
+   run(parse(cases[i][1]),g,frame=>frames.push(frame));at=0;code.textContent=cases[i][1];btn.disabled=false;paint();
+ }
+ function paint(){const f=frames[at];view.innerHTML=svg(g,f);msg.textContent=f.step+(at===frames.length-1?' '+cases[current][2]:'');btn.disabled=at===frames.length-1;}
+ cases.forEach(([label],i)=>{const b=add(tabs,'button',label);b.type='button';switches.push(b);b.onclick=()=>choose(i)});
+ const size=add(tabs,'button','Сменить длину: 2 / 4 клетки');size.type='button';size.onclick=()=>choose(current,length===2?4:2);
+ btn.onclick=()=>{if(at<frames.length-1){at++;paint();}};
+ choose(0);
+}
+
+function parse(code){
+ if(code.length>12000)throw Error('Программа слишком длинная.');
+ const rows=code.split(/\r?\n/).map((s,k)=>[s.split('|')[0].trim().toLowerCase().replace(/\s+/g,' '), k+1]).filter(x=>x[0]);if(rows[0]?.[0].match(/^алг(?: .+)?$/))rows.shift();if(rows[0]?.[0]==='нач'){rows.shift();if(rows.at(-1)?.[0]!=='кон')throw Error('В конце программы нужна команда «кон».');rows.pop();}if(!rows.length)throw Error('Введи программу.');let i=0;
+ function pred(s,n,depth=0){
+ if(depth>32)throw Error('Строка '+n+': слишком сложное условие.');
+ s=s.trim();let level=0,top=[];
+ for(let i=0;i<s.length;i++){if(s[i]==='(')level++;else if(s[i]===')')level--;if(level<0)break;if(level===0)top.push(i);}
+ if(level!==0)throw Error('Строка '+n+': проверь скобки в условии.');
+ for(const op of [' или ',' и ']){const k=top.find(i=>s.startsWith(op,i));if(k!==undefined){const a=pred(s.slice(0,k),n,depth+1),b=pred(s.slice(k+op.length),n,depth+1);return (free,paint)=>op===' и '?a(free,paint)&&b(free,paint):a(free,paint)||b(free,paint);}}
+ if(s.startsWith('не ')){const f=pred(s.slice(3),n,depth+1);return (free,paint)=>!f(free,paint);}
+ if(s.startsWith('(')&&s.endsWith(')')&&top.length===1)return pred(s.slice(1,-1),n,depth+1);
+ const z=s.split(' '), d=S.indexOf(z[0]);if(d>=0&&z.length===2&&['свободно','стена'].includes(z[1]))return (free)=>free(d)===(z[1]==='свободно');if(z[0]==='клетка'&&z.length===2&&['закрашена','чистая'].includes(z[1]))return (_,paint)=>paint===(z[1]==='закрашена');throw Error('Строка '+n+': неизвестное условие.');}
+ function seq(stop,depth){if(depth>32)throw Error('Слишком много вложенных блоков.');let out=[];while(i<rows.length&&!stop.includes(rows[i][0])){const [s,n]=rows[i++];let m;if(D.includes(s)||s===all){out.push({s,n});continue;}
+ if((m=s.match(/^нц пока (.+)$/))||(m=s.match(/^нц (\d+) раз$/))){const f=s.startsWith('нц пока')?pred(m[1],n):null, count=f?0:Number(m[1]);if(count>1000)throw Error('Строка '+n+': слишком много повторов.');const yes=seq(['кц'],depth+1);if(!yes.length)throw Error('Строка '+n+': пустой цикл.');if(rows[i++]?.[0]!=='кц')throw Error('После цикла со строки '+n+' нужна команда «кц».');out.push({s:'loop',n,f,count,yes});continue;}
+ if((m=s.match(/^если (.+) то$/))){const f=pred(m[1],n),yes=seq(['иначе','все'],depth+1);let no=[];if(rows[i]?.[0]==='иначе'){i++;no=seq(['все'],depth+1);}if(rows[i++]?.[0]!=='все')throw Error('После условия со строки '+n+' нужна команда «все».');out.push({s:'if',n,f,yes,no});continue;}throw Error('Строка '+n+': неизвестная или лишняя команда «'+s+'».');}return out;}
+ return seq([],0);
+}
+function run(ast,g,emit){let pos=g.start, steps=0;const paint=new Set();function neighbor(d){const [x,y]=pos.split(',').map(Number);return K(x+V[d][0],y+V[d][1]);}const free=d=>g.edges.has(E(pos,neighbor(d)))||g.unbounded&&!g.known.has(neighbor(d)), test=f=>{const ok=f(free,paint.has(pos));emit?.({pos,paint:new Set(paint),step:'Проверка условия: '+(ok?'да, выполняем блок.':'нет, пропускаем блок или выходим из цикла.')});return ok;};function tick(n){if(++steps>10000)throw Error('Строка '+n+': превышен лимит шагов. Возможно, цикл не заканчивается.');}
+ function exec(list){for(const c of list){tick(c.n);if(c.s===all){paint.add(pos);emit?.({pos,paint:new Set(paint),step:'«закрасить»: цвет меняется, Робот остаётся на месте.'});}else if(c.s==='if')exec(test(c.f)?c.yes:c.no);else if(c.s==='loop'){for(let k=0;c.f?test(c.f):k<c.count;k++){tick(c.n);exec(c.yes);}}else{const d=D.indexOf(c.s);if(!free(d))throw Error('Строка '+c.n+': Робот упёрся в стену.');pos=neighbor(d);if(g.unbounded&&!g.known.has(pos))throw Error('Строка '+c.n+': Робот ушёл за границу проверяемого поля. Это не стена; проверьте, где алгоритм должен остановиться.');emit?.({pos,paint:new Set(paint),step:'«'+c.s+'»: Робот переходит на одну клетку.'});}}}
+ try{exec(ast);}catch(e){return {ok:false,message:e.message,pos,paint};}const missing=[...g.targets].filter(x=>!paint.has(x)).length, extra=[...paint].filter(x=>!g.targets.has(x)).length;
+ return {ok:!missing&&!extra&&(!g.end||pos===g.end),message:[missing?'Не закрашено нужных клеток: '+missing+'.':'',extra?'Лишних закрашенных клеток: '+extra+'.':'',!g.end||pos===g.end?'':'Робот остановился не на финише.'].filter(Boolean).join(' '),pos,paint};
+}
+function svg(g,res){const xy=g.path.map(p=>p.split(',').map(Number)), minX=Math.min(...xy.map(p=>p[0])),maxX=Math.max(...xy.map(p=>p[0])),minY=Math.min(...xy.map(p=>p[1])),maxY=Math.max(...xy.map(p=>p[1])),size=34,w=(maxX-minX+1)*size+8,h=(maxY-minY+1)*size+8;let cells='',walls='';
+ for(const q of g.path){const [x,y]=q.split(',').map(Number),X=(x-minX)*size+4,Y=(y-minY)*size+4;const L=[[size,0,size,size],[0,size,size,size],[0,0,0,size],[0,0,size,0]];cells+='<rect x="'+X+'" y="'+Y+'" width="34" height="34" stroke="#94a3b8" fill="'+(res?.paint.has(q)?'#16a34a':!g.hideTargets&&g.targets.has(q)?(g.unbounded?'#ffda9d':'#bbf7d0'):'#f8fafc')+'"/>';for(let d=0;d<4;d++)if((g.unbounded?g.walls: null)?.has(E(q,K(x+V[d][0],y+V[d][1])))||!g.unbounded&&!g.edges.has(E(q,K(x+V[d][0],y+V[d][1])))){const [a,b,c,e]=L[d];walls+='<path d="M'+(X+a)+' '+(Y+b)+'L'+(X+c)+' '+(Y+e)+'"/>';}
+ if(q===g.end)cells+='<text x="'+(X+24)+'" y="'+(Y+29)+'" fill="#172554" text-anchor="middle" font-size="13" font-weight="bold">Ф</text>';if(q===(res?.pos??g.start))cells+='<circle cx="'+(X+14)+'" cy="'+(Y+14)+'" r="8" fill="#4338ca" stroke="white" stroke-width="2"/>';}
+ return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Поле Робота: круг обозначает его положение, Ф — финиш" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block;max-width:100%;height:auto;margin:.5rem 0">'+cells+'<g stroke="#1e293b" stroke-width="3" stroke-linecap="square" fill="none">'+walls+'</g></svg>';
+}
+r15Demo=renderRobotExamples;
+robotLessonApi={
+ corridor(length,left=false,shouldPaint=false){
+  const path=Array.from({length},(_,i)=>K(i,0));
+  const edges=new Set(path.slice(1).map((c,i)=>E(path[i],c)));
+  const start=left?path.at(-1):path[0],end=left?path[0]:path.at(-1);
+  return {path,edges,start,end,targets:new Set(shouldPaint?path.filter(c=>c!==start):[])};
+ },
+ execute(code,field){return run(parse(code),field);}
+};
+return function robot(taskIndex){
+ const i=((Math.trunc(Number(taskIndex))||0)%30+30)%30, mode=Math.floor(i/6), g=maps(i,0),id='r-code-'+i,mapId='r-map-'+i,el=()=>typeof document==='undefined'?null:document.getElementById(id);
+ const solution=g.solution||['алг','нач',...(mode===0?['  '+all]:[]),...g.dirs.flatMap(d=>['  нц пока '+S[d]+' свободно','    '+D[d],...(mode<2?['    '+all]:[]),'  кц',...(mode===2?['  '+all]:[])]),'кон'].join('\n');
+ const caseId='r-case-'+i;
+ function draw(gg,res,num,label){if(typeof document==='undefined')return;const node=document.getElementById(mapId),caption=document.getElementById(caseId);if(node)node.innerHTML=svg(gg,res);if(caption)caption.textContent='Поле '+(num+1)+' из 4 · '+label;}
+ function grade(code,render){try{
+   const ast=parse(code);let first=null;
+   for(let t=0;t<4;t++){const gg=t?maps(i,t):g,result=run(ast,gg);
+     if(t===0)first=result;
+     if(!result.ok){if(render)draw(gg,result,t,'здесь программа не прошла проверку');return {ok:false,message:'Поле '+(t+1)+' из 4: '+result.message};}
+   }
+   if(render)draw(g,first,0,'все четыре поля пройдены');
+   return {ok:true,message:'Верно: программа сработала на всех четырёх размерах поля.'};
+ }catch(e){if(render)draw(g,null,0,'исходное состояние');return {ok:false,message:e.message};}}
+ const core=g.unbounded?'<div class="x-paper"><strong>Выполните задание.</strong><p>'+g.instructions+'</p><div class="r15-figures"><figure>'+svg({...g,hideTargets:true})+'<figcaption>Пример поля</figcaption></figure><figure>'+svg(g)+'<figcaption>Клетки, которые нужно закрасить</figcaption></figure></div><p>Робот не должен разрушиться. Алгоритм должен завершиться и работать при всех допустимых размерах. Четыре проверки тренажёра меняют размеры и положение проходов.</p></div>':'';
+ return {title:g.unbounded?g.title:names[i%6]+' · '+['Весь путь','Без старта','Только повороты'][mode],body:(core||'<p>'+goals[mode]+' Робот должен остановиться на финише. Порядок поворотов не меняется, длины участков могут отличаться.</p>')+'<p id="'+caseId+'" class="robot-case">Поле 1 из 4 · исходное состояние</p><div id="'+mapId+'">'+svg(g)+'</div><p>Круг — Робот. Если указан финиш, он обозначен буквой Ф. После запуска зелёным показаны уже закрашенные клетки. Проверка запускает один код на четырёх полях разной длины. При ошибке здесь появится именно то поле, на котором программа не справилась.</p><label for="'+id+'">Программа Робота</label><textarea id="'+id+'" rows="9" spellcheck="false" maxlength="12000" placeholder="По одной команде на строку"></textarea><details class="details"><summary>Команды тренажёра</summary><p>По одной команде на строку: вверх, вниз, влево, вправо, закрасить. Обёртка «алг / нач / кон» необязательна.</p><pre>нц пока справа свободно\n  вправо\nкц\n\nесли клетка чистая то\n  закрасить\nвсе</pre><p>Девять команд из задания: четыре направления, «закрасить» и четыре проверки «… свободно». Слова «если», «то», «все», «нц пока», «кц», а также «не», «и», «или» управляют алгоритмом, но сами не двигают Робота.</p></details>',hint:g.hint||'Посмотри, в какую сторону открыт первый участок. Иди в этом направлении циклом «нц пока … свободно». '+(mode===0?'Закрась старт до первого шага и затем закрашивай клетки после каждого шага.':mode===1?'Закрашивай после каждого шага, но не до первого.':'Закрашивай только после выхода из каждого цикла.'),solution,check:(code)=>grade(typeof code==='string'?code:el()?.value||'',typeof document!=='undefined'),verify:(code)=>grade(code,false),capture:()=>el()?.value||'',restore:(value)=>{const a=el();if(a&&typeof value==='string')a.value=value.slice(0,12000);}};
+};
+})();
+
+const p16Data=[
+ ['Чётные числа','Посчитайте чётные числа.',a=>a.filter(x=>x%2===0).length,'0','x % 2 == 0','r += 1'],
+ ['Кратные пяти','Найдите сумму чисел, кратных пяти.',a=>a.filter(x=>x%5===0).reduce((s,x)=>s+x,0),'0','x % 5 == 0','r += x'],
+ ['Максимум','Найдите наибольшее число.',a=>Math.max(...a),'first','x > r','r = x'],
+ ['Минимум','Найдите наименьшее число.',a=>Math.min(...a),'first','x < r','r = x'],
+ ['Нечётные отрицательные','Посчитайте отрицательные нечётные числа.',a=>a.filter(x=>x<0&&x%2!==0).length,'0','x < 0 and x % 2 != 0','r += 1'],
+ ['Двузначные числа','Найдите сумму положительных двузначных чисел.',a=>a.filter(x=>x>=10&&x<=99).reduce((s,x)=>s+x,0),'0','x >= 10 and x <= 99','r += x'],
+ ['Последняя цифра','Посчитайте числа, у модуля которых последняя цифра — 7.',a=>a.filter(x=>Math.abs(x)%10===7).length,'0','abs(x) % 10 == 7','r += 1'],
+ ['Сумма модулей','Найдите сумму модулей всех чисел.',a=>a.reduce((s,x)=>s+Math.abs(x),0),'0','','r += abs(x)'],
+ ['Максимальное кратное трём','Найдите наибольшее положительное число, кратное трём. Если таких нет, выведите 0.',a=>Math.max(0,...a.filter(x=>x%3===0)),'0','x % 3 == 0 and x > r','r = x'],
+ ['Холодные дни','Числа обозначают температуру. Найдите количество дней с температурой от −20 до −5 включительно.',a=>a.filter(x=>x>=-20&&x<=-5).length,'0','x >= -20 and x <= -5','r += 1'],
+ ['Сумма квадратов','Найдите сумму квадратов только положительных чисел.',a=>a.filter(x=>x>0).reduce((s,x)=>s+x*x,0),'0','x > 0','r += x * x'],
+ ['Размах','Найдите разность между наибольшим и наименьшим числом.',a=>Math.max(...a)-Math.min(...a),null,'Храните минимум и максимум отдельно.','n = int(input())\nl = int(input())\nh = l\nfor i in range(n - 1):\n    x = int(input())\n    l = min(l, x)\n    h = max(h, x)\nprint(h - l)'],
+ ['Сумма цифр','Дано одно целое число N (0 ≤ N ≤ 10⁹). Найдите сумму его цифр.',a=>[...String(a[0])].reduce((s,x)=>s+Number(x),0),null,'Последняя цифра — x % 10. Удалите её с помощью x //= 10.','x = int(input())\nr = 0\nwhile x > 0:\n    r += x % 10\n    x //= 10\nprint(r)'],
+ ['Смена знака','Посчитайте, сколько раз у двух соседних чисел знаки различаются. Соседство с нулём не учитывайте.',a=>a.slice(1).filter((x,i)=>x*a[i]<0).length,null,'Запомните предыдущее число. Произведение чисел разных знаков отрицательно.','n = int(input())\np = int(input())\nr = 0\nfor i in range(n - 1):\n    x = int(input())\n    if p * x < 0:\n        r += 1\n    p = x\nprint(r)'],
+ ['Положительная серия','Найдите наибольшее количество положительных чисел подряд. Если их нет, выведите 0.',a=>{let m=0,k=0;for(let x of a)m=Math.max(m,k=x>0?k+1:0);return m},null,'Храните длину текущей серии и её максимум. При неположительном числе текущая серия обнуляется.','n = int(input())\nr = 0\nk = 0\nfor i in range(n):\n    x = int(input())\n    if x > 0:\n        k += 1\n        r = max(r, k)\n    else:\n        k = 0\nprint(r)'],
+ ['Среднее с округлением','Найдите среднее всех чисел и округлите его вниз до целого: −1,5 → −2.',a=>Math.floor(a.reduce((s,x)=>s+x,0)/a.length),null,'Сложите все числа и воспользуйтесь оператором // для округления вниз.','n = int(input())\ns = 0\nfor i in range(n):\n    s += int(input())\nprint(s // n)']
+];
+function p16Expr(s){
+ let p=0,m,t=[],end=0;
+ const re=/\s*(\d+|[A-Za-z_]\w*|\/\/|\*\*|==|!=|<=|>=|[()+,*/%<>-])/gy;
+ while((m=re.exec(s))){t.push(m[1]);end=re.lastIndex}
+ if(s.slice(end).trim()||t.length>150)throw Error('Неподдерживаемое выражение.');
+ const peek=()=>t[p], take=()=>t[p++], need=x=>{if(take()!==x)throw Error('Ожидалось «'+x+'».')};
+ function atom(){
+  let a=take();
+  if(a==='('){let x=or();need(')');return x}
+  if(/^\d+$/.test(a||''))return ['n',+a];
+  if(!/^[A-Za-z_]\w*$/.test(a||''))throw Error('Ожидалось число, переменная или вызов функции.');
+  if(peek()!=='(')return ['v',a];
+  take();let args=[];
+  if(peek()!==')'){args.push(or());while(peek()===','){take();if(peek()===')')break;args.push(or())}}
+  need(')');return ['c',a,args];
+ }
+ const pow=()=>{let x=atom();return peek()==='**'?['b',take(),x,un()]:x};
+ const un=()=>['-','+'].includes(peek())?['u',take(),un()]:pow();
+ const chain=(fn,ops)=>{let x=fn();while(ops.includes(peek()))x=['b',take(),x,fn()];return x};
+ const mul=()=>chain(un,['*','/','//','%']),add=()=>chain(mul,['+','-']);
+ const cmp=()=>{let a=add(), pairs=[];while(['==','!=','<','>','<=','>='].includes(peek()))pairs.push([take(),add()]);return pairs.length?['q',a,pairs]:a};
+ const not=()=>peek()==='not'?(take(),['u','not',not()]):cmp(),and=()=>chain(not,['and']),or=()=>chain(and,['or']);
+ const x=or();if(p!==t.length)throw Error('Лишние символы в выражении.');return x;
+}
+function p16Parse(src){
+ if(src.length>12000)throw Error('Код слишком длинный для тренажёра.');
+ const lines=src.replace(/\r/g,'').split('\n').map((raw,i)=>({i:i+1,s:raw.replace(/#.*/,'').trim(),n:raw.match(/^[ \t]*/)[0].replace(/\t/g,'    ').length})).filter(o=>o.s);
+ let p=0;
+ function rec(lvl,loop,depth){
+  if(depth>32)throw Error('Слишком много вложенных блоков.');
+  const result=[];
+  const sub=l=>{if(!lines[p]||lines[p].n<=lvl)throw Error('Нужна строка с отступом после двоеточия.');return rec(lines[p].n,l,depth+1)};
+  while(p<lines.length&&lines[p].n>=lvl){
+   let {i,s,n}=lines[p++],m;
+   try{
+    if(n!==lvl)throw Error('Неверный отступ.');
+    if(m=/^if (.+):$/.exec(s)){
+     const b=[[p16Expr(m[1]),sub(loop)]];
+     while(lines[p]?.n===lvl&&(m=/^elif (.+):$/.exec(lines[p].s))){p++;b.push([p16Expr(m[1]),sub(loop)])}
+     if(lines[p]?.n===lvl&&lines[p].s==='else:'){p++;b.push([['n',1],sub(loop)])}
+     result.push(['if',b]);
+    }else if(m=/^for ([A-Za-z_]\w*) in (.+):$/.exec(s))result.push(['for',m[1],p16Expr(m[2]),sub(true)]);
+    else if(m=/^while (.+):$/.exec(s))result.push(['while',p16Expr(m[1]),sub(true)]);
+    else if(m=/^([A-Za-z_]\w*)\s*(\*\*=|\/\/=|[+*/%-]=|=(?!=))\s*(.+)$/.exec(s))result.push(['set',m[1],m[2].slice(0,-1),p16Expr(m[3])]);
+    else if(s==='break'||s==='continue'){if(!loop)throw Error(s+' допустимо только в цикле.');result.push([s]);}
+    else if(s==='pass')result.push([s]);
+    else result.push(['expr',p16Expr(s)]);
+   }catch(e){if(!/^Строка /.test(e.message))throw Error('Строка '+i+': '+e.message);throw e}
+  }
+  return result;
+ }
+ if(!lines.length)throw Error('Напишите программу перед проверкой.');
+ return rec(0,false,0);
+}
+function p16Execute(tree,input){
+ const vars=Object.create(null),out=[];let pc=0,fuel=60000;
+ const tick=()=>{if(--fuel<0)throw Error('Превышен лимит шагов. Проверьте условие выхода из цикла.')};
+ const num=x=>{if(typeof x==='boolean')return +x;if(typeof x!=='number'||!Number.isFinite(x)||Math.abs(x)>Number.MAX_SAFE_INTEGER)throw Error('Нужно число в поддерживаемом диапазоне.');return x};
+ const calc=(o,x,y)=>{
+  x=num(x);y=num(y);
+  if(['/','//','%'].includes(o)&&y===0)throw Error('Деление на ноль.');
+  switch(o){case '+':return num(x+y);case '-':return num(x-y);case '*':return num(x*y);case '**':return num(x**y);case '/':return num(x/y);case '//':return num(Math.floor(x/y));case '%':return num(x-y*Math.floor(x/y));case '==':return x===y;case '!=':return x!==y;case '<':return x<y;case '>':return x>y;case '<=':return x<=y;case '>=':return x>=y;}
+ };
+ function v([k,a,b,c]){
+  tick();
+  if(k==='n')return num(a);
+  if(k==='v'){if(a==='True')return true;if(a==='False')return false;if(Object.prototype.hasOwnProperty.call(vars,a))return vars[a];throw Error('Переменная '+a+' не задана.')}
+  if(k==='u'){const x=v(b);return a==='not'?!x:a==='-'?-num(x):num(x)}
+  if(k==='b'){const x=v(b);return a==='and'?(x?v(c):x):a==='or'?(x?x:v(c)):calc(a,x,v(c))}
+  if(k==='q'){let x=v(a);for(const [op,next] of b){const y=v(next);if(!calc(op,x,y))return false;x=y}return true}
+  const args=b.map(v), z=args[0], count=(min,max=min)=>{if(args.length<min||args.length>max)throw Error('Неверное количество аргументов у '+a+'.')};
+  if(a==='input'){count(0);if(pc>=input.length)throw Error('Входные данные закончились.');return String(input[pc++]);}
+  if(a==='print'){if(out.length>=30)throw Error('Слишком много строк вывода.');out.push(args.map(x=>typeof x==='boolean'?(x?'True':'False'):String(x)).join(' '));return;}
+  if(a==='int'){count(0,1);if(typeof z==='string'&&!/^[-+]?\d+$/.test(z.trim()))throw Error('int() ожидает целое число.');return args.length?num(Math.trunc(Number(z))):0;}
+  if(a==='abs'){count(1);return Math.abs(num(z));}
+  if(a==='min'||a==='max'){count(1,150);return Math[a](...args.map(num));}
+  if(a==='range'){count(1,3);let r=args.map(num);if(!r.every(Number.isSafeInteger)||r[2]===0)throw Error('range() ожидает целые числа и ненулевой шаг.');return {s:r.length===1?0:r[0],e:r.length===1?r[0]:r[1],d:r.length===3?r[2]:1};}
+  throw Error('Функция '+a+' не поддерживается.');
+ }
+ function exec(nodes){
+  for(const [k,a,b,c] of nodes){
+   tick();
+   if(k==='break'||k==='continue')return k;
+   if(k==='expr')v(a);
+   if(k==='set'){if(a==='True'||a==='False')throw Error('Нельзя изменить '+a+'.');vars[a]=b?calc(b,v(['v',a]),v(c)):v(c);}
+   if(k==='if')for(const [condition,block] of a){if(v(condition)){const stop=exec(block);if(stop)return stop;break}}
+   if(k==='while')while(v(a)){if(exec(b)==='break')break;}
+   if(k==='for'){const r=v(b);if(!r||typeof r!=='object')throw Error('Для цикла for используйте range().');for(let i=r.s;r.d>0?i<r.e:i>r.e;i+=r.d){tick();vars[a]=i;if(exec(c)==='break')break;}}
+  }
+ }
+ exec(tree);return out.join('\n');
+}
+function p16Sol(i){
+ const [,,,init,cond,act]=p16Data[i];
+ if(!init)return act;
+ return 'n = int(input())\n'+(init==='first'?'r = int(input())\nfor i in range(n - 1):':'r = '+init+'\nfor i in range(n):')+'\n    x = int(input())\n'+(cond?'    if '+cond+':\n        '+act:'    '+act)+'\nprint(r)';
+}
+function p16Cases(i){
+ if(i===12)return [[58304],[0],[1],[900000009],[1000000000],[111111],[987654321]];
+ const samples=[[4,7,10,-8,3],[15,11,-5,9,10],[-5,-2,-8,0],[12,-9,4,0],[-13,-2,7,-5],[9,10,99,100,-45],[-7,17,8,27,90],[-4,0,9,-12],[2,4,6,9,8],[-21,-20,-5,-4,2],[5,-3,4,0,1],[4,-9,10,3,-2],null,[-5,6,0,4,-3],[3,4,0,6,8,9,-2],[-1,-2]];
+ const r=[samples[i],[0],[-13],[7],[0,0,0],[-17,-7,7,17],[99,100,10,9,-10],[-5,-20,-21,0,1],[9,9,9],[1,-1,0,1,-1],[12,6,37,48,1]];
+ let x=291+i;
+ const next=n=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x%n};
+ for(let j=0;j<7;j++)r.push(Array.from({length:3+next(16)},()=>next(301)-150));
+ return r;
+}
+function programming(index){
+ const [title,desc,answer,init,idea]=p16Data[index], digits=index===12, id='p16-code', cases=p16Cases(index), io=a=>digits?a:[a.length,...a];
+ const examples=cases.slice(0,2).map(a=>'<div class="p16-example"><div><strong>Ввод</strong><pre>'+io(a).join('\n')+'</pre></div><div><strong>Вывод</strong><pre>'+answer(a)+'</pre></div></div>').join('');
+ const hint=!init?idea:init==='first'?'Возьмите первое число за начальный результат и обработайте оставшиеся n − 1 чисел.':idea?'Идите по числам по одному и меняйте результат только при выполнении условия: '+idea+'.':'Начните сумму с нуля и прибавляйте модуль каждого числа.';
+ return {title,body:`<p>${desc}</p><p><strong>Вход:</strong> ${digits?'одна строка с числом N.':'сначала N (1 ≤ N ≤ 1000), затем N целых чисел от −10 000 до 10 000, каждое в отдельной строке.'} <strong>Выход:</strong> одно целое число без пояснений.</p><details open><summary>Примеры ввода и вывода</summary>${examples}</details><label for="${id}"><strong>Ваш код на Python</strong></label><p class="p16-note">Офлайн-проверка поддерживает часть Python: числовые переменные, if / elif / else, for … in range(), while, input(), int(), print(), abs(), min(), max(). Списки, строки в коде, свои функции и import не поддерживаются.</p><textarea id="${id}" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="n = int(input())" style="font-family:monospace;width:100%;tab-size:4;box-sizing:border-box"></textarea><style>.p16-example{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;margin:.75rem 0}.p16-example pre{margin:.25rem 0}.p16-note{font-size:.875rem}</style>`,hint,solution:hint+'\n\n'+p16Sol(index),
+  capture:()=>document.getElementById(id)?.value||'',
+  restore:s=>{if(typeof s==='string'&&document.getElementById(id))document.getElementById(id).value=s},
+  check(){
+   try{
+    const tree=p16Parse(document.getElementById(id).value);
+    for(let j=0;j<cases.length;j++){
+     const a=cases[j],got=p16Execute(tree,io(a)).trim(),expected=answer(a);
+     if(!/^[+-]?\d+$/.test(got)||Number(got)!==expected){
+      const label=j<2?'Пример '+(j+1)+': ':'Дополнительный тест: ';
+      if(got.includes('\n'))return {ok:false,kind:'many-lines',message:label+'программа вывела несколько строк. Нужна одна строка с ответом.'+(j<2?' Получилось: '+got.replace(/\n/g,' ↵ ').slice(0,70)+'.':'')};
+      if(!got)return {ok:false,kind:'empty-output',message:label+'программа ничего не вывела.'};
+      return {ok:false,kind:'case',message:j<2?label+'ожидалось '+expected+', получено '+got.slice(0,90)+'.':'Примеры пройдены, но есть ошибка в дополнительном тесте. Проверьте крайние случаи и формат вывода.'};
+     }
+    }
+    return {ok:true,message:'Верно! Пройдены все '+cases.length+' тестов.'};
+   }catch(e){return {ok:false,message:e.message}}
+  },
+ };
+}
+
+const lessonData={
+14:{title:'Как читать таблицу, считать и строить диаграмму',steps:[
+ ['1. Разберись, что в строках','Каждая строка — одна запись. Первая строка с названиями столбцов в расчёт не входит. В учебном примере B — школа, C — предмет, D — баллы.','Строка | Школа | Предмет    | Баллы\n2      | Север | Математика | 70\n3      | Север | Математика | 90\n4      | Юг    | Математика | 80\n5      | Север | Физика     | 50'],
+ ['2. Посчитай строки по двум условиям','Знак = начинает формулу. B2:B5 означает ячейки от B2 до B5 включительно. Сначала идёт диапазон, затем условие для него; пары разделяются точкой с запятой. Попросим оставить школу «Север» и баллы от 60: остаются строки 2 и 3.','=СЧЁТЕСЛИМН(B2:B5;"Север";D2:D5;">=60")   → 2'],
+ ['3. Найди среднее','У СРЗНАЧЕСЛИМН первым идёт диапазон с числами, которые нужно усреднить, а затем пары «диапазон; условие». У «Севера» по математике это (70 + 90) / 2. ОКРУГЛ(…;2) округляет до двух знаков после запятой.','=ОКРУГЛ(СРЗНАЧЕСЛИМН(D2:D5;B2:B5;"Север";C2:C5;"Математика");2)   → 80'],
+ ['4. Подготовь данные для диаграммы','Сначала сделай отдельную таблицу «Школа / Количество записей по математике». Выдели её вместе с заголовками и выбери «Вставка → Диаграмма». Столбцы сравнивают количества, круговая диаграмма показывает доли. В варианте используй тот тип, который указан в условии.','Север | 2\nЮг    | 1']
+ ],question:'Сколько строк из примера относятся к математике, если школа не важна?',choices:['2','3','4'],correct:1,explain:'Это строки 2, 3 и 4. Строка 5 — физика. Если условие только одно, можно использовать СЧЁТЕСЛИ(C2:C5;"Математика").'},
+15:{title:'Как писать команды и проверять длину коридора',steps:[
+ ['1. Укажи начало и конец','алг объявляет алгоритм, нач открывает его тело, кон закрывает. Команды пишем по одной на строку. «закрасить» красит текущую клетку и не двигает Робота; «вправо» передвигает его на одну клетку.','алг\nнач\n  закрасить\n  вправо\n  закрасить\nкон'],
+ ['2. Проверь один и тот же код на двух полях','Две клетки: закрасили старт, сделали шаг, закрасили финиш. Три клетки: программа закончилась после одного шага, и последняя клетка осталась незакрашенной. Поэтому задача с неизвестной длиной требует цикла.','2 клетки: [✓][✓ Ф]\n3 клетки: [✓][✓ Р][  Ф]'],
+ ['3. Напиши цикл с условием','«нц пока справа свободно» проверяет стену перед каждым повтором. Если справа можно пройти, выполняются команды до «кц». Когда справа стена, Робот выходит из цикла и не пытается сделать лишний шаг.','нц пока справа свободно\n  вправо\n  закрасить\nкц'],
+ ['4. Реши, где именно красить','Красить старт — команда до первого цикла. Красить каждую новую клетку — команда внутри цикла после шага. Красить только конец участка — команда после кц. На повороте закончи один цикл и начни новый с условием для другого направления.','закрасить                | старт\nнц пока справа свободно  | проверка стены\n  вправо                 | шаг\n  закрасить              | новая клетка\nкц                      | конец цикла']
+ ],question:'Если справа с самого начала стена, сколько раз выполнится «вправо» внутри этого цикла?',choices:['Ни разу','Один раз','Пока Робот не ударится о стену'],correct:0,explain:'Условие проверяется до первого шага. Справа несвободно — тело не выполняется ни разу.'},
+16:{title:'Как читать числа и написать первую программу',steps:[
+ ['1. Прочитай входные данные','input() читает одну строку; int() превращает её в целое число. Если сначала дано количество чисел n, прочитай его отдельно. Если в условии дано одно число, отдельного n для количества нет.','n = int(input())'],
+ ['2. Повтори действие ровно n раз','for i in range(n): повторяет действия n раз. Двоеточие начинает блок, а четыре пробела говорят Python, что команда внутри него. Читай следующее число внутри цикла.','for i in range(n):\n    x = int(input())'],
+ ['3. Проверь условие и обнови ответ','% — остаток от деления, поэтому x % 5 == 0 проверяет кратность пяти. == сравнивает, а = присваивает. Для количества начни с нуля и прибавляй 1, для суммы прибавляй x. Вложенная команда получает ещё четыре пробела.','count = 0\nfor i in range(n):\n    x = int(input())\n    if x % 5 == 0:\n        count += 1'],
+ ['4. Выведи один итог','print() ставим без отступа, чтобы результат вышел после всего цикла, а не для каждого числа. Например, для 10, 7 и −5 счётчик меняется 0 → 1 → 1 → 2. Для максимума не начинай с нуля, если все допустимые числа могут быть отрицательными. Если подходящих чисел может не быть, проверь, что требует условие.','n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if x % 5 == 0:\n        count += 1\nprint(count)']
+ ],question:'Что выведет пример для трёх чисел: −5, 0, 7?',choices:['1','2','−5'],correct:1,explain:'−5 и 0 делятся на 5 без остатка. Мы считаем числа, а не складываем их.'}
+};
+
+const termData={
+14:[
+ [{words:['Школа','Предмет','Баллы'],why:'Названия столбцов говорят, что означает значение в каждой строке.'}],
+ [{words:['СЧЁТЕСЛИМН','B2:B5','"Север"','D2:D5','">=60"'],why:'Каждое условие относится к диапазону перед ним. Считаются только строки, где выполнены оба условия.'}],
+ [{words:['СРЗНАЧЕСЛИМН','D2:D5'],why:'Функция берёт среднее из чисел столбца D только для строк, подходящих под условия.'},{words:['ОКРУГЛ',';2'],why:'Внешняя функция округляет найденное среднее до двух знаков.'}],
+ [{words:['Север','2','Юг','1'],why:'Каждая подпись связана со своим количеством. В диаграмме это столбец или сектор.'}]],
+15:[
+ [{words:['алг','нач','кон'],why:'Это рамка программы: объявление алгоритма, начало и конец его тела.'},{words:['закрасить','вправо'],why:'«закрасить» работает в текущей клетке, а «вправо» меняет клетку. Порядок команд важен.'}],
+ [{words:['2 клетки','3 клетки','Ф'],why:'На коротком поле Робот дошёл до финиша. На длинном нужны дополнительные шаги.'}],
+ [{words:['нц пока','справа свободно','кц'],why:'«нц пока» начинает цикл, условие проверяет путь, «кц» закрывает цикл. Между ними — повторяемые команды.'},{words:['вправо','закрасить'],why:'Сначала шаг, потом закрашивание новой клетки. Нельзя поменять эти команды местами без изменения результата.'}],
+ [{words:['нц пока','справа свободно','кц'],why:'Этот блок отвечает за проход по одному прямому участку.'},{words:['закрасить','старт','новая клетка'],why:'Команда до цикла красит старт, команда после шага внутри цикла красит новую клетку.'}]],
+16:[
+ [{words:['n','int','input'],why:'input читает строку, int превращает её в число, n хранит полученное количество.'}],
+ [{words:['for','range(n)','x = int(input())'],why:'Цикл повторяется n раз, а строка с отступом читает одно число за каждый повтор.'}],
+ [{words:['if','%','=='],why:'if выполняет свой блок только при верном условии. Остаток % сравнивается с нулём через ==.'},{words:['count = 0','count += 1'],why:'До цикла счётчик равен нулю. Внутри условия прибавляем единицу за каждое подходящее число.'}],
+ [{words:['for','range(n)','x = int(input())'],why:'Цикл читает числа по одному.'},{words:['count = 0','count += 1','print(count)'],why:'Задали начальное значение, обновили при совпадении и один раз вывели итог после цикла.'}]]
+};
+function interactiveExample(step,code,groups,add){
+ const pre=add(step,'pre',''), note=add(step,'p','Нажми на выделенное слово в примере. Связанные слова подсветятся.');
+ note.className='term-note';note.setAttribute('role','status');
+ const buttons=[], tokens=groups.flatMap((g,index)=>g.words.map(word=>({word,index}))).sort((a,b)=>b.word.length-a.word.length);
+ let pos=0,plain='';
+ const flush=()=>{if(plain){pre.append(document.createTextNode(plain));plain='';}};
+ while(pos<code.length){
+   const t=tokens.find(o=>code.startsWith(o.word,pos) && (!/^[\p{L}\p{N}_]+$/u.test(o.word)||(!/[\p{L}\p{N}_]/u.test(code[pos-1]||'')&&!/[\p{L}\p{N}_]/u.test(code[pos+o.word.length]||''))));
+   if(!t){plain+=code[pos++];continue}
+   flush(); const b=add(pre,'button',t.word);b.type='button';b.className='term';b.dataset.group=String(t.index);b.setAttribute('aria-pressed','false');buttons.push(b);
+   b.onclick=()=>{for(const other of buttons)other.setAttribute('aria-pressed',String(other.dataset.group===b.dataset.group));note.textContent=groups[t.index].why;};
+   pos+=t.word.length;
+ }
+ flush();
+}
+
+function renderRobotGuide(host,focusHeading=false){
+ const step=Number.isInteger(state.guide15Step)&&state.guide15Step>=0&&state.guide15Step<=3?state.guide15Step:0;
+ const completed=Array.isArray(state.guide15Done)?state.guide15Done.filter(n=>Number.isInteger(n)&&n>=0&&n<=3):[];
+ let ready=completed.includes(step);
+ const titles=['Дай Роботу первую команду','Почему нужен цикл «пока»','Собери программу из строк','Напиши программу сам'];
+ host.innerHTML='<section class="g14 g15" aria-labelledby="g15-title"><header class="g14-head"><span class="g14-kicker" id="g15-counter">Шаг '+(step+1)+' из 4</span><div class="g14-progress" aria-hidden="true">'+titles.map((_,i)=>'<span class="'+(i<=step?'has-step':'')+'"></span>').join('')+'</div><h2 id="g15-title" tabindex="-1">'+titles[step]+'</h2></header><div id="g15-task"></div><div class="g14-feedback" id="g15-feedback" role="status">'+(ready?'Этот шаг уже пройден. Можно повторить.':'Попробуй действие выше.')+'</div><div class="g15-line" id="g15-line" hidden></div><div class="g14-controls"><div class="g15-buttons"><button type="button" id="g15-back" '+(!step?'hidden':'')+'>Назад</button><button type="button" id="g15-help">Дать подсказку</button></div><button type="button" class="primary" id="g15-next" '+(ready?'':'disabled')+'>'+(step===3?'К самостоятельному варианту →':'Дальше →')+'</button></div></section>';
+ const task=$('g15-task');
+ const hints=[
+ 'Нажми «Справа свободно?», чтобы проверить путь. Затем нажми «Вправо», а уже в новой клетке нажми «Закрасить».',
+ 'Попробуй сначала два шага. На длинном поле их не хватит. Потом запусти «пока справа свободно».',
+ 'Открой цикл. Внутри сначала сделай шаг и только потом закрась новую клетку. Закрой цикл словом «кц».',
+ 'Справа уже стена. Перед каждым шагом проверяй, свободно ли слева. В цикле сначала шагни влево, затем закрась клетку.'
+ ];
+ function tell(msg,kind=''){
+  $('g15-feedback').textContent=msg;$('g15-feedback').className='g14-feedback'+(kind?' '+kind:'');
+  $('g15-line').hidden=true;
+ }
+ function pass(msg){
+  ready=true;
+  if(!completed.includes(step)){completed.push(step);state.guide15Done=completed;save();}
+  tell(msg,'good');$('g15-next').disabled=false;
+ }
+ function goStep(next){state.guide15Step=next;save();renderRobotGuide(host,true);}
+ function board(name,g,result){
+  const pos=result?.pos??g.start,paint=result?.paint??new Set();
+  return '<div class="g15-board"><strong>'+name+'</strong><div class="g15-field" role="img" aria-label="Робот в клетке '+(g.path.indexOf(pos)+1)+' из '+g.path.length+'">'+g.path.map((c,i)=>'<div aria-hidden="true" class="g15-cell'+(paint.has(c)?' g15-painted':g.targets.has(c)?' g15-goal':'')+'">'+(c===pos?'<b>●</b>':'')+'<small>'+(i+1)+'</small>'+(c===g.end?'<i>Ф</i>':'')+'</div>').join('')+'</div></div>';
+ }
+ function msgWithSource(msg,code){
+  const n=Number(msg.match(/[Сс]трок[ае]\s+(\d+)/)?.[1]);
+  const cmd=Number.isInteger(n)?code.split(/\r?\n/)[n-1]?.trim():'';
+  if(cmd){$('g15-line').textContent='Команда в этой строке: '+cmd;$('g15-line').hidden=false;}
+ }
+ $('g15-help').onclick=()=>tell(hints[step]);
+ $('g15-back').onclick=()=>goStep(step-1);
+ $('g15-next').onclick=()=>{if(ready){if(step===3)$('g15-skip').click();else goStep(step+1);}};
+ if(step===0){
+  const g=robotLessonApi.corridor(3,false,false);
+  let loc=0,paint=new Set(),asked=false,moved=false;
+  const draw=()=>{$('g15-field').innerHTML=board('Круг — Робот. Ф — финиш.',g,{pos:g.path[loc],paint});};
+  task.innerHTML='<p>Сначала проверь, есть ли путь справа. Потом перейди в клетку 2 и закрась её.</p><div id="g15-field"></div><div class="g15-buttons"><button type="button" data-g15-manual="ask">Справа свободно?</button><button type="button" data-g15-manual="right">Вправо</button><button type="button" data-g15-manual="paint">Закрасить</button><button type="button" data-g15-manual="reset">Сначала</button></div>';
+  draw();
+  task.querySelectorAll('[data-g15-manual]').forEach(b=>b.onclick=()=>{
+   const action=b.dataset.g15Manual;
+   if(action==='ask'){
+    if(loc===0)asked=true;
+    tell((loc<2?'Да, справа свободно.':'Нет, справа стена.')+' Робот остался в клетке '+(loc+1)+'. Проверка сама его не двигает.');
+   }else if(action==='right'){
+    if(loc===2)tell('Справа стена. Робот не может сделать шаг из клетки 3.','bad');
+    else{loc++;if(loc===1)moved=true;tell('Робот перешёл в клетку '+(loc+1)+'. Команда «вправо» меняет его место.');}
+   }else if(action==='paint'){
+    paint.add(g.path[loc]);
+    if(loc===1&&asked&&moved)pass('Верно! Закрашена клетка 2, а Робот остался на месте.');
+    else if(loc===1)tell('Закрашена клетка 2. Чтобы увидеть разницу с проверкой, нажми «Сначала» и начни с «Справа свободно?».');
+    else tell('Закрашена клетка '+(loc+1)+'. Команда красит текущую клетку, а нужна клетка 2. Нажми «Сначала» и попробуй снова.','bad');
+   }else {loc=0;paint=new Set();asked=moved=false;tell('Снова на старте. Нажми «Справа свободно?».');}
+   draw();
+  });
+ }else if(step===1){
+  const maps=[robotLessonApi.corridor(3),robotLessonApi.corridor(5)];
+  let fixed=false,loop=false;
+  const snippets={fixed:'вправо\nвправо',loop:'нц пока справа свободно\n  вправо\nкц'};
+  const showBoards=(solutions=[])=>{$('g15-fields').innerHTML=maps.map((g,i)=>board(i===0?'Короткий коридор':'Длинный коридор',g,solutions[i])).join('');};
+  task.innerHTML='<p>Одна программа, два поля. Сравни, где остановится Робот после двух шагов и после цикла.</p><div class="g15-boards" id="g15-fields"></div><div class="g15-buttons"><button type="button" data-g15-demo="fixed">Запустить два шага</button><button type="button" data-g15-demo="loop">Запустить цикл «пока»</button></div><pre class="g15-pre" id="g15-demo-code" hidden></pre>';
+  showBoards();
+  task.querySelectorAll('[data-g15-demo]').forEach(b=>b.onclick=()=>{
+   const opt=b.dataset.g15Demo,code=snippets[opt];
+   $('g15-demo-code').textContent=code;$('g15-demo-code').hidden=false;
+   const res=maps.map(g=>robotLessonApi.execute(code,g));showBoards(res);
+   if(opt==='fixed'){fixed=true;tell('На коротком поле Робот дошёл до финиша. На длинном остановился в клетке 3 из 5.');}
+   else{loop=true;tell('На обоих полях Робот дошёл до финиша: перед каждым шагом он проверял, свободно ли справа.','good');}
+   if(fixed&&loop)pass('Цикл работает на обоих полях: он проверяет путь перед каждым шагом и останавливается у стены. Два шага на длинном поле оставляют Робота в клетке 3.');
+  });
+ }else if(step===2){
+  let order=[];
+  const lines={loop:'нц пока справа свободно',right:'вправо',paint:'закрасить',end:'кц'};
+  const correct=['loop','right','paint','end'];
+  task.innerHTML='<p>Закрась все клетки справа от старта, <b>но не сам старт</b>. Нажимай на строки в нужном порядке.</p><div class="g15-buttons">'+['paint','end','loop','right'].map(k=>'<button type="button" data-g15-token="'+k+'">'+lines[k]+'</button>').join('')+'</div><pre class="g15-pre" id="g15-built">Здесь появятся выбранные строки</pre><div class="g15-buttons"><button type="button" id="g15-undo">Убрать последнюю</button><button type="button" id="g15-clear">Очистить</button><button type="button" id="g15-check">Проверить порядок</button></div><div id="g15-built-board"></div>';
+  const buttons=[...task.querySelectorAll('[data-g15-token]')];
+  function paintOrder(){$('g15-built').textContent=order.length?order.map(k=>((k==='right'||k==='paint')?'  ':'')+lines[k]).join('\n'):'Здесь появятся выбранные строки';buttons.forEach(b=>{b.disabled=order.includes(b.dataset.g15Token);});$('g15-undo').disabled=!order.length;}
+  buttons.forEach(b=>b.onclick=()=>{order.push(b.dataset.g15Token);paintOrder();});
+  $('g15-undo').onclick=()=>{order.pop();paintOrder();};
+  $('g15-clear').onclick=()=>{order=[];paintOrder();$('g15-built-board').textContent='';};
+  $('g15-check').onclick=()=>{
+   if(order.length!==4){tell('Добавь все четыре строки, затем проверь порядок.','bad');return;}
+   if(order[0]!=='loop'){tell('Начни с «нц пока справа свободно». Эта строка открывает цикл.','bad');return;}
+   if(order.at(-1)!=='end'){tell('«кц» закрывает цикл. Поставь эту строку после действий.','bad');return;}
+   if(order[1]!=='right'){tell('Сначала шаг, потом закрашивание. Иначе закрасишь старт, а последнюю клетку пропустишь.','bad');return;}
+   const g=robotLessonApi.corridor(5,false,true),r=robotLessonApi.execute(correct.map(k=>lines[k]).join('\n'),g);
+   $('g15-built-board').innerHTML=board('Программа на поле',g,r);
+   if(r.ok)pass('Верно! Робот шагнул и закрасил новую клетку. Старт остался чистым.');
+  };
+  paintOrder();
+ }else{
+  const maps=[robotLessonApi.corridor(4,true,true),robotLessonApi.corridor(5,true,true)];
+  const put=(res=[],note=0)=>{$('g15-fields').innerHTML=maps.map((g,i)=>board((i===0?'Поле 1':'Поле 2')+(note===i+1?' · здесь ошибка':''),g,res[i])).join('');};
+  task.innerHTML='<p>Теперь Робот справа. Закрась все клетки <b>слева от старта</b>. Стартовую клетку оставь чистой. Программа должна работать на обоих полях. Жёлтые клетки нужно закрасить.</p><div class="g15-boards" id="g15-fields"></div><label for="g15-code">Твоя программа на КуМире</label><textarea class="g15-editor" id="g15-code" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="g15-buttons"><button type="button" class="primary" id="g15-run">Запустить на двух полях</button></div>';
+  put();
+  const code=$('g15-code');code.value=typeof state.guide15Code==='string'?state.guide15Code.slice(0,12000):'алг\nнач\n  \nкон';
+  code.addEventListener('input',()=>{state.guide15Code=code.value;save();});
+  $('g15-run').onclick=()=>{
+   try{
+    const res=maps.map(g=>robotLessonApi.execute(code.value,g)),i=res.findIndex(x=>!x.ok);
+    put(res,i+1);
+    if(i<0){pass('Верно. Оба поля пройдены: закрашены нужные клетки, старт остался чистым.');return;}
+    const r=res[i],cell=maps[i].path.indexOf(r.pos)+1;
+    tell('Поле '+(i+1)+'. '+r.message+' Робот остановился здесь: клетка '+cell+'.','bad');msgWithSource(r.message,code.value);
+   }catch(error){put();tell(error.message,'bad');msgWithSource(error.message,code.value);}
+  };
+ }
+ if(focusHeading)$('g15-title').focus();
+}
+
+function pythonKumirComparison(id,heading,python,kumir,why){
+ const details=document.createElement('details');details.id=id;details.className='g16-compare';
+ const summary=document.createElement('summary');summary.textContent=heading;details.append(summary);
+ const cols=document.createElement('div');cols.className='g16-compare-grid';details.append(cols);
+ for(const [name,code] of [['Python',python],['КуМир',kumir]]){
+  const block=document.createElement('div'), label=document.createElement('strong'), pre=document.createElement('pre');
+  label.textContent=name;pre.textContent=code;pre.className='g15-pre';block.append(label,pre);cols.append(block);
+ }
+ const note=document.createElement('p');note.textContent=why;details.append(note);return details;
+}
+function renderPythonInputDemo(task,tell,pass,alreadyPassed=false){
+ const phases=['1. Прочитать первую строку','2. Превратить текст в число','3. Записать число в n','4. Прочитать вторую строку'];
+ let phase=0,raw='',num='',secondRaw='',secondNum='';
+ task.innerHTML='<p>В задании числа приходят <b>по одному в строке</b>. Попробуй на двух строках: нажимай кнопки, чтобы разобрать <code>n = int(input())</code> изнутри наружу.</p><div class="g16-io"><label for="g16-line1">Первая строка <input id="g16-line1" maxlength="12" value="3" spellcheck="false" autocomplete="off"></label><label for="g16-line2">Вторая строка <input id="g16-line2" maxlength="12" value="2" spellcheck="false" autocomplete="off"></label><ol id="g16-io-trace" aria-label="Что уже сделала программа"></ol><div class="g15-buttons"><button type="button" class="primary" id="g16-io-step"></button><button type="button" id="g16-io-reset">Сначала</button></div></div><div class="g16-io-math" id="g16-math-controls" hidden><p><b>Зачем превращать текст в число?</b> Сравни, что делает знак +.</p><div class="g15-buttons"><button type="button" data-g16-add="text">Склеить текст</button><button type="button" data-g16-add="num">Сложить числа</button></div><div id="g16-math" role="status"><p id="g16-math-text" hidden></p><p id="g16-math-num" hidden></p></div></div><p class="hint-small"><b>В самом задании:</b> первая строка обычно задаёт <code>n</code>, количество чисел. Дальше каждое новое <code>input()</code> читает следующее число. Здесь для показа разобраны только первые две строки.</p>';
+ const trace=$('g16-io-trace'),next=$('g16-io-step'),a=$('g16-line1'),b=$('g16-line2');
+ const intDemo=p16Parse('print(int(input()))');
+ function row(name,result,explain){
+  const li=document.createElement('li'),code=document.createElement('code'),descr=document.createElement('span');
+  code.textContent=name+' → '+result;descr.textContent=explain;li.append(code,descr);trace.append(li);
+ }
+ function normalize(value){
+  if(!/^[+-]?\d+$/.test(value.trim()))throw Error('Для этого примера введи целое число, например 3 или -2.');
+  return p16Execute(intDemo,[value]);
+ }
+ function controls(){next.textContent=phases[phase]??'Две строки прочитаны';next.disabled=phase===4;$('g16-math-controls').hidden=phase!==4;}
+ function reset(){
+  phase=0;raw=num=secondRaw=secondNum='';
+  trace.replaceChildren();for(const id of ['g16-math-text','g16-math-num']){$(id).hidden=true;$(id).textContent='';}controls();
+  tell('Начни с чтения первой строки.');
+ }
+ next.onclick=()=>{
+  try{
+   if(phase===0){
+    raw=a.value;row('input()',JSON.stringify(raw),'Читает первую строку как текст. Кавычки показывают тип значения.');
+    tell('input() прочитал '+JSON.stringify(raw)+'. Это текст, даже если внутри только цифры.');
+   }else if(phase===1){
+    num=normalize(raw);row('int(…)',num,'Преобразует прочитанный текст в целое число.');
+    tell('int(...) получил число '+num+'. Теперь с ним можно считать.','good');
+   }else if(phase===2){
+    row('n = int(input())','n = '+num,'Значение сохранено под именем n. Знак = здесь означает «запиши».');
+    tell('n = '+num+'. Число сохранено под именем n.','good');
+   }else if(phase===3){
+    secondRaw=b.value;secondNum=normalize(secondRaw);
+    row('x = int(input())','x = '+secondNum,'Новый input() читает вторую строку. Значение n при этом не меняется.');
+    pass('Второй input() прочитал вторую строку: x = '+secondNum+'. В n осталось '+num+'.');
+   }else return;
+   phase++;controls();
+  }catch(error){tell(error.message+' После правки начни чтение снова.','bad');}
+ };
+ a.addEventListener('input',reset);b.addEventListener('input',reset);$('g16-io-reset').onclick=reset;
+ task.querySelectorAll('[data-g16-add]').forEach(button=>button.onclick=()=>{
+  const text=button.dataset.g16Add==='text',out=$(text?'g16-math-text':'g16-math-num');out.hidden=false;
+  out.textContent=text?JSON.stringify(raw)+' + '+JSON.stringify(secondRaw)+' = '+JSON.stringify(raw+secondRaw)+' · Текст склеивается.':num+' + '+secondNum+' = '+(Number(num)+Number(secondNum))+' · Числа складываются.';
+ });
+ controls();
+ if(alreadyPassed)tell('Этот шаг уже пройден. Можно повторить пример или перейти к счётчику.','good');
+ task.append(pythonKumirComparison('g16-compare-input','Как это выглядит в КуМире?',
+ 'n = int(input())\nx = int(input())\nprint(n, x)',
+ 'алг\nнач\n  цел n, x\n  ввод n\n  ввод x\n  вывод n, " ", x\nкон',
+ 'В КуМире «цел» заранее объявляет две целочисленные переменные. «Ввод n» читает целое и записывает его в n. «Вывод» показывает результат. Это пример записи алгоритма; в №16 тренажёр проверяет Python.'));
+}
+
+function renderPythonGuide(host,focusHeading=false){
+ const step=Number.isInteger(state.guide16Step)&&state.guide16Step>=-1&&state.guide16Step<=2?state.guide16Step:-1;
+ const completed=Array.isArray(state.guide16Done)?state.guide16Done.filter(n=>Number.isInteger(n)&&n>=-1&&n<=2):[];
+ let ready=completed.includes(step);
+ const titles=['Откуда программа берёт числа','Посмотри, как меняется счётчик','Дополни две строки','Напиши программу сам'];
+ host.innerHTML='<section class="g14 g15 g16" aria-labelledby="g16-title"><header class="g14-head"><span class="g14-kicker" id="g16-counter">Шаг '+(step+2)+' из 4</span><div class="g14-progress g16-progress" aria-hidden="true">'+titles.map((_,i)=>'<span class="'+(i<=step+1?'has-step':'')+'"></span>').join('')+'</div><h2 id="g16-title" tabindex="-1">'+titles[step+1]+'</h2></header><div id="g16-task"></div><div class="g14-feedback" id="g16-feedback" role="status">'+(ready?'Этот шаг уже пройден. Можно повторить.':'Попробуй действие выше.')+'</div><div class="g14-controls"><div class="g15-buttons"><button type="button" id="g16-back" '+(step===-1?'hidden':'')+'>Назад</button><button type="button" id="g16-help">Дать подсказку</button></div><button type="button" class="primary" id="g16-next" '+(ready?'':'disabled')+'>'+(step===2?'К самостоятельному варианту →':step===-1?'К счётчику →':'Дальше →')+'</button></div></section>';
+ const task=$('g16-task');
+ const tips=[
+  'Двигайся изнутри наружу: input() читает текст, int(...) делает из него целое число, знак = сохраняет результат под именем слева.',
+  'Остаток от деления на 2 равен нулю у чётных чисел. Нажми «Прочитать число» и посмотри, меняется ли счётчик.',
+  'Мы считаем, сколько чисел подошло, поэтому прибавляем 1, а не само число. В конце нужен один ответ, поэтому print() пишем после цикла.',
+  '«Строго больше нуля» записывается так: x > 0. Прочитай следующее число внутри цикла, проверь условие и увеличь счётчик. Выведи итог после цикла.'
+ ];
+ function tell(msg,kind=''){$('g16-feedback').textContent=msg;$('g16-feedback').className='g14-feedback'+(kind?' '+kind:'');}
+ function pass(msg){
+  ready=true;if(!completed.includes(step)){completed.push(step);state.guide16Done=completed;save();}
+  tell(msg,'good');$('g16-next').disabled=false;
+ }
+ function goStep(next){state.guide16Step=next;save();renderPythonGuide(host,true);}
+ $('g16-help').onclick=()=>tell(tips[step+1]);
+ $('g16-back').onclick=()=>goStep(step-1);
+ $('g16-next').onclick=()=>{if(ready){if(step===2)$('g16-skip').click();else goStep(step+1);}};
+ if(step===-1){
+  renderPythonInputDemo(task,tell,pass,ready);
+ }else if(step===0){
+  const values=[4,7,0];let cursor=0,count=0;
+  task.innerHTML='<p>Посчитаем чётные числа: <b>4, 7 и 0</b>. Первая строка ввода сообщает, сколько чисел надо прочитать: <b>n = 3</b>.</p><div class="g16-meter"><strong id="g16-value">x: ещё не прочитано</strong><strong id="g16-count">count = 0</strong></div><table class="g16-trace" aria-label="Как счётчик меняется на каждом шаге"><thead><tr><th scope="col">Число x</th><th scope="col">Чётное?</th><th scope="col">Счётчик</th></tr></thead><tbody id="g16-rows"></tbody></table><div class="g15-buttons"><button type="button" class="primary" id="g16-read">Прочитать число</button><button type="button" id="g16-reset">Сначала</button></div><details><summary>Посмотреть код примера</summary><pre class="g15-pre">n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if x % 2 == 0:\n        count += 1\nprint(count)</pre><p><code>x % 2</code> — остаток от деления на 2. Сравнение <code>== 0</code> проверяет, равен ли остаток нулю.</p></details>';
+  task.append(pythonKumirComparison('g16-compare-loop','Показать тот же счётчик на КуМире',
+'n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if x % 2 == 0:\n        count += 1\nprint(count)',
+'алг\nнач\n  цел n, i, x, count\n  ввод n\n  count := 0\n  нц для i от 1 до n\n    ввод x\n    если mod(x, 2) = 0 то\n      count := count + 1\n    все\n  кц\n  вывод count\nкон',
+'В обеих версиях ровно n повторов. В Python range(n) начинается с 0, здесь КуМир считает от 1 до n. Сравнение — == в Python и = в КуМире. Присваивание — = в Python и := в КуМире.'));
+  $('g16-read').onclick=()=>{
+   if(cursor>=values.length)return;
+   const x=values[cursor++],before=count,even=x%2===0;
+   if(even)count++;
+   $('g16-value').textContent='x = '+x;$('g16-count').textContent='count = '+count;
+   const row=document.createElement('tr');[x,even?'Да':'Нет',before+' → '+count].forEach(value=>{const td=document.createElement('td');td.textContent=value;row.append(td)});$('g16-rows').append(row);
+   const msg=x+(even?' делится на 2: ':' не делится на 2: ')+before+' → '+count+'.';
+   if(cursor===values.length){$('g16-read').disabled=true;pass(msg+' Ноль тоже чётный. Программа выведет число '+count+' один раз после цикла.');}
+   else tell(msg,even?'good':'');
+  };
+  $('g16-reset').onclick=()=>{cursor=0;count=0;$('g16-rows').replaceChildren();$('g16-value').textContent='x: ещё не прочитано';$('g16-count').textContent='count = 0';$('g16-read').disabled=false;tell('Идём с первого числа.');};
+ }else if(step===1){
+  let countRight=false,printRight=false;
+  task.innerHTML='<p>Нужно <b>посчитать количество</b>, а не сумму чётных чисел. Выбери строку для пропуска.</p><pre class="g15-pre">n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if x % 2 == 0:\n        <span id="g16-increment">[строка пропущена]</span>\n<span id="g16-print-line">[куда поставить print?]</span></pre><div class="g15-buttons"><button type="button" data-g16-code="count"><code>count += 1</code></button><button type="button" data-g16-code="sum"><code>count += x</code></button></div><p><b>Где вывести один итог?</b></p><div class="g15-buttons"><button type="button" data-g16-print="inside">Внутри цикла</button><button type="button" data-g16-print="after">После цикла</button></div>';
+  function verify(msg){if(countRight&&printRight)pass('Верно. Прибавляем 1 за подходящее число, а после цикла выводим один итог.');else tell(msg,'good');}
+  task.querySelectorAll('[data-g16-code]').forEach(b=>b.onclick=()=>{
+   countRight=b.dataset.g16Code==='count';$('g16-increment').textContent=countRight?'count += 1':'[строка пропущена]';
+   if(countRight)verify('Подходящее число одно, поэтому прибавляем 1.');
+   else tell('Так мы суммируем сами числа. Например, для 4 и 0 выйдет 4, хотя подошло два числа.','bad');
+  });
+  task.querySelectorAll('[data-g16-print]').forEach(b=>b.onclick=()=>{
+   printRight=b.dataset.g16Print==='after';$('g16-print-line').textContent=printRight?'print(count)':'[куда поставить print?]';
+   if(printRight)verify('После цикла все числа прочитаны. print(count) ставим без отступа.');
+   else tell('Внутри цикла программа печатала бы промежуточный ответ после каждого повтора. Здесь нужен один итог.','bad');
+  });
+ }else{
+  const cases=[[4,-2,7,0],[-4,-3],[0,9,0]];
+  task.innerHTML='<p>В первой строке дано число <b>n</b>, затем <b>n</b> целых чисел. Выведи, сколько из них <b>строго больше нуля</b>. Ноль не считается.</p><div class="g16-example"><span><strong>Ввод</strong><code class="g16-input"><b>4</b><span>4</span><span>-2</span><span>7</span><span>0</span></code></span><span><strong>Вывод</strong><code>2</code></span></div><p class="hint-small">Во входе каждое число идёт с новой строки. Первое 4 говорит, сколько чисел предстоит прочитать.</p><label for="g16-editor">Твоя программа на Python</label><textarea id="g16-editor" class="g15-editor" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="g15-buttons"><button type="button" class="primary" id="g16-run">Проверить программу</button></div>';
+  const editor=$('g16-editor');editor.value=typeof state.guide16Code==='string'?state.guide16Code.slice(0,12000):'n = int(input())\ncount = 0\n# Прочитай и проверь n чисел\n\nprint(count)';
+  editor.addEventListener('input',()=>{state.guide16Code=editor.value;save();});
+  $('g16-run').onclick=()=>{
+   try{
+    const ast=p16Parse(editor.value);
+    for(const [i,values] of cases.entries()){
+     const result=p16Execute(ast,[values.length,...values]).trim(),n=values.filter(x=>x>0).length;
+     if(!/^[+-]?\d+$/.test(result)||Number(result)!==n){
+      const simple=/^[+-]?\d+$/.test(result);
+      const note=values.includes(0)&&simple&&Number(result)===n+values.filter(x=>x===0).length?' Проверь, не включил ли ты ноль.':simple?' Проверь условие и прибавляй 1 за каждое подходящее число.':' Выведи одно число, без пояснений и промежуточных ответов.';
+      tell('Проверка '+(i+1)+'. Числа: '+values.join(', ')+'. Ожидалось '+n+', получилось '+(result?result.slice(0,70).replace(/\n/g,' ↵ '):'пусто')+'.'+note,'bad');return;
+     }
+    }
+    pass('Верно! Пройдены все три проверки, включая набор без положительных чисел.');
+   }catch(error){tell(error.message,'bad');}
+  };
+ }
+ if(focusHeading)$('g16-title').focus();
+}
+
+function renderLesson(n){
+ const data=lessonData[n], box=document.getElementById('lesson');box.innerHTML='';
+ const add=(parent,tag,value)=>{const e=document.createElement(tag);e.textContent=value;parent.append(e);return e;};
+ const root=add(box,'details','');root.open=currentStage()==='lesson';
+ add(root,'summary',n===15?'Урок: Робот и команды':'Урок: Python и счётчик');
+ root.addEventListener('toggle',()=>{if(!$('study').hidden&&root.isConnected&&root.open!==(currentStage()==='lesson')){state.lessonView=root.open;save();}});
+ if(n===15){
+   root.classList.add('guided15');
+   const nav=add(root,'div','');nav.className='g15-nav';
+   const skip=add(nav,'button','Перейти к варианту');skip.id='g15-skip';skip.type='button';
+   skip.onclick=()=>{root.open=false;state.lessonView=false;save();$('practiceLabel').focus();};
+   renderRobotGuide(add(root,'div',''));
+   const ref=add(root,'details','');ref.className='details';add(ref,'summary','Справка: команды Робота и слова КуМира');
+   add(ref,'p','Пять команд меняют поле или положение Робота: вверх, вниз, влево, вправо, закрасить.');
+   add(ref,'p','Четыре проверки пути: сверху свободно, снизу свободно, слева свободно, справа свободно. Проверка не двигает Робота и не красит клетки.');
+   add(ref,'p','«Если» проверяет условие один раз. «Нц пока» проверяет его перед каждым повтором. «Все» закрывает условие, «кц» закрывает цикл.');
+   return;
+ }
+ root.classList.add('guided15');
+ const nav=add(root,'div','');nav.className='g15-nav';
+ const skip=add(nav,'button','Перейти к варианту');skip.id='g16-skip';skip.type='button';
+ skip.onclick=()=>{root.open=false;state.lessonView=false;save();$('practiceLabel').focus();};
+ renderPythonGuide(add(root,'div',''));
+ const ref=add(root,'details','');ref.className='details';add(ref,'summary','Справка: ввод, цикл, условие, вывод');
+ add(ref,'p','Подсказки к строкам примера: нажми на выделенные слова.');
+
+ for(let i=0;i<data.steps.length;i++){
+   const [name,meaning,code]=data.steps[i],step=add(ref,'details','');step.open=i===0;
+   add(step,'summary',name);add(step,'p',meaning);interactiveExample(step,code,termData[n][i],add);
+ }
+}
+
+
+const sheetRef=s=>/^[A-L](?:[1-9]\d{0,2}|1000)$/.test(s);
+const sheetXY=s=>[s.charCodeAt(0)-65,Number(s.slice(1))];
+const sheetAddr=(c,r)=>String.fromCharCode(65+c)+r;
+const sheetNum=s=>typeof s==='number'?s:/^[+-]?\d+(?:[.,]\d+)?$/.test(String(s).trim())?Number(String(s).replace(',','.')):NaN;
+function sheetRect(s){
+ const parts=String(s).trim().toUpperCase().replace(/\$/g,'').split(':');
+ if(parts.length>2||!parts.every(sheetRef))return null;
+ const [a,b]=[sheetXY(parts[0]),sheetXY(parts.at(-1))];
+ return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];
+}
+function sheetEval(raw,formula,seen=new Set()){
+ const trim=String(formula??'').trim();
+ if(!trim.startsWith('=')){const n=sheetNum(trim);return trim!==''&&Number.isFinite(n)?n:trim;}
+ function argsOf(src){
+   let d=0,q=false,start=0,out=[];
+   for(let i=0;i<src.length;i++){
+     if(src[i]==='"'){if(q&&src[i+1]==='"'){i++;continue}q=!q;}
+     else if(!q){if(src[i]==='(')d++;else if(src[i]===')')d--;else if(src[i]===';'&&d===0){out.push(src.slice(start,i));start=i+1;}if(d<0)throw '#ФОРМУЛА!';}
+   }
+   if(d||q)throw '#ФОРМУЛА!';
+   return [...out,src.slice(start)];
+ }
+ const split=trim.slice(1);
+ function expr(input,depth=0){
+   if(depth>32||seen.size>32)throw '#СЛИШКОМ ГЛУБОКО!';
+   const x=input.trim(), ref=x.toUpperCase().replace(/\$/g,'');
+   const n=sheetNum(x);if(Number.isFinite(n))return n;
+   if(/^"(?:[^"]|"")*"$/.test(x))return x.slice(1,-1).replace(/""/g,'"');
+   const read=p=>{if(seen.has(p))throw '#ЦИКЛ!';const next=new Set(seen);next.add(p);return sheetEval(raw,raw(p),next);};
+   if(sheetRef(ref))return read(ref);
+   if(/^[A-Z]\d+:[A-Z]\d+$/.test(ref)){
+     const rect=sheetRect(ref);if(!rect)throw '#ССЫЛКА!';
+     const list=[];for(let r=rect[1];r<=rect[3];r++)for(let c=rect[0];c<=rect[2];c++)list.push(read(sheetAddr(c,r)));
+     return list;
+   }
+   const f=/^([\p{L}\d._]+)\(([\s\S]*)\)$/u.exec(x);if(!f)throw '#ФОРМУЛА!';
+   const a=argsOf(f[2]).map(y=>expr(y,depth+1)), name=f[1].toUpperCase().replaceAll('Ё','Е');
+   const aliases={COUNTIF:'СЧЕТЕСЛИ',COUNTIFS:'СЧЕТЕСЛИМН',AVERAGEIF:'СРЗНАЧЕСЛИ',AVERAGEIFS:'СРЗНАЧЕСЛИМН',AVERAGE:'СРЗНАЧ',ROUND:'ОКРУГЛ',SUM:'СУММ',MIN:'МИН',MAX:'МАКС',COUNT:'СЧЕТ'};
+   const kind=aliases[name]||name;
+   const bad=()=>{throw '#АРГУМЕНТЫ!';};
+   const numeric=a=>a.flat().filter(x=>typeof x==='number');
+   const match=(v,rule)=>{
+     const m=/^(<=|>=|<>|=|<|>)(.*)$/.exec(String(rule)), op=m?.[1]||'=', value=m?m[2]:rule;
+     const vn=sheetNum(v), rn=sheetNum(value), both=Number.isFinite(vn)&&Number.isFinite(rn);
+     const A=both?vn:String(v).toLocaleLowerCase('ru'), B=both?rn:String(value).toLocaleLowerCase('ru');
+     if(op==='=')return A===B;if(op==='<>')return A!==B;if(!both)return false;
+     return op==='<'?A<B:op==='>'?A>B:op==='<='?A<=B:A>=B;
+   };
+   const choose=(pairs,out)=>{
+     if(!pairs.length||pairs.length%2)bad();
+     const ranges=pairs.filter((_,i)=>!(i%2)), size=ranges[0]?.length;
+     if(!ranges.every(Array.isArray)||out&&!Array.isArray(out))bad();
+     if(!ranges.every(x=>x.length===size)||out&&out.length!==size)throw '#ДИАПАЗОН!';
+     let result=[];for(let i=0;i<size;i++){if(ranges.every((x,j)=>match(x[i],pairs[2*j+1])))result.push(out?out[i]:1);}
+     return result;
+   };
+   const avg=list=>{const numbers=numeric(list);if(!numbers.length)throw '#ДЕЛ/0!';return numbers.reduce((a,b)=>a+b,0)/numbers.length;};
+   if(kind==='СЧЕТЕСЛИ'){if(a.length!==2)bad();return choose(a).length;}
+   if(kind==='СЧЕТЕСЛИМН')return choose(a).length;
+   if(kind==='СРЗНАЧЕСЛИ'){if(a.length<2||a.length>3)bad();return avg(choose(a.slice(0,2),a.length===3?a[2]:a[0]));}
+   if(kind==='СРЗНАЧЕСЛИМН')return avg(choose(a.slice(1),a[0]));
+   if(kind==='ОКРУГЛ'){if(a.length!==2||!Number.isFinite(a[0])||!Number.isInteger(a[1])||Math.abs(a[1])>10)bad();const k=10**a[1];return Math.sign(a[0])*Math.round((Math.abs(a[0])+Number.EPSILON)*k)/k;}
+   if(kind==='СРЗНАЧ')return avg(a);
+   if(kind==='СУММ')return numeric(a).reduce((a,b)=>a+b,0);
+   if(kind==='СЧЕТ')return numeric(a).length;
+   if(kind==='МИН'||kind==='МАКС')return numeric(a).length?(kind==='МИН'?Math.min:Math.max)(...numeric(a)):0;
+   throw '#ИМЯ?';
+ }
+ return expr(split);
+}
+function examSheet(ex){
+ const {sheet,aa,b,ha,hb,hc,a,op,threshold,n,counts,q1,q2,kind,index,training,solution}=ex;
+ const fmt=v=>typeof v==='number'?String(Number(v.toFixed(7))).replace('.',','):v??'';
+ const letters='ABCDEFGHIJKL';
+ let cells={},diagram=null,current='A1',range='A1',start='A1',opened=false,dirty=false,grid,formula,nameBox,status;
+ const max=Math.max(24,sheet.length+3);
+ const $x=id=>document.getElementById(id);
+ const raw=p=>Object.hasOwn(cells,p)?cells[p]:sheet[sheetXY(p)[1]-1]?.[sheetXY(p)[0]]??'';
+ const value=p=>sheetEval(raw,raw(p),new Set([p]));
+ const display=p=>{try{return fmt(value(p))}catch(e){return String(e)}};
+ const find=p=>grid?.querySelector('[data-cell="'+p+'"]');
+ const address=p=>sheetRef(p)&&sheetXY(p)[1]<=max;
+ const preview='<div class="x-preview"><table><thead><tr><th></th>'+[...'ABCD'].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+sheet.slice(0,5).map((row,i)=>'<tr><th>'+(i+1)+'</th>'+row.map(v=>'<td>'+xesc(fmt(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const title=training?'Учебный пример · школьное тестирование':ex.name;
+ const body='<div class="x-paper"><p>В электронную таблицу занесли данные о записях по теме «'+xesc(ex.name)+'». Ниже приведены первые пять строк таблицы.</p>'+preview+'<p>В столбце A записан номер записи, в B — «'+xesc(ha)+'», в C — «'+xesc(hb)+'», в D — «'+xesc(hc)+'». Всего в таблице '+(n-1)+' записей.</p><p><strong>Выполните задание.</strong><br>Откройте электронную таблицу и ответьте на вопросы.</p><ol><li>Сколько записей с «'+xesc(ha)+'» = «'+xesc(a)+'» и значением «'+xesc(hc)+'» '+xesc(tableRel(op,threshold))+'? Запишите ответ в ячейку <strong>H2</strong>.</li><li>Чему равно среднее значение «'+xesc(hc)+'» для «'+xesc(ha)+'» = «'+xesc(ex.avgGroup||a)+'» и «'+xesc(hb)+'» = «'+xesc(b)+'»? Ответ с точностью до двух знаков после запятой запишите в ячейку <strong>H3</strong>.</li><li>Постройте '+(kind==='pie'?'круговую':'столбчатую')+' диаграмму, показывающую количество записей по каждой категории «'+xesc(ha)+'» для «'+xesc(hb)+'» = «'+xesc(b)+'». Используйте категории '+aa.map(x=>'«'+xesc(x)+'»').join(', ')+'. Разместите левый верхний угол диаграммы у ячейки <strong>G6</strong>. Добавьте подписи категорий и числовые значения.</li></ol><div class="actions"><button type="button" class="primary" id="x-open">Открыть таблицу</button><button type="button" id="x-ods">Скачать исходный .ods</button></div></div>'+
+ '<section id="x-workbook" class="x-book" aria-label="Учебная электронная таблица" hidden><div class="x-caption"><b>Мини-таблица · Лист1</b><span>Учебная имитация Excel</span></div><div class="x-ribbon"><button type="button" id="x-home" aria-pressed="true">Главная</button><button type="button" id="x-insert" aria-pressed="false">Вставка</button><button type="button" id="x-functions">Формулы</button></div><div id="x-tools" class="x-tools">Выделите ячейку и введите данные в строку формул. Enter или ✓ подтверждает ввод.</div>'+
+ '<div id="x-charttools" class="x-charttools" hidden><label>Диапазон данных<input id="x-range" placeholder="E6:F8"></label><label>Тип диаграммы<select id="x-kind"><option value="pie">Круговая</option><option value="bar">Столбчатая</option></select></label><label>Левый верхний угол<input id="x-anchor" placeholder="Адрес ячейки"></label><button id="x-add" type="button">Вставить диаграмму</button><button id="x-remove" type="button">Удалить диаграмму</button></div>'+
+ '<div class="x-form"><input id="x-name" aria-label="Имя ячейки или диапазон" value="A1"><span aria-hidden="true">ƒx</span><input id="x-formula" aria-label="Строка формул" autocomplete="off" spellcheck="false" maxlength="400"><button type="button" id="x-commit" aria-label="Подтвердить ввод">✓</button></div><div class="x-grid-wrap"><table class="x-grid" id="x-grid" aria-label="Лист1"></table></div><div class="x-footer"><b>Лист1</b><span role="status" id="x-status">Готово</span></div></section>';
+ function rangePairs(ref){
+   const q=sheetRect(ref);
+   if(!q||q[2]-q[0]!==1||q[3]-q[1]>20||q[3]>max)throw 'Выделите два соседних столбца: подписи и значения.';
+   const pairs=[];
+   for(let r=q[1];r<=q[3];r++){
+     const l=value(sheetAddr(q[0],r)), v=value(sheetAddr(q[2],r));if(r===q[1]&&typeof v==='string'&&v.trim()&&q[3]>r)continue;
+     if(!String(l).trim()||!Number.isFinite(v)||v<0)throw 'В диапазоне должны быть подписи и неотрицательные числа.';
+     pairs.push([String(l).trim(),v]);
+   }
+   if(!pairs.length||!pairs.some(p=>p[1]>0))throw 'Добавьте данные для диаграммы.';
+   return pairs;
+ }
+ function chartSvg(pairs,type){
+   const colors=['#107c41','#2271ae','#bc6117','#7331a8','#a93c5b'];
+   let marks='',offset=0,total=pairs.reduce((s,p)=>s+p[1],0), peak=Math.max(...pairs.map(p=>p[1]));
+   if(type==='pie')pairs.forEach((p,i)=>{const arc=p[1]/total*251.3274;if(arc>0)marks+='<circle cx="60" cy="63" r="40" fill="none" stroke="'+colors[i%5]+'" stroke-width="76" stroke-dasharray="'+arc+' '+(251.3274-arc)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 60 63)"/>';offset+=arc;});
+   else pairs.forEach((p,i)=>{marks+='<rect x="'+(12+i*100/pairs.length)+'" y="'+(109-90*p[1]/peak)+'" width="'+(75/pairs.length)+'" height="'+(90*p[1]/peak)+'" fill="'+colors[i%5]+'"/>';});
+   return '<svg viewBox="0 0 310 '+Math.max(125,pairs.length*19+15)+'" role="img" aria-label="Диаграмма">'+marks+pairs.map((p,i)=>'<rect x="123" y="'+(10+i*19)+'" width="9" height="9" fill="'+colors[i%5]+'"/><text x="138" y="'+(19+i*19)+'" font-size="12">'+xesc(p[0]+' · '+fmt(p[1]))+'</text>').join('')+'</svg>';
+ }
+ function output(){
+   grid.querySelectorAll('td').forEach(td=>{const p=td.dataset.cell;td.firstElementChild.textContent=display(p);});
+   grid.querySelector('.x-chart')?.remove();
+   if(diagram){try{const host=find(diagram.anchor),div=document.createElement('div');div.className='x-chart';div.innerHTML=chartSvg(rangePairs(diagram.range),diagram.kind);host?.append(div);}catch{}}
+ }
+ function select(a,b=a,scroll=false){
+   if(!address(a)||!address(b))return;
+   current=b;range=a===b?a:a+':'+b;nameBox.value=range;formula.value=raw(current); dirty=false;
+   const q=sheetRect(range);
+   grid.querySelectorAll('td').forEach(td=>{const [c,r]=sheetXY(td.dataset.cell);td.classList.toggle('x-selected',c>=q[0]&&c<=q[2]&&r>=q[1]&&r<=q[3]);td.classList.toggle('x-active',td.dataset.cell===current);td.tabIndex=td.dataset.cell===current?0:-1;});
+   if(scroll)find(b)?.scrollIntoView({block:'nearest',inline:'nearest'});
+   if(!$x('x-charttools').hidden&&a!==b)$x('x-range').value=range;
+ }
+ function changed(){output();$x('x-workbook').dispatchEvent(new Event('change',{bubbles:true}));}
+ function commit(){
+   if(!dirty&&String(raw(current))===formula.value)return true;
+   const [c,r]=sheetXY(current);
+   if(c<4&&r<=sheet.length){status.textContent='Исходные данные защищены. Введите результат в свободную ячейку.';return false;}
+   const v=formula.value.trim().slice(0,400);if(v)cells[current]=v;else delete cells[current];dirty=false;
+   status.textContent=current+' · '+(v?display(current):'очищено')+(v.startsWith('=')&&display(current).startsWith('#')?(display(current)==='#ДИАПАЗОН!'?' — диапазоны должны охватывать одинаковое число ячеек.':' — проверьте формулу, диапазоны и разделитель ;'):'');changed();return true;
+ }
+ function setMode(mode){
+   $x('x-home').setAttribute('aria-pressed',String(mode==='home'));$x('x-insert').setAttribute('aria-pressed',String(mode==='insert'));$x('x-functions').setAttribute('aria-pressed',String(mode==='form'));
+   $x('x-charttools').hidden=mode!=='insert';
+   $x('x-tools').textContent=mode==='insert'?'Диаграммы: выделите два столбца (подписи и значения), выберите тип и укажите ячейку для размещения.':mode==='form'?'СЧЁТЕСЛИ, СЧЁТЕСЛИМН, СРЗНАЧ, СРЗНАЧЕСЛИ, СРЗНАЧЕСЛИМН, ОКРУГЛ, СУММ, СЧЁТ, МИН и МАКС. Аргументы разделяются «;».':'Главная: выделите ячейку и введите данные в строку формул. Enter или ✓ подтверждает ввод.';
+   if(mode==='insert'&&range.includes(':'))$x('x-range').value=range;
+ }
+ function init(){
+   grid=$x('x-grid');formula=$x('x-formula');nameBox=$x('x-name');status=$x('x-status');
+   grid.innerHTML='<thead><tr><th></th>'+[...letters].map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+Array.from({length:max},(_,i)=>'<tr><th scope="row">'+(i+1)+'</th>'+[...letters].map(c=>'<td data-cell="'+c+(i+1)+'" tabindex="-1" aria-label="'+c+(i+1)+'"><span></span></td>').join('')+'</tr>').join('')+'</tbody>';
+   $x('x-open').onclick=()=>{if(!opened){opened=true;$x('x-workbook').hidden=false;select(current);}$x('x-workbook').scrollIntoView({block:'nearest'});nameBox.focus({preventScroll:true});};
+   $x('x-ods').onclick=()=>download('ОГЭ-14-'+(training?'учебный':index+1)+'.ods',makeOds(sheet),'application/vnd.oasis.opendocument.spreadsheet');
+   let drag=false,last='';grid.onpointerdown=e=>{const td=e.target.closest('td');if(!td||e.button!==0||e.target.closest('.x-chart'))return;if(dirty&&!commit())return;if(e.pointerType!=='touch'){e.preventDefault();drag=true;last=td.dataset.cell;}if(!e.shiftKey)start=td.dataset.cell;select(start,td.dataset.cell);td.focus({preventScroll:true});};
+   grid.onpointerover=e=>{if(!drag||!e.buttons){drag=false;return}const td=e.target.closest('td');if(td&&td.dataset.cell!==last){last=td.dataset.cell;select(start,last);}};
+   grid.onpointerup=()=>{drag=false;};grid.ondblclick=e=>{if(e.target.closest('td')&&!e.target.closest('.x-chart')){formula.focus();formula.select();}};
+   grid.onkeydown=e=>{
+     if(e.target.tagName!=='TD')return;
+     const [c,r]=sheetXY(current), shifts={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+     if(shifts[e.key]){e.preventDefault();const [dc,dr]=shifts[e.key],p=sheetAddr(Math.max(0,Math.min(11,c+dc)),Math.max(1,Math.min(max,r+dr)));if(!e.shiftKey)start=p;select(start,p,true);find(p)?.focus({preventScroll:true});}
+     else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();formula.value='';dirty=true;commit();}
+     else if(e.key==='Enter'||e.key==='F2'){e.preventDefault();formula.focus();formula.select();}
+     else if(e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();formula.focus();formula.value=e.key;dirty=true;}
+   };
+   nameBox.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=nameBox.value.trim().toUpperCase().replace(/\$/g,'').split(':');if(p.length<=2&&p.every(address)&&(!dirty||commit())){start=p[0];select(start,p.at(-1),true);}else status.textContent='Введите адрес ячейки, например H2, или диапазон E6:F8.';}};
+   formula.oninput=e=>{e.stopPropagation();dirty=true;};
+   formula.onchange=e=>e.stopPropagation();
+   formula.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(commit()){const [c,r]=sheetXY(current);start=sheetAddr(c,Math.min(max,r+1));select(start,start,true);find(start)?.focus({preventScroll:true});}}else if(e.key==='Escape'){formula.value=raw(current);dirty=false;find(current)?.focus();}};
+   $x('x-commit').onclick=commit;
+   $x('x-home').onclick=()=>setMode('home');$x('x-insert').onclick=()=>setMode('insert');$x('x-functions').onclick=()=>setMode('form');
+   $x('x-add').onclick=()=>{if(dirty&&!commit())return;try{
+      const data=$x('x-range').value.trim().toUpperCase().replace(/\$/g,''), anchor=$x('x-anchor').value.trim().toUpperCase().replace(/\$/g,'');
+      if(!address(anchor))throw 'Укажите ячейку для левого верхнего угла диаграммы.';
+      rangePairs(data);diagram={range:data,anchor,kind:$x('x-kind').value};changed();find(anchor)?.scrollIntoView({block:'nearest',inline:'nearest'});status.textContent='Диаграмма размещена у '+anchor+'.';
+   }catch(e){status.textContent=String(e);}};
+   $x('x-remove').onclick=()=>{diagram=null;changed();status.textContent='Диаграмма удалена.';};
+   output();
+ }
+ function correctionForSheet(cell,reason=''){
+  const basic=cell==='H2'?'Посчитай только строки, где выполняются оба условия. Сверь условие в задании со знаками в формуле.':'Для среднего сначала укажи диапазон чисел, затем пары «диапазон; условие».';
+  const hints={
+   '#ДИАПАЗОН!':'Диапазоны условий должны охватывать одни и те же строки. Например, B2:B5 можно сравнить с D2:D5, но не с D2:D55. В своём варианте проверь последнюю строку с данными.',
+   '#АРГУМЕНТЫ!':'Проверь пары «диапазон; условие». Между частями ставь точку с запятой. Для среднего первым идёт диапазон с числами.',
+   '#ССЫЛКА!':'Проверь, что у адреса есть буква столбца и номер строки. Диапазон записывается через двоеточие, например B2:B5.',
+   '#ДЕЛ/0!':'Формула среднего не нашла чисел. Проверь, совпадает ли текст условий со значениями в таблице и есть ли строки, где выполняются оба условия.',
+   '#ИМЯ?':'Проверь название функции. Для подсчёта по двум условиям есть СЧЁТЕСЛИМН, для среднего — СРЗНАЧЕСЛИМН.',
+   '#ЦИКЛ!':'Формула ссылается на свою ячейку, прямо или через другую формулу. Выбери диапазон исходных данных, а не ячейку с ответом.'
+  };
+  if(cell==='table')return {label:'Открыть мини-таблицу',help:'Нажми «Открыть мини-таблицу», затем найди H2 через поле адреса слева от ƒx. Формулу вводи справа от ƒx.',jump:()=>$x('x-open').click()};
+  if(cell==='chart')return {label:'К настройкам диаграммы',help:'Укажи диапазон из двух соседних столбцов: в первом подписи, во втором количества. Проверь тип из условия и адрес левого верхнего угла — G6.',jump:()=>{$x('x-insert').click();$x('x-charttools').scrollIntoView({block:'nearest'});$x('x-range').focus({preventScroll:true});}};
+  return {label:'Перейти к '+cell,help:hints[reason]||basic,jump:()=>{
+   if(!opened)$x('x-open').click();
+   start=cell;select(cell,cell,true);
+   formula.scrollIntoView({block:'nearest'});formula.focus({preventScroll:true});
+  }};
+ }
+ function sheetIssue(c,expected,about,miss){
+  let got,err='';
+  try{got=value(c);}catch(e){err=String(e);}
+  if(err)return {label:about,reason:err,message:c+': '+(err==='#ДИАПАЗОН!'?'диапазоны формулы охватывают разное число ячеек.':err==='#ДЕЛ/0!'?'не нашлось чисел для среднего.':'формула вернула '+err+'.')};
+  if(typeof got==='number'&&(c==='H2'?got===expected:Math.abs(got-expected)<=0.005000001))return null;
+  if(!String(raw(c)).trim())return {label:about,message:c+' пока пустая. Введи '+(c==='H2'?'количество подходящих строк.':'среднее по строкам из условия.')};
+  return {label:about,message:c+': '+(typeof got==='number'?'получилось '+fmt(got)+', но ответ не совпал с условием.':'проверь формат: в ячейке должно получиться число.')};
+ }
+ function check(){
+   if(!opened)return {ok:false,message:'Откройте таблицу и заполните указанные в условии ячейки.',assist:correctionForSheet('table')};
+   if(dirty&&!commit())return {ok:false,message:'Исходные данные менять нельзя. Введи ответ в H2 или H3.',assist:correctionForSheet('H2')};
+   const a=sheetIssue('H2',q1,'количество в H2'),b=sheetIssue('H3',q2,'среднее в H3'),chart=[];
+   if(!diagram)chart.push('не вставлена');
+   else {
+     if(diagram.kind!==kind)chart.push('тип отличается от указанного в условии');
+     if(diagram.anchor!=='G6')chart.push('левый верхний угол не у G6');
+     try{const p=rangePairs(diagram.range);if(p.length!==aa.length||!aa.every((l,i)=>p.some(([x,v])=>x.toLocaleLowerCase('ru')===l.toLocaleLowerCase('ru')&&v===counts[i])))chart.push('не совпадают подписи или количества');}
+     catch{chart.push('нужно проверить диапазон данных');}
+   }
+   if(a||b||chart.length){
+    const first=a||b,c=a?'H2':b?'H3':'chart';
+    const remaining=[...(a&&b?[b.label]:[]),...(first&&chart.length?['диаграмму']:[])];
+    return {ok:false,message:(first?first.message:'Диаграмма: '+chart.join('; ')+'.')+(remaining.length?' Дальше проверь '+remaining.join(' и ')+'.':''),assist:correctionForSheet(c,first?.reason)};
+   }
+   return {ok:true,message:'Верно: ответы в H2 и H3, данные, тип и положение диаграммы совпали.'};
+ }
+ function restore(v){
+   if(!v||typeof v!=='object')return;
+   if(v.cells&&typeof v.cells==='object')for(const [p,s] of Object.entries(v.cells))if(address(p)&&typeof s==='string'&&(sheetXY(p)[0]>=4||sheetXY(p)[1]>sheet.length))cells[p]=s.slice(0,400);
+   if(Array.isArray(v)){for(let i=0;i<2;i++)if(v[i]!=null&&String(v[i]).trim())cells['H'+(i+2)]=String(v[i]).slice(0,80);}
+   if(v.diagram&&address(v.diagram.anchor)&&sheetRect(v.diagram.range)&&['pie','bar'].includes(v.diagram.kind))diagram=v.diagram;
+   output();
+ }
+ return {title,body,init,check,restore,capture:()=>({cells:{...cells},diagram}),solution,hint:training?
+ '1. В поле имени перейдите к H2. Посчитайте строки с «Север» и баллами от 60: диапазоны B2:B7 и D2:D7. 2. Для H3 усредняются баллы из D2:D7; условия берутся из B и C. 3. На свободном месте соберите два столбца «категория» и «количество», выделите их и нажмите «Вставка».':'Проверьте диапазоны B и C с категориями и D с числами. Результаты пишите в H2 и H3. Диаграмма строится из отдельного диапазона с подписями и значениями.'};
+}
+function example14(){
+ const sheet=[['№','Школа','Предмет','Баллы'],[1,'Север','Математика',70],[2,'Север','Математика',90],[3,'Юг','Математика',80],[4,'Север','Физика',50],[5,'Юг','Математика',60],[6,'Центр','Математика',75]];
+ return examSheet({sheet,aa:['Север','Юг','Центр'],ha:'Школа',hb:'Предмет',hc:'Баллы',a:'Север',avgGroup:'Юг',b:'Математика',op:0,threshold:60,n:sheet.length,counts:[2,2,1],q1:2,q2:70,kind:'pie',index:0,training:true,name:'школьное тестирование',
+ solution:'H2: =СЧЁТЕСЛИМН(B2:B7;"Север";D2:D7;">=60") → 2\nH3: =ОКРУГЛ(СРЗНАЧЕСЛИМН(D2:D7;B2:B7;"Юг";C2:C7;"Математика");2) → 70\nВ E6:E8 впишите Север, Юг, Центр. В F6: =СЧЁТЕСЛИМН(B2:B7;E6;C2:C7;"Математика"); для двух следующих строк замените E6 на E7 и E8. Выделите E6:F8, выберите «Вставка → Круговая», размещение G6.'});
+}
+
+function guide14(host,focusHeading=false){
+ const step=Number.isInteger(state.guide14)&&state.guide14>=0&&state.guide14<4?state.guide14:0;
+ const known=Array.isArray(state.guide14Done)?state.guide14Done.filter(n=>Number.isInteger(n)&&n>=0&&n<=3):[];
+ const passed=known.includes(step);
+ let correct=passed;
+ const headings=['Найди ячейку H2','Посчитай только нужные строки','Найди среднее','Выбери диаграмму'];
+ const records=[['Север','Математика',70],['Север','Математика',90],['Юг','Математика',80],['Север','Физика',50],['Юг','Математика',60],['Центр','Математика',75]];
+ host.innerHTML='<section class="g14" aria-labelledby="g14-title"><header class="g14-head"><span class="g14-kicker" id="g14-count">Шаг '+(step+1)+' из 4</span><div class="g14-progress" aria-hidden="true">'+headings.map((_,i)=>'<span class="'+(i<=step?'has-step':'')+'"></span>').join('')+'</div><h2 id="g14-title" tabindex="-1">'+headings[step]+'</h2></header><div id="g14-task"></div><div class="g14-feedback" id="g14-feedback" role="status" aria-live="polite">Попробуй выполнить действие выше.</div><div id="g14-why" hidden></div><div class="g14-controls"><div class="g14-control-group"><button type="button" id="g14-back" '+(step===0?'hidden':'')+'>Назад</button> <button type="button" id="g14-help">Дать подсказку</button></div><button type="button" class="primary" id="g14-next" disabled>'+ (step===3?'К учебному примеру →':'Дальше →')+'</button></div></section>';
+ const task=$('g14-task'), feedback=$('g14-feedback'), why=$('g14-why');
+ function tell(msg,kind=''){
+  feedback.textContent=msg;feedback.className='g14-feedback'+(kind?' '+kind:'');
+ }
+ function pass(msg){
+  correct=true;
+  if(!known.includes(step)){known.push(step);state.guide14Done=known;save();}
+  tell(msg,'good');why.hidden=false;$('g14-next').disabled=false;
+ }
+ const hints=[
+  'Буква H написана сверху: это столбец. Цифра 2 слева: это строка. Нажми на пустую ячейку на их пересечении.',
+  'Сначала оставь только Север. Потом убери строки, где баллов меньше 60. Ровно 60 подошло бы: «не меньше» включает границу.',
+  'У Юга два результата: 80 и 60. Сложи оба числа и раздели на количество результатов.',
+  'В условии явно названа круговая диаграмма. На ней круг делится на части, по одной на каждую школу.'
+ ];
+ $('g14-help').onclick=()=>tell(hints[step]);
+ function jump(target){state.guide14=target;save();guide14(host,true);}
+ $('g14-back').onclick=()=>jump(step-1);
+ $('g14-next').onclick=()=>{if(correct){if(step===3)enter14('train');else jump(step+1);}};
+ if(step===0){
+  task.innerHTML='<p><b>H2</b> читается так: столбец <b>H</b>, строка <b>2</b>. Нажми на эту ячейку.</p><div class="g14-sheet"><div class="g14-formbar"><output id="g14-address" aria-label="Адрес выбранной ячейки">—</output><span aria-hidden="true">ƒx</span><span>Строка для ввода формулы</span></div><table class="g14-addresses" aria-label="Учебный фрагмент таблицы"><thead><tr><th></th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th></tr></thead><tbody>'+[1,2,3].map(r=>'<tr><th scope="row">'+r+'</th>'+['F','G','H','I'].map(c=>'<td><button type="button" data-g14-cell="'+c+r+'" aria-label="Ячейка '+c+r+'" aria-pressed="false">&nbsp;</button></td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  task.querySelectorAll('[data-g14-cell]').forEach(b=>b.onclick=()=>{
+   const p=b.dataset.g14Cell;$('g14-address').textContent=p;
+   task.querySelectorAll('[data-g14-cell]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   if(p==='H2')pass('Верно! Слева от ƒx появился адрес H2.');
+   else tell('Сейчас '+p+'. '+(p[0]==='H'?'Столбец выбран верно. Найди строку 2.':p[1]==='2'?'Строка выбрана верно. Найди столбец H.':'Сверь и букву столбца, и номер строки.'),'bad');
+  });
+  why.innerHTML='<p>В настоящем примере выбери H2, щёлкни справа от ƒx и введи формулу. Нажми Enter, чтобы применить её. В ячейке появится ответ, а сама формула останется в строке ввода.</p>';
+ }else if(step===1){
+  const selection=new Set();
+  task.innerHTML='<p>Нажми на все строки, где школа <b>«Север»</b> и баллы <b>не меньше 60</b>. Повторное нажатие снимает выбор.</p><div class="g14-sheet"><div class="g14-row-header"><span>№</span><span>Школа</span><span>Предмет</span><span>Баллы</span></div><div class="g14-rows">'+records.map((r,i)=>'<button type="button" class="g14-row" aria-pressed="false" data-g14-row="'+(i+1)+'"><span>'+(i+1)+'</span>'+r.map(v=>'<span>'+v+'</span>').join('')+'</button>').join('')+'</div><button type="button" class="g14-choice" id="g14-check">Проверить строки</button></div><div class="g14-code"><code>=СЧЁТЕСЛИМН(</code><button type="button" class="term" data-g14-term="school">B2:B7;"Север"</button><code>;</code><button type="button" class="term" data-g14-term="condition">D2:D7;"&gt;=60"</button><code>)</code><p id="g14-term-note" class="g14-term-note" role="status">Нажми на часть формулы, чтобы понять её.</p></div>';
+  task.querySelectorAll('[data-g14-row]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.g14Row);if(selection.has(n))selection.delete(n);else selection.add(n);b.setAttribute('aria-pressed',String(selection.has(n)));});
+  task.querySelectorAll('[data-g14-term]').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{task.querySelectorAll('[data-g14-term]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('g14-term-note').textContent=b.dataset.g14Term==='school'?'В B2:B7 находится название школы. Отбираем строки со словом «Север».':'В D2:D7 находятся баллы. Условие >=60 означает «не меньше 60».';};});
+  $('g14-check').onclick=()=>{
+   const bad=[...selection].find(n=>![1,2].includes(n));
+   if(bad){const [school,,points]=records[bad-1];tell('Строка '+bad+' лишняя: '+(school!=='Север'?'здесь школа «'+school+'», а нужна «Север».':points+' меньше 60. Сними выбор с этой строки.'),'bad');}
+   else if(selection.size<2)tell('Ты отметил '+selection.size+'. Проверь, все ли строки с Севером и баллами от 60 найдены.','bad');
+   else pass('Верно, подходят 2 строки: 1 и 2. В H2 получится 2.');
+  };
+  why.innerHTML='<p><b>Почему не считаем весь Север?</b> У Севера есть ещё строка с 50 баллами. СЧЁТЕСЛИМН считает только там, где выполняются оба условия. Точка с запятой разделяет части формулы.</p>';
+ }else if(step===2){
+  task.innerHTML='<p>В H3 нужно найти <b>средний балл</b> по математике для школы «Юг». Подходят две строки: <b>80</b> и <b>60</b>. Что записать в H3?</p><div class="g14-choices">'+[80,140,70].map(n=>'<button type="button" class="g14-choice" data-g14-answer="'+n+'" aria-pressed="false">'+n+'</button>').join('')+'</div>';
+  task.querySelectorAll('[data-g14-answer]').forEach(b=>b.onclick=()=>{
+   task.querySelectorAll('[data-g14-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   const n=Number(b.dataset.g14Answer);
+   if(n===70)pass('Верно: (80 + 60) ÷ 2 = 70.');
+   else tell(n===80?'80 — балл только из одной строки. Учти и 60.':'140 — сумма. Чтобы получить среднее, раздели её на 2.','bad');
+  });
+  why.innerHTML='<div class="g14-code"><code>=СРЗНАЧЕСЛИМН(D2:D7;B2:B7;"Юг";C2:C7;"Математика")</code></div><p>Первым идёт столбец D с баллами, которые нужно усреднить. Затем два условия: школа и предмет. Если просят два знака после запятой, оберни формулу в <b>ОКРУГЛ(…;2)</b>.</p>';
+ }else{
+  task.innerHTML='<p>В условии сказано: <b>построй круговую диаграмму</b> по количеству участников по математике. Уже посчитано: Север — 2, Юг — 2, Центр — 1. Какой тип диаграммы выбрать?</p><div class="g14-choices"><button type="button" class="g14-choice" data-g14-chart="bar" aria-pressed="false">Столбчатая</button><button type="button" class="g14-choice" data-g14-chart="pie" aria-pressed="false">Круговая</button></div>';
+  task.querySelectorAll('[data-g14-chart]').forEach(b=>b.onclick=()=>{
+   task.querySelectorAll('[data-g14-chart]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   if(b.dataset.g14Chart==='pie')pass('Верно. Круг разделится на части: по одной для каждой школы.');
+   else tell('Столбцы тоже показывают числа, но в этом условии просят круговую диаграмму.','bad');
+  });
+  why.innerHTML='<div class="g14-pie"><span aria-hidden="true"></span><ul><li>Север: 2 из 5</li><li>Юг: 2 из 5</li><li>Центр: 1 из 5</li></ul></div><p>В учебном листе запиши названия и числа в соседние столбцы, выдели оба столбца и выбери «Вставка → Круговая». Если в условии указан адрес G6, это место верхнего левого угла диаграммы.</p>';
+ }
+ if(passed){tell('Этот шаг уже пройден. Можно повторить или идти дальше.','good');why.hidden=false;$('g14-next').disabled=false;}
+ if(focusHeading)$('g14-title').focus();
+}
+
+function enter14(mode){
+ clearTimeout(timer);draft();state.xMode=mode;save();show(true);
+}
+function showLesson14(mode){
+ const box=$('lesson');box.innerHTML='<div class="x14-nav"><button type="button" id="x-lesson-btn">Обучение</button><button type="button" id="x-train">Учебный пример</button><button type="button" id="x-skip">'+(mode==='lesson'?'Пропустить обучение':'К самостоятельным вариантам')+'</button></div><div id="x-lesson"></div>';
+ const host=$('x-lesson');host.hidden=mode!=='lesson';
+ $('x-lesson-btn').onclick=()=>enter14('lesson');$('x-train').onclick=()=>enter14('train');$('x-skip').onclick=()=>enter14('exam');
+ const active=mode==='lesson'?'x-lesson-btn':mode==='train'?'x-train':'x-skip';$(active).setAttribute('aria-current','step');
+ if(mode!=='lesson')return;
+ guide14(host);
+}
+
+const $=id=>document.getElementById(id);
+const COUNTS={14:18,15:30,16:16};
+const factory={14:excelVariant,15:robot,16:programming};
+const total=Object.values(COUNTS).reduce((a,b)=>a+b,0);
+const STORE='favilonia-oge-14-16-v1', blank=()=>({version:1,section:14,index:0,log:{},draft:{}});
+let state=blank(), writable=true, exercise, revision=0, timer;
+function status(){
+ $('storageStatus').textContent=writable?'Прогресс сохранится в этом браузере.':'Браузер блокирует сохранение. Выгрузи отчёт, прежде чем закрывать страницу.';
+}
+try{
+ const sample=localStorage.getItem(STORE), parsed=sample&&JSON.parse(sample);
+ if(parsed&&parsed.version===1&&parsed.log&&parsed.draft&&COUNTS[parsed.section]&&Number.isInteger(parsed.index)&&parsed.index>=0&&parsed.index<COUNTS[parsed.section])state=parsed;
+ localStorage.setItem(STORE,JSON.stringify(state));
+}catch{writable=false}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state));writable=true}catch{writable=false}status()}
+function xMode(){return state.section===14?(['train','exam'].includes(state.xMode)?state.xMode:'lesson'):'other'}
+function key(){return xMode()==='train'?'14-training':state.section+'-'+state.index}
+function stats(){return state.log[key()]??(state.log[key()]={attempts:0,solved:false,hint:false,solution:false,last:'',solvedAt:''})}
+function draft(){if(exercise?.capture){try{state.draft[key()]=exercise.capture()}catch{}}}
+function csvString(rows){return '\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n')+'\r\n'}
+function download(filename,data,mime){const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:mime}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function report(){
+ const rows=[];
+ for(const n of [14,15,16])for(let i=0;i<COUNTS[n];i++){
+  const e=state.log[n+'-'+i]; if(!e)continue;
+  rows.push({task:n,variant:i+1,attempts:e.attempts,result:e.solved?'решено':e.attempts?'не решено':'просмотрено',hint:e.hint?'да':'нет',solution:e.solution?'да':'нет',last:e.last||'',solvedAt:e.solvedAt||''});
+ }
+ return rows;
+}
+function update(){
+ const done=Object.values(state.log).filter(x=>x.solved).length;
+ $('score').textContent=done;$('scoreTotal').textContent=' / '+total;
+ $('progressBar').max=total;$('progressBar').value=done;
+ const current=Array.from({length:COUNTS[state.section]},(_,i)=>state.log[state.section+'-'+i]?.solved).filter(Boolean).length;
+ $('sectionProgress').textContent=current+' из '+COUNTS[state.section]+' решено';
+ [...$('variants').children].forEach((el,i)=>{const done=!!state.log[state.section+'-'+i]?.solved;el.classList.toggle('done',done);el.setAttribute('aria-label','Вариант '+(i+1)+(done?', решён':''))});
+}
+let correction=null;
+function codeCorrection(n,message,kind=''){
+ const match=String(message).match(/(?:строк[аеу]|со строки)\s+(\d+)/i),reported=match?Number(match[1]):0;
+ const editor=$('exercise').querySelector('textarea');
+ const prints=n===16&&kind==='many-lines'?editor?.value.split(/\r?\n/).flatMap((v,i)=>/^\s*print\s*\(/.test(v)?[i+1]:[])||[]:[];
+ const line=reported||(prints.length===1?prints[0]:0);
+ const command=line?editor?.value.split(/\r?\n/)[line-1]?.trim():'';
+ let help='';
+ if(n===15){
+  if(/упёрся в стену/i.test(message))help='Посмотри, с какой стороны от Робота стена на показанном поле. Команда шага и проверка должны смотреть в одну сторону: например, перед «вправо» проверяют «справа свободно». Сама проверка не двигает Робота.';
+  else if(/не на финише|не закрашено нужных|лишних закрашенных/i.test(message))help='Сравни зелёные клетки с теми, которые требует условие. «Закрасить» действует там, где Робот находится сейчас. Если закрашивать до шага, изменится старая клетка, а не новая.';
+  else if(/цикл не заканчивается/i.test(message))help='Проверь, меняется ли внутри цикла то, что проверяет условие. Если проверяешь стену справа, но только закрашиваешь клетку и никуда не идёшь, условие может никогда не измениться.';
+  else if(line)help='Сверь запись команды с разделом «Команды тренажёра». Например, «нц пока справа свободно» открывает цикл, «кц» закрывает. Команды пишутся по одной на строку.';
+ }else if(n===16){
+  if(kind==='many-lines')help='Проверь отступ перед print(). Если вывести счётчик внутри for, программа напечатает промежуточный ответ после каждого действия. Поставь итоговый print() после цикла, без его отступа, чтобы получить ровно одну строку.';
+  else if(kind==='empty-output')help='Проверь, есть ли print() после обработки входных данных. Само присваивание, например count = 2, ничего не выводит.';
+  else if(kind==='case')help='Возьми первый неудачный пример и пройди числа вручную: для каждого запиши, выполнилось ли условие и как изменился ответ. Если нужно количество, меняй счётчик на 1, а не на само число.';
+  else if(/отступ/i.test(message))help='После for или if двоеточие начинает блок. Действия внутри пишут с отступом, обычно в 4 пробела. Итоговый print() после цикла пишут без этого отступа.';
+  else if(/входные данные закончились/i.test(message))help='Каждый input() читает новую строку. Если первая строка — это N, прочитай её один раз до цикла, а затем читай по одному числу за каждый из N повторов.';
+ }
+ return {help,line,command:command||'',label:line?'Перейти к строке '+line:'Вернуться к коду',
+  jump(){
+   if(!editor)return;
+   editor.scrollIntoView({block:'center'});
+   editor.focus({preventScroll:true});
+   if(line){
+    let start=0;
+    for(let i=1;i<line;i++){const j=editor.value.indexOf('\n',start);if(j<0)return;start=j+1;}
+    const end=editor.value.indexOf('\n',start);
+    editor.setSelectionRange(start,end<0?editor.value.length:end);
+    const lineHeight=parseFloat(getComputedStyle(editor).lineHeight)||20;
+    editor.scrollTop=Math.max(0,(line-3)*lineHeight);
+   }
+  }};
+}
+function resetCorrection(clearMessage=false){
+ correction=null;$('correction-jump').hidden=true;$('correction-hint').hidden=true;$('correction-code').hidden=true;
+ if(clearMessage){$('feedback').textContent='';$('reveal').hidden=true;}
+}
+function setCorrection(result){
+ resetCorrection();
+ if(!result||result.ok)return;
+ correction=state.section===14?result.assist:codeCorrection(state.section,result.message,result.kind);
+ if(!correction)return;
+ $('correction-hint').hidden=!correction.help;
+ if(correction.command){$('correction-code').textContent='Строка '+correction.line+': '+correction.command;$('correction-code').hidden=false;}
+ if(correction.jump){$('correction-jump').textContent=correction.label;$('correction-jump').hidden=false;}
+}
+$('correction-jump').onclick=()=>correction?.jump?.();
+
+$('correction-hint').onclick=()=>reveal('hint');
+
+function show(moveFocus=false){
+ revision++;
+ const n=state.section,i=state.index;
+ const mode=xMode();
+ document.body.classList.toggle('guide14-mode',mode==='lesson');
+ const stage=currentStage();
+ exercise=mode==='lesson'?null:mode==='train'?example14():factory[n](i);
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',Number(t.dataset.section)===n));
+ $('panel').setAttribute('aria-labelledby','tab'+n);
+ $('position').textContent=mode==='train'?'Задание 14 / Учебный пример':'Задание '+n+' / Вариант '+(i+1);
+ $('title').textContent=exercise?.title||'';
+ if(n===14){showLesson14(mode);$('lesson').dataset.section='14';}else if($('lesson').dataset.section!==String(n)){renderLesson(n);$('lesson').dataset.section=String(n);}else{$('lesson').firstElementChild.open=stage==='lesson';}
+ for(const id of ['practiceLabel','position','title','exercise','check','hint','solution','next'])$(id).hidden=mode==='lesson';
+ $('next').textContent=mode==='train'?'К самостоятельным вариантам':'Следующее →';
+ $('practiceLabel').textContent=mode==='train'?'Практика с подсказками':'Самостоятельная практика';
+ $('exercise').innerHTML=exercise?.body||'';
+ exercise?.init?.();
+ if(Object.prototype.hasOwnProperty.call(state.draft,key())){try{exercise?.restore?.(state.draft[key()])}catch{}}
+ $('reveal').hidden=true;$('reveal').textContent='';
+ resetCorrection(true);
+ $('check').disabled=false;
+ $('variants').replaceChildren(...Array.from({length:COUNTS[n]},(_,x)=>{
+   const b=document.createElement('button');b.type='button';b.className='variant';b.textContent=x+1;b.setAttribute('aria-current',x===i?'true':'false');b.onclick=()=>go(n,x,true);return b;
+ }));
+ update();status();
+ if(moveFocus){const target=mode==='lesson'?$('g14-title'):stage==='lesson'?$('lesson').querySelector('summary'):$('title');target?.focus({preventScroll:true});}
+}
+function go(n,i,choose=false){clearTimeout(timer);draft();const changedSection=state.section!==n;state.section=n;state.index=i;if(n===14&&choose)state.xMode='exam';if(n!==14){if(choose||!changedSection)state.lessonView=false;else state.lessonView=true;}save();show(true)}
+document.querySelectorAll('.tab').forEach(b=>{b.onclick=()=>{const n=Number(b.dataset.section);if(n!==state.section)go(n,0)};b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const n=[14,15,16],i=n.indexOf(Number(b.dataset.section));const v=n[(i+(e.key==='ArrowRight'?1:2))%3];go(v,0);$('tab'+v).focus()})});
+$('exercise').addEventListener('input',()=>{resetCorrection(true);clearTimeout(timer);timer=setTimeout(()=>{draft();save()},180)});
+$('exercise').addEventListener('change',()=>{resetCorrection(true);draft();save()});
+window.addEventListener('pagehide',()=>{if(exercise){draft();save();}});
+$('next').onclick=()=>{if(xMode()==='train'){enter14('exam');return;}const n=state.section,i=state.index;if(i+1<COUNTS[n])go(n,i+1);else go(n===16?14:n+1,0)};
+$('check').onclick=async()=>{
+ if($('check').disabled||!exercise)return;
+ $('check').disabled=true;const x=exercise,stamp=revision,e=xMode()==='train'?{}:stats(),f=$('feedback');
+ draft(); e.attempts=(e.attempts||0)+1;e.last=new Date().toISOString();save();
+ let r;try{r=await x.check()}catch(err){r={ok:false,message:'Не удалось проверить: '+(err?.message||err)}}
+ if(r?.ok){if(!e.solved)e.solvedAt=new Date().toISOString();e.solved=true;}
+ save();update();
+ if(stamp===revision){$('reveal').hidden=true;setCorrection(r);f.className='feedback '+(r?.ok?'good':'bad');f.textContent=r?.message||'Проверка не вернула результат.';$('check').disabled=false;}
+};
+function reveal(type){
+ const x=(type==='hint'?correction?.help:null)||exercise?.[type];if(!x)return;
+ if(xMode()!=='train'){const e=stats();e[type]=true;}save();
+ const target=$('reveal');target.textContent=(type==='hint'?'Подсказка\n':'Разбор\n')+x+(type==='solution'&&state.section===15?'\n\nПочему это работает: «нц пока» проверяет, свободен ли следующий шаг. Команды между «нц пока» и «кц» повторяются. Когда путь перекрыт, Робот выходит из цикла. Место команды «закрасить» зависит от того, какие клетки требует условие.':'');target.hidden=false;target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
+}
+$('hint').onclick=()=>reveal('hint');$('solution').onclick=()=>reveal('solution');
+$('export').onclick=()=>{refreshHome();$('exportDialog').showModal();};
+$('closeExport').onclick=()=>$('exportDialog').close();
+$('csv').onclick=()=>{const rows=report();download('ОГЭ-результаты.csv',csvString([['Задание','Вариант','Попытки','Результат','Подсказка','Разбор','Последняя попытка (UTC)','Решено (UTC)'],...rows.map(x=>Object.values(x))]),'text/csv;charset=utf-8');};
+$('json').onclick=()=>download('ОГЭ-результаты.json',JSON.stringify({version:1,source:'ОГЭ 14–16',exportedAt:new Date().toISOString(),results:report()},null,2),'application/json');
+$('reset').onclick=()=>{if(confirm('Удалить все результаты и черновики этого тренажёра из текущего браузера?')){clearTimeout(timer);state=blank();exercise=null;showHome(true)}};
+const homeSections=[14,15,16];
+function canResume(){
+ return state.opened===true || (state.opened!==false &&
+  (state.section!==14 || state.index!==0 || !!state.xMode || Object.keys(state.draft).length>0 || Object.keys(state.log).length>0));
+}
+function currentStage(){
+ if(state.section===14)return xMode();
+ return state.lessonView===true?'lesson':state.lessonView===false?'exam':
+  (Object.hasOwn(state.draft,key())||Object.hasOwn(state.log,key())||state.index!==0?'exam':'lesson');
+}
+function refreshHome(){
+ const resume=canResume(), line=$('resume-line'), label=$('start-main').firstChild;
+ label.nodeValue=resume?'Продолжить ':'Начать с нуля ';
+ line.hidden=!resume;
+ const stage=currentStage();
+ line.textContent=resume?'Вернёшься к №'+state.section+' · '+(stage==='lesson'?'Обучение':stage==='train'?'Учебный пример':'Вариант '+(state.index+1)):'';
+ $('home-storage').textContent=writable?'Без регистрации. Черновики и результаты сохраняются в этом браузере.':'В этом браузере сохранение недоступно. Перед закрытием скачай результаты.';
+ const done=homeSections.reduce((amount,n)=>amount+Array.from({length:COUNTS[n]},(_,i)=>state.log[n+'-'+i]?.solved).filter(Boolean).length,0);
+ $('result-count').textContent='Решено '+done+' из '+total+'.';
+}
+function switchHome(atHome){
+ if(atHome)document.body.classList.remove('guide14-mode');
+ $('oge-home').hidden=!atHome;
+ $('study').hidden=atHome;
+ $('study-hero').hidden=atHome;
+ $('home-back').hidden=atHome;
+ document.querySelector('.mast').classList.toggle('home-mast',atHome);
+}
+function showHome(moveFocus=false){
+ clearTimeout(timer);
+ draft();
+ exercise=null;
+ revision++;
+ save();
+ switchHome(true);
+ refreshHome();
+ if(moveFocus){$('home-title').focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function startRoute(kind,n=14){
+ clearTimeout(timer);
+ draft();
+ exercise=null;
+ if(kind!=='resume'){
+  state.section=n;
+  state.index=0;
+  if(n===14)state.xMode=kind==='lesson'?'lesson':'exam';
+  else state.lessonView=kind==='lesson';
+ }
+ state.opened=true;
+ switchHome(false);
+ save();
+ show(true);
+ window.scrollTo(0,0);
+}
+$('start-main').onclick=()=>startRoute(canResume()?'resume':'lesson');
+$('start-practice').onclick=()=>startRoute('exam');
+document.querySelectorAll('[data-home-lesson]').forEach(b=>b.onclick=()=>startRoute('lesson',Number(b.dataset.homeLesson)));
+$('home-back').onclick=()=>showHome(true);
+
+showHome();
+
+</script></body></html>
