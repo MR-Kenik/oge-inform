@@ -49,6 +49,58 @@
 .guide14-mode #study-hero{display:none}
 .guide14-mode #study{padding-top:0}
 .guide14-mode #study .tabs{margin:-28px 0 14px}
+#x-lesson .g14-progress{width:min(220px,100%)}
+#x-lesson .g14-progress span{flex:1}
+#x-lesson .g14-row-header,#x-lesson .g14-row{grid-template-columns:32px minmax(0,1fr) minmax(0,1.4fr) 40px}
+#x-lesson .g14-row-header span{overflow-wrap:anywhere}
+#x-lesson .x-grid-wrap{height:320px;overscroll-behavior:auto}
+#x-lesson .x-grid{min-width:0;width:max-content;font-size:15px;user-select:none}
+#x-lesson .x-grid :is(th,td){min-width:66px;width:66px;height:26px}
+#x-lesson .x-grid th:first-child{min-width:34px;width:34px}
+#x-lesson .x-grid :is(th,td):nth-child(4){min-width:112px;width:112px}
+#x-lesson .x-grid :is(th,td):is(:nth-child(3),:nth-child(6),:nth-child(9)){min-width:76px;width:76px}
+#x-lesson .x-grid td span{max-width:62px}
+#x-lesson .x-grid td:nth-child(4) span{max-width:102px}
+#x-lesson .x-grid .g14-source{background:#e8f4fd;color:#154767}
+#x-lesson .x-grid .g14-target{background:#fff2cf;box-shadow:inset 0 0 0 1px #b6781a}
+#x-lesson .x-grid .x-selected{background:#d2f3e3;color:#0d4229;box-shadow:inset 0 0 0 1px #3a9067}
+#x-lesson .x-caption,#x-lesson .x-tools:has(+.x-charttools:not([hidden])){display:none}
+#x-lesson .x-tools{font-size:.87rem}
+#x-lesson .x-form input,#x-lesson .x-charttools :is(select,input){width:100%;font-size:15px}
+#x-lesson .x-form #x-name{width:5.4rem}
+#x-lesson .x-book button{min-height:34px}
+#x-lesson .x-footer{align-items:flex-start}
+#x-lesson .x-footer span{overflow-wrap:anywhere}
+#x-lesson .x-book{margin-top:.65rem}
+#x-lesson .g14-demo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:.95rem;background:#edf6f1;padding:10px 13px;border-radius:10px;overflow-wrap:anywhere}
+#x-lesson .g14-demo table{border-collapse:collapse;min-width:0;width:auto;font-size:.95rem}
+#x-lesson .g14-demo :is(th,td){border:1px solid #90b4a1;padding:3px 10px;background:white}
+#x-lesson .g14-demo th{background:#e2eee5}
+#x-lesson .g14-demo>div{flex:1;min-width:min(100%,235px)}
+#x-lesson .g14-demo code{font-size:.93rem;white-space:normal;overflow-wrap:anywhere;user-select:all}
+#x-lesson .g14-demo button{font-size:.86rem}
+#x-lesson .g14-mini{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#x-lesson .g14-mini button{font-size:.88rem;min-height:38px;padding:6px 11px}
+#x-lesson #g14-task p{margin:8px 0}
+#x-lesson #g14-title{scroll-margin:10px}
+#x-lesson .x-charttools label{flex:1;min-width:min(100%,135px)}
+#x-lesson .x-charttools button#x-add{background:#08775a;color:white}
+@media(max-width:500px){
+ #x-lesson .x-grid-wrap{height:286px}
+ #x-lesson .x-chart{width:min(310px,70vw)}
+ #x-lesson .x-form{padding:5px;gap:4px}
+ #x-lesson .x-ribbon{padding:4px;gap:3px}
+ #x-lesson .x-ribbon button{font-size:.83rem;padding:4px 6px}
+ #x-lesson .g14-demo code{font-size:.85rem}
+}
+#x-lesson .g14-mini{margin:0 0 .45rem}
+#x-lesson .g14-head h2{margin-bottom:4px}
+#x-lesson .x-chart svg text{font-size:15px}
+#x-lesson .x-charttools label{flex:1 1 124px;min-width:min(100%,124px)}
+#x-lesson .x-charttools label:nth-child(3){flex-basis:160px}
+#x-lesson .x-charttools button{padding:5px 7px}
+#x-lesson #g14-task details code{overflow-wrap:anywhere;white-space:normal}
+
 .g14{margin-top:14px;min-width:0}
 .g14-head{display:flex;align-items:center;justify-content:space-between;gap:7px 14px;flex-wrap:wrap}
 .g14-head h2{flex-basis:100%}
@@ -95,6 +147,32 @@ body:has(#lesson>.guided15[open]) .work{width:min(100%,850px);margin-inline:auto
 #lesson>.guided15[open]{border:0;background:transparent;padding:0}
 #lesson>.guided15[open]>summary{margin-bottom:10px}
 #lesson>.guided15[open] .g15{padding-bottom:2px}
+.r15lesson{overflow-wrap:anywhere;line-height:1.45}
+.r15lesson .g14-head h2{margin-bottom:0;font-size:clamp(1.35rem,3vw,1.8rem)}
+.r15lesson .g14-head select{font-size:.92rem;padding:5px 8px;max-width:100%;min-width:0}
+.r15lesson .r15-panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px;margin:12px 0}
+.r15lesson .r15-pane{border:1px solid #ccdeda;border-radius:14px;padding:12px;min-width:0}
+.r15lesson .r15-view{background:#f2f8f6;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:7px}
+.r15lesson .r15-view svg{width:var(--rw);margin:4px auto!important;max-width:100%;height:auto}
+.r15lesson .r15-legend{font-size:.89rem;line-height:1.5;color:#294a44}
+.r15lesson .r15-note{font-size:.93rem;color:#355750;margin:4px 0}
+.r15lesson .r15-num{font-size:.88rem;color:#1c5f4c;font-weight:700}
+.r15lesson .r15-rows{padding:7px 0;border-radius:10px;background:#f3f6f7;counter-reset:rline;font-size:.95rem;overflow-wrap:anywhere}
+.r15lesson .r15-rows code{display:flex;padding:3px 7px;line-height:1.45;white-space:pre-wrap;min-width:0}
+.r15lesson .r15-rows code:before{content:counter(rline);counter-increment:rline;width:1.6em;flex:none;color:#516c71}
+.r15lesson .r15-active{background:#ffedb9;color:#513302;box-shadow:inset 4px 0 #b3760a}
+.r15lesson .r15-sub,.r15-practice .g15-buttons{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.r15lesson .r15-sub{margin:8px 0}
+#lesson .r15lesson .r15-sub button{padding:6px 10px}
+#lesson .r15lesson button[aria-pressed=true]{color:#005740;border-color:#509d8d;background:#e0f5eb}
+#lesson .r15lesson button.r15-attention{background:#ffedb9;border-color:#c49c47;color:#493b0f}
+.r15lesson #g15-code{min-height:130px;line-height:1.38;padding:8px}
+.r15lesson .r15-pick{justify-content:flex-start}
+#lesson .r15lesson .r15-pick button{font-family:ui-monospace,Consolas,monospace;font-size:.95rem;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.r15lesson .r15-label{display:block;color:#1b594b;font-weight:750;margin:0 0 7px}
+.r15lesson .g14-feedback,.r15-practice .r15-msg{overflow-wrap:anywhere}
+.r15-practice .r15-msg:not(:empty){padding:8px 12px;border-radius:10px;background:#edf5f9}
+@media(max-width:450px){.r15lesson .r15-pane{padding:9px}.r15lesson .r15-panes{gap:7px}.r15lesson .r15-sub{gap:5px}.r15lesson .r15-rows{font-size:.88rem}}
 .g15-boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:9px 0}
 .g15-board{background:#edf6f1;border:1px solid #bfd7cc;border-radius:12px;padding:10px;color:#245241;min-width:0}
 .g15-board strong{display:block;font-size:.92rem;margin-bottom:6px}
@@ -117,7 +195,37 @@ body:has(#lesson>.guided15[open]) .work{width:min(100%,850px);margin-inline:auto
  body:has(#lesson>.guided15[open]) .tab{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center}
  body:has(#lesson>.guided15[open]) .tab span{flex-basis:auto;margin:0}
 }
-.g16-progress span{width:25%}
+.g16 .g16-progress{width:min(230px,100%)}
+.g16 .g16-progress span{flex:1}
+.g16 code,.g16 button,.g16 .g14-feedback{overflow-wrap:anywhere}
+.g16 #g16-title{scroll-margin:32px;margin-bottom:6px}
+.g16 .g16-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}
+.g16 .g16-panel{background:white;border:1px solid #c7dcd1;padding:12px;border-radius:12px;min-width:0}
+.g16 .g16-label{display:block;color:#2d5a50;font-size:.92rem;font-weight:700;margin-bottom:4px}
+.g16 .g16-code{display:block;white-space:pre-wrap;font-size:.94rem;line-height:1.75;background:#eef6f2;border-radius:8px;padding:8px;color:#143f36}
+.g16 .g16-code span{display:block;padding:1px 5px;border-left:3px solid transparent}
+.g16 .g16-code .now{border-color:#be7816;background:#ffedbc;color:#453009}
+.g16 .g16-console{display:flex;gap:12px;align-items:start;flex-wrap:wrap}
+.g16 .g16-console>div{flex:1;min-width:62px}
+.g16 .g16-console code{display:block;white-space:pre-line;line-height:1.5}
+.g16 .g16-console code span{color:#5d746e;display:block;padding:0 6px}
+.g16 .g16-console .read{color:#1b332f}
+.g16 .g16-console .now{background:#ffedbc;color:#453009;font-weight:bold}
+.g16 .g16-output{display:block;white-space:pre-line;border-left:3px solid #4b9d86;background:#e6f4ee;padding:6px 10px;overflow-wrap:anywhere}
+.g16 .g16-mark{background:#ffedbc;color:#453009;border-radius:3px;padding:1px 3px}
+#lesson .g16 button[aria-pressed=true],#lesson .g16 button[aria-current=step]{background:#e2f5ea;color:#155d46;border-color:#50967f}
+#lesson .g16 .g16-nav button{text-align:left;font-size:.94rem;padding:6px 10px}
+.g16 .g16-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:5px;margin:8px 0}
+.g16 .g16-samples{display:grid;gap:5px}
+.g16 .g16-check{border-left:3px solid #91aaa2;padding:5px 8px;background:#fff;overflow-wrap:anywhere}
+.g16 .g16-check.good{border-color:#2b7c58;background:#e3f7ed}
+.g16 .g16-check.bad{border-color:#c58235;background:#fff0d9}
+.g16 .g16-small{font-size:.92rem;color:#355449}
+.g16 .g16-split textarea{font-size:.96rem}
+.g16 .g16-pair{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.g16 .g16-pair>label{flex:1}
+@media(max-width:520px){.g16 .g16-panel{padding:9px}.g16 .g16-trace th,.g16 .g16-trace td{padding:6px 3px}.g16 .g16-code{padding:5px}.g16 .g16-code span{padding:0 3px}}
+
 .g16-meter{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
 .g16-meter strong{padding:6px 9px;border-radius:8px;background:#dff1e7;color:#23593f;font:700 .94rem ui-monospace,Consolas,monospace}
 .g16-trace{border-collapse:collapse;width:100%;margin:7px 0;text-align:left}
@@ -153,6 +261,16 @@ body:has(#lesson>.guided15[open]) .work{width:min(100%,850px);margin-inline:auto
 .correction-actions{display:flex;gap:8px;flex-wrap:wrap}
 #correction-hint{margin:8px 0 0;min-height:44px}
 .correction-actions button{-webkit-tap-highlight-color:transparent}
+.lesson-mode #study-hero,.lesson-mode #study .sidebar{display:none}
+.lesson-mode .layout{grid-template-columns:minmax(0,1fr)}
+.lesson-mode .work{width:min(100%,870px);margin-inline:auto}
+.lesson-route{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px;padding:5px;border:1px solid #cbdbd3;border-radius:12px;background:#edf5f0}
+#lesson .lesson-route button{min-height:44px;background:white;color:#1b513f}
+#lesson .lesson-route button[aria-current="step"]{color:white;background:#006451;border-color:#006451}
+#title,#g14-title,#g15-title,#g16-title{scroll-margin-top:14px}
+.practice-example{margin:0 0 12px;min-height:44px;background:#edf5f0;color:#174e3d}
+.lesson-topic-body .details{margin-top:12px}
+@media(max-width:480px){.lesson-route button{flex:1 1 125px}}
 </style></head><body>
 <header class="mast home-mast"><div class="frame"><div class="top"><div class="brand"><div class="logo">ОГЭ</div>Информатика</div><div class="home-bar"><button type="button" id="home-back" class="btn" hidden>На главную</button><button type="button" id="export" class="btn">Мои результаты</button></div></div><div class="hero" id="study-hero" hidden><div><div class="tag">Практическая часть</div><h1>Задания 14–16</h1><p>Работай с таблицами, программируй Робота и решай задачи на Python. Начинай без регистрации и возвращайся к своим решениям.</p></div><div class="meterbox"><div><strong id="score">0</strong><span id="scoreTotal"></span></div><progress id="progressBar" value="0" max="1" aria-label="Общий прогресс"></progress><div class="hint-small">Решено заданий</div></div></div></div></header>
 <main>
@@ -164,7 +282,7 @@ body:has(#lesson>.guided15[open]) .work{width:min(100%,850px);margin-inline:auto
       <div class="home-actions"><button type="button" class="primary" id="start-main">Начать с нуля <span aria-hidden="true">→</span></button><button type="button" id="start-practice">Перейти к заданиям</button></div>
       <p class="resume-line" id="resume-line" hidden></p>
     </div>
-    <aside class="home-guide"><h2>Как проходит обучение</h2><ol><li>Смотри короткий разбор</li><li>Пробуй на учебном примере</li><li>Решай похожее задание сам</li></ol></aside>
+    <aside class="home-guide"><h2>Как проходит обучение</h2><ol><li>Посмотри, что делать и зачем</li><li>Повтори шаги и проверь результат</li><li>Реши похожее задание самостоятельно</li></ol></aside>
   </div></div>
   <div class="home-frame home-topics" id="home-topics">
     <h2>Выбери тему</h2>
@@ -179,7 +297,7 @@ body:has(#lesson>.guided15[open]) .work{width:min(100%,850px);margin-inline:auto
 <section class="frame" id="study" hidden>
 <div class="tabs" role="tablist" aria-label="Номер задания"><button type="button" class="tab" id="tab14" role="tab" aria-controls="panel" data-section="14"><span>14</span>Таблицы</button><button type="button" class="tab" id="tab15" role="tab" aria-controls="panel" data-section="15"><span>15</span>Робот</button><button type="button" class="tab" id="tab16" role="tab" aria-controls="panel" data-section="16"><span>16</span>Python</button></div>
 <div class="layout"><aside class="sidebar box"><details id="choose" open><summary>Варианты</summary><p class="hint-small" id="sectionProgress"></p><div class="variants" id="variants"></div></details><div class="hint-small" style="margin-top:12px" id="storageStatus"></div></aside>
-<article class="work box" id="panel" role="tabpanel"><section id="lesson" aria-label="Обучение"></section><div id="practiceLabel" class="eyebrow" tabindex="-1">Самостоятельная практика</div><div id="position" class="eyebrow"></div><h2 id="title" tabindex="-1"></h2><div id="exercise" class="exercise"></div><div class="actions"><button type="button" id="check" class="primary">Проверить</button><button type="button" id="hint">Подсказка</button><button type="button" id="solution">Разбор</button><button type="button" id="next">Следующее →</button></div><div id="attempt-result"><div id="feedback" class="feedback" role="status" aria-live="polite"></div><p id="correction-code" hidden></p><div class="correction-actions"><button type="button" id="correction-jump" hidden></button><button type="button" id="correction-hint" hidden>Объяснить ошибку</button></div><div id="reveal" class="reveal" role="status" tabindex="-1" hidden></div></div></article></div>
+<article class="work box" id="panel" role="tabpanel"><section id="lesson" aria-label="Обучение"></section><div id="practiceLabel" class="eyebrow" tabindex="-1">Самостоятельная практика</div><div id="position" class="eyebrow"></div><h2 id="title" tabindex="-1"></h2><button type="button" class="practice-example" id="practice-example" hidden>Разобрать похожий пример</button><div id="exercise" class="exercise"></div><div class="actions" id="practice-actions"><button type="button" id="check" class="primary">Проверить</button><button type="button" id="hint">Подсказка</button><button type="button" id="solution">Разбор</button><button type="button" id="next">Следующее →</button></div><div id="attempt-result"><div id="feedback" class="feedback" role="status" aria-live="polite"></div><p id="correction-code" hidden></p><div class="correction-actions"><button type="button" id="correction-jump" hidden></button><button type="button" id="correction-hint" hidden>Объяснить ошибку</button></div><div id="reveal" class="reveal" role="status" tabindex="-1" hidden></div></div></article></div>
 </section><footer class="foot home-frame"><span>Авторские варианты в формате ОГЭ, не официальный банк ФИПИ.</span><button type="button" id="reset">Сбросить прогресс…</button></footer></main>
 <dialog id="exportDialog"><h2>Мои результаты</h2><p id="result-count"></p><p>ФИО и введённые решения не выгружаются. В отчёте: номер и вариант задания, попытки, результат, использование подсказки и разбора.</p><div class="actions"><button type="button" id="csv" class="primary">Скачать CSV</button><button type="button" id="json">Скачать JSON</button><button type="button" id="closeExport">Закрыть</button></div></dialog>
 <script>
@@ -233,7 +351,7 @@ const D=['вправо','вниз','влево','вверх'], S=['справа'
 const names=['Прямой коридор','Два колена','Три участка','Длинная лестница','Пять участков','Шесть участков'];
 const goals=['Закрась все клетки коридора, включая старт и финиш.','Закрась все клетки, кроме стартовой.','Закрась только клетки поворотов и финиш.'];
 function maps(i,t){if(i>=18)return openMap(i,t);const n=1+i%6,mode=Math.floor(i/6), a=(n-1+mode)%4,b=(a+((n+mode)%2?1:3))%4, dirs=Array.from({length:n},(_,k)=>k%2?b:a);let x=t%2,y=t%3;const path=[K(x,y)], edges=new Set(),ends=[];
-dirs.forEach((d,k)=>{let l=1+((k*7+i*3+t*(k+1))%4);for(let z=0;z<l;z++){const p=K(x,y);x+=V[d][0];y+=V[d][1];const q=K(x,y);path.push(q);edges.add(E(p,q));}ends.push(K(x,y));});return {path,edges,dirs,start:path[0],end:path.at(-1),targets:new Set(mode===0?path:mode===1?path.slice(1):ends)};}
+dirs.forEach((d,k)=>{let l=1+((k*7+i*3+t*(2*k+1))%4);for(let z=0;z<l;z++){const p=K(x,y);x+=V[d][0];y+=V[d][1];const q=K(x,y);path.push(q);edges.add(E(p,q));}ends.push(K(x,y));});return {path,edges,dirs,start:path[0],end:path.at(-1),targets:new Set(mode===0?path:mode===1?path.slice(1):ends)};}
 
 function openMap(i,t){
  const v=i-18, rectangle=v>=6, code=v%6, rot=code%4, flip=code>=4;
@@ -270,7 +388,7 @@ function openMap(i,t){
  if(rectangle){
    instructions='Четыре стены образуют прямоугольник. В '+edge(2)+' и '+edge(1)+' стенах есть по одному проходу. Проходы не примыкают к углам. Робот находится снаружи, у угла между этими стенами, и стартует рядом с '+edge(2)+' стеной. Размер прямоугольника, положение и ширина проходов неизвестны.'+angle+' Закрасьте изнутри все клетки, прилегающие к стенам, но не клетки проходов. Конечная клетка произвольна.';
    lines=[...loop('не '+free(0),[move(3)]),move(0),...loop(free(3),[move(3)]),...loop(free(0),[all,move(0)]),all,...loop(free(1),[move(1),all]),...loop(free(2),[...when('не '+free(1),[all]),move(2)]),...loop(free(3),[...when('не '+free(2),[all]),move(3)])];
-   hint='Снаружи двигайся '+move(3)+' вдоль стены, пока '+side(0)+' закрыто. В проходе сделай шаг в комнату. Затем обойди рамку изнутри. Когда идёшь вдоль стены с проёмом, отдельно проверяй стену сбоку: отсутствие стены означает, что клетку прохода красить нельзя.';
+   hint='Снаружи двигайся '+move(3)+' вдоль стены, пока '+side(0)+' закрыто. В проходе сделай шаг в комнату. Дойди до угла. Обходи стороны изнутри по очереди, меняя направление в каждом углу. На стороне с проёмом делай шаг вдоль неё при каждом повторе, но крась текущую клетку только там, где есть стена сбоку.';
  }else{
    instructions='На поле есть прямая стена неизвестной длины. Робот начинает у её первого участка с той стороны, которую показывает рисунок. От старта стена тянется в направлении «'+move(0)+'». Нужно закрасить все клетки рядом со стеной на стороне Робота. Не закрашивайте первую клетку за концом стены. Конечная клетка произвольна.';
    lines=loop('не '+free(1),[all,move(0)]);
@@ -320,8 +438,8 @@ function parse(code){
  if((m=s.match(/^если (.+) то$/))){const f=pred(m[1],n),yes=seq(['иначе','все'],depth+1);let no=[];if(rows[i]?.[0]==='иначе'){i++;no=seq(['все'],depth+1);}if(rows[i++]?.[0]!=='все')throw Error('После условия со строки '+n+' нужна команда «все».');out.push({s:'if',n,f,yes,no});continue;}throw Error('Строка '+n+': неизвестная или лишняя команда «'+s+'».');}return out;}
  return seq([],0);
 }
-function run(ast,g,emit){let pos=g.start, steps=0;const paint=new Set();function neighbor(d){const [x,y]=pos.split(',').map(Number);return K(x+V[d][0],y+V[d][1]);}const free=d=>g.edges.has(E(pos,neighbor(d)))||g.unbounded&&!g.known.has(neighbor(d)), test=f=>{const ok=f(free,paint.has(pos));emit?.({pos,paint:new Set(paint),step:'Проверка условия: '+(ok?'да, выполняем блок.':'нет, пропускаем блок или выходим из цикла.')});return ok;};function tick(n){if(++steps>10000)throw Error('Строка '+n+': превышен лимит шагов. Возможно, цикл не заканчивается.');}
- function exec(list){for(const c of list){tick(c.n);if(c.s===all){paint.add(pos);emit?.({pos,paint:new Set(paint),step:'«закрасить»: цвет меняется, Робот остаётся на месте.'});}else if(c.s==='if')exec(test(c.f)?c.yes:c.no);else if(c.s==='loop'){for(let k=0;c.f?test(c.f):k<c.count;k++){tick(c.n);exec(c.yes);}}else{const d=D.indexOf(c.s);if(!free(d))throw Error('Строка '+c.n+': Робот упёрся в стену.');pos=neighbor(d);if(g.unbounded&&!g.known.has(pos))throw Error('Строка '+c.n+': Робот ушёл за границу проверяемого поля. Это не стена; проверьте, где алгоритм должен остановиться.');emit?.({pos,paint:new Set(paint),step:'«'+c.s+'»: Робот переходит на одну клетку.'});}}}
+function run(ast,g,emit){let pos=g.start, steps=0;const paint=new Set();function neighbor(d){const [x,y]=pos.split(',').map(Number);return K(x+V[d][0],y+V[d][1]);}const free=d=>g.edges.has(E(pos,neighbor(d)))||!!g.unbounded&&!g.known.has(neighbor(d)), test=c=>{const ok=c.f(free,paint.has(pos));emit?.({n:c.n,pos,paint:new Set(paint),step:ok?'Да. Выполняем команды внутри.':c.s==='loop'?'Нет. Выходим из цикла и переходим за «кц».':c.no.length?'Нет. Выполняем команды после «иначе».':'Нет. Пропускаем команды до «все».'});return ok;};function tick(n){if(++steps>10000)throw Error('Строка '+n+': превышен лимит шагов. Возможно, цикл не заканчивается.');}
+ function exec(list){for(const c of list){tick(c.n);if(c.s===all){paint.add(pos);emit?.({n:c.n,pos,paint:new Set(paint),step:'«закрасить»: цвет меняется, Робот остаётся на месте.'});}else if(c.s==='if')exec(test(c)?c.yes:c.no);else if(c.s==='loop'){for(let k=0;c.f?test(c):k<c.count;k++){tick(c.n);exec(c.yes);}}else{const d=D.indexOf(c.s);if(!free(d))throw Error('Строка '+c.n+': Робот упёрся в стену.');pos=neighbor(d);if(g.unbounded&&!g.known.has(pos))throw Error('Строка '+c.n+': Робот ушёл за границу проверяемого поля. Это не стена; проверьте, где алгоритм должен остановиться.');emit?.({n:c.n,pos,paint:new Set(paint),step:'«'+c.s+'»: Робот переходит на одну клетку.'});}}}
  try{exec(ast);}catch(e){return {ok:false,message:e.message,pos,paint};}const missing=[...g.targets].filter(x=>!paint.has(x)).length, extra=[...paint].filter(x=>!g.targets.has(x)).length;
  return {ok:!missing&&!extra&&(!g.end||pos===g.end),message:[missing?'Не закрашено нужных клеток: '+missing+'.':'',extra?'Лишних закрашенных клеток: '+extra+'.':'',!g.end||pos===g.end?'':'Робот остановился не на финише.'].filter(Boolean).join(' '),pos,paint};
 }
@@ -332,6 +450,45 @@ function svg(g,res){const xy=g.path.map(p=>p.split(',').map(Number)), minX=Math.
 }
 r15Demo=renderRobotExamples;
 robotLessonApi={
+ trace(code,g){
+   const frames=[];
+   const result=run(parse(code),g,f=>{if(frames.length<600)frames.push(f);});
+   return {frames,result};
+ },
+ bend(dx,dy){
+   const path=[K(0,0)],edges=new Set();
+   function extend(q){edges.add(E(path.at(-1),q));path.push(q);}
+   for(let x=1;x<=dx;x++)extend(K(x,0));
+   for(let y=1;y<=dy;y++)extend(K(dx,y));
+   return {path,edges,start:path[0],end:path.at(-1),corner:K(dx,0),targets:new Set(path)};
+ },
+ scene(w,h,start,end,targets,walls=[]){
+   const path=[],edges=new Set(),barriers=new Set(walls.map(([a,b])=>E(a,b)));
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+     const a=K(x,y);path.push(a);
+     for(const b of [x+1<w&&K(x+1,y),y+1<h&&K(x,y+1)])if(b&&!barriers.has(E(a,b)))edges.add(E(a,b));
+   }
+   return {path,edges,start,end,targets:new Set(targets)};
+ },
+ free(g,p,d){
+   const [x,y]=p.split(',').map(Number),q=K(x+V[d][0],y+V[d][1]);
+   return g.edges.has(E(p,q))||(!!g.unbounded&&!g.known.has(q));
+ },
+ wall(n){
+   const path=[],walls=new Set(),edges=new Set(),targets=new Set();
+   for(let y=0;y<2;y++)for(let x=0;x<n+2;x++){
+     path.push(K(x,y));
+     if(x>0)edges.add(E(K(x-1,y),K(x,y)));
+     if(y===1){
+       const gap=x===0||x===n+1;
+       (gap?edges:walls).add(E(K(x,0),K(x,1)));
+       if(!gap)targets.add(K(x,0));
+     }
+   }
+   return {path,walls,edges,targets,start:K(1,0),end:null,unbounded:true,known:new Set(path)};
+ },
+ svg,
+
  corridor(length,left=false,shouldPaint=false){
   const path=Array.from({length},(_,i)=>K(i,0));
   const edges=new Set(path.slice(1).map((c,i)=>E(path[i],c)));
@@ -354,8 +511,38 @@ return function robot(taskIndex){
    if(render)draw(g,first,0,'все четыре поля пройдены');
    return {ok:true,message:'Верно: программа сработала на всех четырёх размерах поля.'};
  }catch(e){if(render)draw(g,null,0,'исходное состояние');return {ok:false,message:e.message};}}
- const core=g.unbounded?'<div class="x-paper"><strong>Выполните задание.</strong><p>'+g.instructions+'</p><div class="r15-figures"><figure>'+svg({...g,hideTargets:true})+'<figcaption>Пример поля</figcaption></figure><figure>'+svg(g)+'<figcaption>Клетки, которые нужно закрасить</figcaption></figure></div><p>Робот не должен разрушиться. Алгоритм должен завершиться и работать при всех допустимых размерах. Четыре проверки тренажёра меняют размеры и положение проходов.</p></div>':'';
- return {title:g.unbounded?g.title:names[i%6]+' · '+['Весь путь','Без старта','Только повороты'][mode],body:(core||'<p>'+goals[mode]+' Робот должен остановиться на финише. Порядок поворотов не меняется, длины участков могут отличаться.</p>')+'<p id="'+caseId+'" class="robot-case">Поле 1 из 4 · исходное состояние</p><div id="'+mapId+'">'+svg(g)+'</div><p>Круг — Робот. Если указан финиш, он обозначен буквой Ф. После запуска зелёным показаны уже закрашенные клетки. Проверка запускает один код на четырёх полях разной длины. При ошибке здесь появится именно то поле, на котором программа не справилась.</p><label for="'+id+'">Программа Робота</label><textarea id="'+id+'" rows="9" spellcheck="false" maxlength="12000" placeholder="По одной команде на строку"></textarea><details class="details"><summary>Команды тренажёра</summary><p>По одной команде на строку: вверх, вниз, влево, вправо, закрасить. Обёртка «алг / нач / кон» необязательна.</p><pre>нц пока справа свободно\n  вправо\nкц\n\nесли клетка чистая то\n  закрасить\nвсе</pre><p>Девять команд из задания: четыре направления, «закрасить» и четыре проверки «… свободно». Слова «если», «то», «все», «нц пока», «кц», а также «не», «и», «или» управляют алгоритмом, но сами не двигают Робота.</p></details>',hint:g.hint||'Посмотри, в какую сторону открыт первый участок. Иди в этом направлении циклом «нц пока … свободно». '+(mode===0?'Закрась старт до первого шага и затем закрашивай клетки после каждого шага.':mode===1?'Закрашивай после каждого шага, но не до первого.':'Закрашивай только после выхода из каждого цикла.'),solution,check:(code)=>grade(typeof code==='string'?code:el()?.value||'',typeof document!=='undefined'),verify:(code)=>grade(code,false),capture:()=>el()?.value||'',restore:(value)=>{const a=el();if(a&&typeof value==='string')a.value=value.slice(0,12000);}};
+ function mountTrace(){
+   const editor=el(),caption=document.getElementById(caseId);
+   if(!editor||!caption)return;
+   const box=document.createElement('div');box.className='r15-practice';
+   box.innerHTML='<div class="g15-buttons"><label>Поле <select aria-label="Поле для разбора"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><button type="button" id="r15-step">Шаг</button><button type="button" id="r15-run">Запустить</button><button type="button" id="r15-reset">Сброс поля</button></div><div class="r15-msg" role="status"></div>';
+   document.getElementById(mapId).after(box);
+   const sel=box.querySelector('select'),[stepB,runB,resetB]=box.querySelectorAll('button'),msg=box.lastElementChild;
+   let t=0,field=g,at=0,trial=null;
+   function reset(){
+     at=0;trial=null;stepB.disabled=false;msg.textContent='';
+     t=sel.selectedIndex;field=maps(i,t);draw(field,null,t,'исходное состояние');
+   }
+   function play(full){
+     try{
+       if(!trial)trial=robotLessonApi.trace(editor.value,field);
+       const {frames,result}=trial;let frame;
+       if(full||at===frames.length){frame=result;at=frames.length;}
+       else frame=frames[at++];
+       const last=full||frame===result||at===frames.length&&frames.length<600&&!/Строка \d+/.test(result.message);
+       draw(field,last?result:frame,t,last?'запуск завершён':'шаг '+at);
+       const line=frame.n?'Строка '+frame.n+' · '+editor.value.split('\n')[frame.n-1].trim()+'. '+frame.step+' ':'';
+       msg.textContent=line+(last?(result.ok?'Это поле пройдено. Нажми «Проверить», чтобы проверить все четыре.':result.message):at===600?'Показаны первые 600 шагов. Дальше будет итог.':'');
+       stepB.disabled=last;
+     }catch(e){msg.textContent=e.message;}
+   }
+   sel.onchange=reset;resetB.onclick=reset;stepB.onclick=()=>play(false);runB.onclick=()=>play(true);
+   editor.addEventListener('input',reset);
+   const check=this.check;
+   this.check=(...args)=>{reset();const result=check(...args);sel.selectedIndex=Number(caption.textContent.match(/Поле (\d)/)?.[1]||1)-1;t=sel.selectedIndex;field=maps(i,t);return result;};
+ }
+ const core=g.unbounded?'<div class="x-paper"><strong>Выполните задание.</strong><p>'+g.instructions+'</p><p><strong>Как читать рисунок.</strong> Стены — только толстые линии. Тонкий край рисунка не стена: поле продолжается. Сначала найди направление первого шага. Затем подумай, по какому признаку пора остановиться или повернуть. Наконец, переключи поле и проверь тот же код на другом размере.</p><div class="r15-figures"><figure>'+svg({...g,hideTargets:true})+'<figcaption>Пример поля</figcaption></figure><figure>'+svg(g)+'<figcaption>Клетки, которые нужно закрасить</figcaption></figure></div><p>Робот не должен разрушиться. Алгоритм должен завершиться и работать при всех допустимых размерах. Четыре проверки тренажёра меняют размеры и положение проходов.</p></div>':'';
+ return {init:mountTrace,title:g.unbounded?g.title:names[i%6]+' · '+['Весь путь','Без старта','Только повороты'][mode],body:(core||'<p>'+goals[mode]+' Робот должен остановиться на финише. Порядок поворотов не меняется, длины участков могут отличаться.</p>')+'<p id="'+caseId+'" class="robot-case">Поле 1 из 4 · исходное состояние</p><div id="'+mapId+'">'+svg(g)+'</div><p>Круг — Робот. Если указан финиш, он обозначен буквой Ф. После запуска зелёным показаны уже закрашенные клетки. «Шаг» разбирает программу на выбранном поле. Кнопка «Проверить» запускает один код на четырёх полях. При ошибке здесь появится именно то поле, на котором программа не справилась.</p><label for="'+id+'">Программа Робота</label><textarea id="'+id+'" rows="9" spellcheck="false" maxlength="12000" placeholder="По одной команде на строку"></textarea><details class="details"><summary>Команды тренажёра</summary><p>По одной команде на строку: вверх, вниз, влево, вправо, закрасить. Обёртка «алг / нач / кон» необязательна.</p><pre>нц пока справа свободно\n  вправо\nкц\n\nесли не снизу свободно то\n  закрасить\nвсе</pre><p>Девять команд из задания: четыре направления, «закрасить» и четыре проверки «… свободно». Слова «если», «то», «все», «нц пока», «кц», а также «не», «и», «или» управляют алгоритмом, но сами не двигают Робота.</p></details>',hint:g.hint||'Посмотри, в какую сторону открыт первый участок. Иди в этом направлении циклом «нц пока … свободно». '+(mode===0?'Закрась старт до первого шага и затем закрашивай клетки после каждого шага.':mode===1?'Закрашивай после каждого шага, но не до первого.':'Закрашивай только после выхода из каждого цикла.'),solution,check:(code)=>grade(typeof code==='string'?code:el()?.value||'',typeof document!=='undefined'),verify:(code)=>grade(code,false),capture:()=>el()?.value||'',restore:(value)=>{const a=el();if(a&&typeof value==='string')a.value=value.slice(0,12000);}};
 };
 })();
 
@@ -377,15 +564,21 @@ const p16Data=[
  ['Положительная серия','Найдите наибольшее количество положительных чисел подряд. Если их нет, выведите 0.',a=>{let m=0,k=0;for(let x of a)m=Math.max(m,k=x>0?k+1:0);return m},null,'Храните длину текущей серии и её максимум. При неположительном числе текущая серия обнуляется.','n = int(input())\nr = 0\nk = 0\nfor i in range(n):\n    x = int(input())\n    if x > 0:\n        k += 1\n        r = max(r, k)\n    else:\n        k = 0\nprint(r)'],
  ['Среднее с округлением','Найдите среднее всех чисел и округлите его вниз до целого: −1,5 → −2.',a=>Math.floor(a.reduce((s,x)=>s+x,0)/a.length),null,'Сложите все числа и воспользуйтесь оператором // для округления вниз.','n = int(input())\ns = 0\nfor i in range(n):\n    s += int(input())\nprint(s // n)']
 ];
+function p16NoSlash(){
+ throw Error('Обычное деление / даёт дробный тип даже при делении на 1. В этом тренажёре доступны только целые числа. Для деления с округлением вниз используй //.');
+}
 function p16Expr(s){
+ if(/(^|[^<>=!])=(?!=)/.test(s))throw Error('Для сравнения на равенство нужен знак ==. Один знак = записывает значение.');
  let p=0,m,t=[],end=0;
  const re=/\s*(\d+|[A-Za-z_]\w*|\/\/|\*\*|==|!=|<=|>=|[()+,*/%<>-])/gy;
  while((m=re.exec(s))){t.push(m[1]);end=re.lastIndex}
+ if(t.includes('/'))p16NoSlash();
  if(s.slice(end).trim()||t.length>150)throw Error('Неподдерживаемое выражение.');
  const peek=()=>t[p], take=()=>t[p++], need=x=>{if(take()!==x)throw Error('Ожидалось «'+x+'».')};
  function atom(){
   let a=take();
   if(a==='('){let x=or();need(')');return x}
+  if(/^0\d*[1-9]/.test(a||''))throw Error('В начале ненулевого целого числа нельзя писать нули. Вместо '+a+' напиши '+a.replace(/^0+/,'')+'.');
   if(/^\d+$/.test(a||''))return ['n',+a];
   if(!/^[A-Za-z_]\w*$/.test(a||''))throw Error('Ожидалось число, переменная или вызов функции.');
   if(peek()!=='(')return ['v',a];
@@ -410,13 +603,14 @@ function p16Parse(src){
   const result=[];
   const sub=l=>{if(!lines[p]||lines[p].n<=lvl)throw Error('Нужна строка с отступом после двоеточия.');return rec(lines[p].n,l,depth+1)};
   while(p<lines.length&&lines[p].n>=lvl){
-   let {i,s,n}=lines[p++],m;
+   let {i,s,n}=lines[p++],m;const firstLine=i;
    try{
     if(n!==lvl)throw Error('Неверный отступ.');
+    if(/^(if|else|elif|for|while)\b/.test(s)&&!s.endsWith(':'))throw Error('В конце условия или заголовка цикла нужно двоеточие (:).');
     if(m=/^if (.+):$/.exec(s)){
-     const b=[[p16Expr(m[1]),sub(loop)]];
-     while(lines[p]?.n===lvl&&(m=/^elif (.+):$/.exec(lines[p].s))){p++;b.push([p16Expr(m[1]),sub(loop)])}
-     if(lines[p]?.n===lvl&&lines[p].s==='else:'){p++;b.push([['n',1],sub(loop)])}
+     const b=[[p16Expr(m[1]),sub(loop),i]];
+     while(lines[p]?.n===lvl&&(m=/^elif (.+):$/.exec(lines[p].s))){i=lines[p++].i;b.push([p16Expr(m[1]),sub(loop),i])}
+     if(lines[p]?.n===lvl&&lines[p].s==='else:'){i=lines[p++].i;b.push([['n',1],sub(loop),i])}
      result.push(['if',b]);
     }else if(m=/^for ([A-Za-z_]\w*) in (.+):$/.exec(s))result.push(['for',m[1],p16Expr(m[2]),sub(true)]);
     else if(m=/^while (.+):$/.exec(s))result.push(['while',p16Expr(m[1]),sub(true)]);
@@ -424,6 +618,13 @@ function p16Parse(src){
     else if(s==='break'||s==='continue'){if(!loop)throw Error(s+' допустимо только в цикле.');result.push([s]);}
     else if(s==='pass')result.push([s]);
     else result.push(['expr',p16Expr(s)]);
+    const node=result[result.length-1];node.line=firstLine;
+    if(node[0]==='set'&&node[2]==='/')p16NoSlash();
+    if(node[0]==='set'||node[0]==='for'){
+     const name=node[1];
+     if(['input','int','print','range','abs','min','max'].includes(name))throw Error('В тренажёре имя '+name+' занято встроенной функцией. Выбери другое имя переменной.');
+     if(/^(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)$/.test(name))throw Error('Нельзя использовать служебное слово '+name+' как имя переменной.');
+    }
    }catch(e){if(!/^Строка /.test(e.message))throw Error('Строка '+i+': '+e.message);throw e}
   }
   return result;
@@ -432,42 +633,55 @@ function p16Parse(src){
  return rec(0,false,0);
 }
 function p16Execute(tree,input){
- const vars=Object.create(null),out=[];let pc=0,fuel=60000;
+ const vars=Object.create(null),textLines=Object.create(null),out=[];
+ let pc=0,fuel=60000,currentLine=0,textLine=0;
  const tick=()=>{if(--fuel<0)throw Error('Превышен лимит шагов. Проверьте условие выхода из цикла.')};
- const num=x=>{if(typeof x==='boolean')return +x;if(typeof x!=='number'||!Number.isFinite(x)||Math.abs(x)>Number.MAX_SAFE_INTEGER)throw Error('Нужно число в поддерживаемом диапазоне.');return x};
+ const num=x=>{
+  if(typeof x==='string')throw Error('Строка '+(textLine||currentLine)+': input() возвращает текст. Чтобы считать с целым числом, напиши int(input()) вместо input().');
+  if(typeof x==='boolean')return +x;if(typeof x!=='number'||!Number.isFinite(x)||Math.abs(x)>Number.MAX_SAFE_INTEGER)throw Error('Нужно число в поддерживаемом диапазоне.');return x};
  const calc=(o,x,y)=>{
   x=num(x);y=num(y);
-  if(['/','//','%'].includes(o)&&y===0)throw Error('Деление на ноль.');
-  switch(o){case '+':return num(x+y);case '-':return num(x-y);case '*':return num(x*y);case '**':return num(x**y);case '/':return num(x/y);case '//':return num(Math.floor(x/y));case '%':return num(x-y*Math.floor(x/y));case '==':return x===y;case '!=':return x!==y;case '<':return x<y;case '>':return x>y;case '<=':return x<=y;case '>=':return x>=y;}
+  if(o==='/' )p16NoSlash();
+  if(o==='**'&&y<0)throw Error('В тренажёре поддерживается только неотрицательная степень.');
+  if(['//','%'].includes(o)&&y===0)throw Error('Деление на ноль.');
+  switch(o){case '+':return num(x+y);case '-':return num(x-y);case '*':return num(x*y);case '**':return num(x**y);case '//':return num(Math.floor(x/y));case '%':return num(x-y*Math.floor(x/y));case '==':return x===y;case '!=':return x!==y;case '<':return x<y;case '>':return x>y;case '<=':return x<=y;case '>=':return x>=y;}
  };
  function v([k,a,b,c]){
   tick();
   if(k==='n')return num(a);
-  if(k==='v'){if(a==='True')return true;if(a==='False')return false;if(Object.prototype.hasOwnProperty.call(vars,a))return vars[a];throw Error('Переменная '+a+' не задана.')}
+  if(k==='v'){if(a==='True')return true;if(a==='False')return false;if(Object.prototype.hasOwnProperty.call(vars,a)){if(typeof vars[a]==='string')textLine=textLines[a];return vars[a]}throw Error('Переменная '+a+' не задана.')}
   if(k==='u'){const x=v(b);return a==='not'?!x:a==='-'?-num(x):num(x)}
   if(k==='b'){const x=v(b);return a==='and'?(x?v(c):x):a==='or'?(x?x:v(c)):calc(a,x,v(c))}
   if(k==='q'){let x=v(a);for(const [op,next] of b){const y=v(next);if(!calc(op,x,y))return false;x=y}return true}
   const args=b.map(v), z=args[0], count=(min,max=min)=>{if(args.length<min||args.length>max)throw Error('Неверное количество аргументов у '+a+'.')};
-  if(a==='input'){count(0);if(pc>=input.length)throw Error('Входные данные закончились.');return String(input[pc++]);}
+  if(a==='input'){count(0);if(pc>=input.length)throw Error('Входные данные закончились.');textLine=currentLine;return String(input[pc++]);}
   if(a==='print'){if(out.length>=30)throw Error('Слишком много строк вывода.');out.push(args.map(x=>typeof x==='boolean'?(x?'True':'False'):String(x)).join(' '));return;}
   if(a==='int'){count(0,1);if(typeof z==='string'&&!/^[-+]?\d+$/.test(z.trim()))throw Error('int() ожидает целое число.');return args.length?num(Math.trunc(Number(z))):0;}
   if(a==='abs'){count(1);return Math.abs(num(z));}
-  if(a==='min'||a==='max'){count(1,150);return Math[a](...args.map(num));}
+  if(a==='min'||a==='max'){
+   if(args.length<2)throw Error('В тренажёре для '+a+' нужны хотя бы два числа, например '+a+'(x, y). Одно число само с собой сравнивать не нужно.');
+   count(2,150);return Math[a](...args.map(num));
+  }
   if(a==='range'){count(1,3);let r=args.map(num);if(!r.every(Number.isSafeInteger)||r[2]===0)throw Error('range() ожидает целые числа и ненулевой шаг.');return {s:r.length===1?0:r[0],e:r.length===1?r[0]:r[1],d:r.length===3?r[2]:1};}
   throw Error('Функция '+a+' не поддерживается.');
  }
  function exec(nodes){
-  for(const [k,a,b,c] of nodes){
+  for(const node of nodes){
+   const [k,a,b,c]=node;currentLine=node.line;
    tick();
    if(k==='break'||k==='continue')return k;
    if(k==='expr')v(a);
-   if(k==='set'){if(a==='True'||a==='False')throw Error('Нельзя изменить '+a+'.');vars[a]=b?calc(b,v(['v',a]),v(c)):v(c);}
-   if(k==='if')for(const [condition,block] of a){if(v(condition)){const stop=exec(block);if(stop)return stop;break}}
-   if(k==='while')while(v(a)){if(exec(b)==='break')break;}
-   if(k==='for'){const r=v(b);if(!r||typeof r!=='object')throw Error('Для цикла for используйте range().');for(let i=r.s;r.d>0?i<r.e:i>r.e;i+=r.d){tick();vars[a]=i;if(exec(c)==='break')break;}}
+   if(k==='set'){if(a==='True'||a==='False')throw Error('Нельзя изменить '+a+'.');vars[a]=b?calc(b,v(['v',a]),v(c)):v(c);if(typeof vars[a]==='string')textLines[a]=textLine;}
+   if(k==='if')for(const [condition,block,line] of a){currentLine=line;if(v(condition)){const stop=exec(block);if(stop)return stop;break}}
+   if(k==='while')while(true){currentLine=node.line;if(!v(a)||exec(b)==='break')break;}
+   if(k==='for'){const r=v(b);if(!r||typeof r!=='object')throw Error('Для цикла for используйте range().');for(let i=r.s;r.d>0?i<r.e:i>r.e;i+=r.d){currentLine=node.line;tick();vars[a]=i;if(exec(c)==='break')break;}}
   }
  }
- exec(tree);return out.join('\n');
+ try{exec(tree);}catch(e){
+  if(currentLine&&!/^Строка /.test(e.message))throw Error('Строка '+currentLine+': '+e.message);
+  throw e;
+ }
+ return out.join('\n');
 }
 function p16Sol(i){
  const [,,,init,cond,act]=p16Data[i];
@@ -478,6 +692,9 @@ function p16Cases(i){
  if(i===12)return [[58304],[0],[1],[900000009],[1000000000],[111111],[987654321]];
  const samples=[[4,7,10,-8,3],[15,11,-5,9,10],[-5,-2,-8,0],[12,-9,4,0],[-13,-2,7,-5],[9,10,99,100,-45],[-7,17,8,27,90],[-4,0,9,-12],[2,4,6,9,8],[-21,-20,-5,-4,2],[5,-3,4,0,1],[4,-9,10,3,-2],null,[-5,6,0,4,-3],[3,4,0,6,8,9,-2],[-1,-2]];
  const r=[samples[i],[0],[-13],[7],[0,0,0],[-17,-7,7,17],[99,100,10,9,-10],[-5,-20,-21,0,1],[9,9,9],[1,-1,0,1,-1],[12,6,37,48,1]];
+ r.push([2,10000],[-10000,-9999,9999,10000],[-201,-200,-100,100,200,201],[10000],[-10000],
+  [-10000,0,-9999,201,200,-200,-201,-100,100,9999,10000,0,10000],
+  Array.from({length:1000},(_,j)=>[-10000,-9999,0,2,100,200,201,9999,10000,-201,1][j%11]));
  let x=291+i;
  const next=n=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x%n};
  for(let j=0;j<7;j++)r.push(Array.from({length:3+next(16)},()=>next(301)-150));
@@ -487,7 +704,7 @@ function programming(index){
  const [title,desc,answer,init,idea]=p16Data[index], digits=index===12, id='p16-code', cases=p16Cases(index), io=a=>digits?a:[a.length,...a];
  const examples=cases.slice(0,2).map(a=>'<div class="p16-example"><div><strong>Ввод</strong><pre>'+io(a).join('\n')+'</pre></div><div><strong>Вывод</strong><pre>'+answer(a)+'</pre></div></div>').join('');
  const hint=!init?idea:init==='first'?'Возьмите первое число за начальный результат и обработайте оставшиеся n − 1 чисел.':idea?'Идите по числам по одному и меняйте результат только при выполнении условия: '+idea+'.':'Начните сумму с нуля и прибавляйте модуль каждого числа.';
- return {title,body:`<p>${desc}</p><p><strong>Вход:</strong> ${digits?'одна строка с числом N.':'сначала N (1 ≤ N ≤ 1000), затем N целых чисел от −10 000 до 10 000, каждое в отдельной строке.'} <strong>Выход:</strong> одно целое число без пояснений.</p><details open><summary>Примеры ввода и вывода</summary>${examples}</details><label for="${id}"><strong>Ваш код на Python</strong></label><p class="p16-note">Офлайн-проверка поддерживает часть Python: числовые переменные, if / elif / else, for … in range(), while, input(), int(), print(), abs(), min(), max(). Списки, строки в коде, свои функции и import не поддерживаются.</p><textarea id="${id}" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="n = int(input())" style="font-family:monospace;width:100%;tab-size:4;box-sizing:border-box"></textarea><style>.p16-example{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;margin:.75rem 0}.p16-example pre{margin:.25rem 0}.p16-note{font-size:.875rem}</style>`,hint,solution:hint+'\n\n'+p16Sol(index),
+ return {title,body:`<p>${desc}</p><p><strong>Вход:</strong> ${digits?'одна строка с числом N.':'сначала N (1 ≤ N ≤ 1000), затем N целых чисел от −10 000 до 10 000, каждое в отдельной строке.'} <strong>Выход:</strong> одно целое число без пояснений.</p><details open><summary>Примеры ввода и вывода</summary>${examples}</details><label for="${id}"><strong>Ваш код на Python</strong></label><p class="p16-note">Офлайн-проверка поддерживает часть Python: целые числа, if / elif / else, for … in range(), while, input(), int(), print(), abs(), min(), max(). Для деления с округлением вниз используй //. Обычное деление /, списки, строки в коде, переопределение встроенных функций, свои функции и import не поддерживаются.</p><textarea id="${id}" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="n = int(input())" style="font-family:monospace;width:100%;tab-size:4;box-sizing:border-box"></textarea><style>.p16-example{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;margin:.75rem 0}.p16-example pre{margin:.25rem 0}.p16-note{font-size:.875rem}</style>`,hint,solution:hint+'\n\n'+p16Sol(index),
   capture:()=>document.getElementById(id)?.value||'',
   restore:s=>{if(typeof s==='string'&&document.getElementById(id))document.getElementById(id).value=s},
   check(){
@@ -496,10 +713,14 @@ function programming(index){
     for(let j=0;j<cases.length;j++){
      const a=cases[j],got=p16Execute(tree,io(a)).trim(),expected=answer(a);
      if(!/^[+-]?\d+$/.test(got)||Number(got)!==expected){
-      const label=j<2?'Пример '+(j+1)+': ':'Дополнительный тест: ';
-      if(got.includes('\n'))return {ok:false,kind:'many-lines',message:label+'программа вывела несколько строк. Нужна одна строка с ответом.'+(j<2?' Получилось: '+got.replace(/\n/g,' ↵ ').slice(0,70)+'.':'')};
-      if(!got)return {ok:false,kind:'empty-output',message:label+'программа ничего не вывела.'};
-      return {ok:false,kind:'case',message:j<2?label+'ожидалось '+expected+', получено '+got.slice(0,90)+'.':'Примеры пройдены, но есть ошибка в дополнительном тесте. Проверьте крайние случаи и формат вывода.'};
+      const label=j<2?'Пример '+(j+1)+'. ':'Ошибка в дополнительном тесте '+(j-1)+'. ';
+      const sequence=a.length>20?a.slice(0,8).join(', ')+', … (ещё '+(a.length-8)+')':a.join(', ');
+      const source=digits?'Входное число: '+a[0]+'. ':'Ввод: n = '+a.length+', далее: '+sequence+'. ';
+      const expectation=label+source+'Ожидалось '+expected;
+      const actual=got.slice(0,90).replace(/\n/g,' ↵ ')+(got.length>90?'…':'');
+      if(got.includes('\n'))return {ok:false,kind:'many-lines',message:expectation+', но программа вывела несколько строк: '+actual+'. Нужна одна строка с ответом.'};
+      if(!got)return {ok:false,kind:'empty-output',message:expectation+', но программа ничего не вывела. Проверь итоговый print().'};
+      return {ok:false,kind:'case',message:expectation+', получено '+actual+'.'};
      }
     }
     return {ok:true,message:'Верно! Пройдены все '+cases.length+' тестов.'};
@@ -510,9 +731,9 @@ function programming(index){
 
 const lessonData={
 14:{title:'Как читать таблицу, считать и строить диаграмму',steps:[
- ['1. Разберись, что в строках','Каждая строка — одна запись. Первая строка с названиями столбцов в расчёт не входит. В учебном примере B — школа, C — предмет, D — баллы.','Строка | Школа | Предмет    | Баллы\n2      | Север | Математика | 70\n3      | Север | Математика | 90\n4      | Юг    | Математика | 80\n5      | Север | Физика     | 50'],
+ ['1. Разберись, что в строках','Каждая строка — одна запись. Первая строка с названиями столбцов в расчёт не входит. В учебном примере B — школа, C — предмет, D — баллы.','Строка | Школа | Предмет    | Баллы\n2      | Север | Математика | 60\n3      | Север | Математика | 90\n4      | Юг    | Математика | 80\n5      | Север | Физика     | 50'],
  ['2. Посчитай строки по двум условиям','Знак = начинает формулу. B2:B5 означает ячейки от B2 до B5 включительно. Сначала идёт диапазон, затем условие для него; пары разделяются точкой с запятой. Попросим оставить школу «Север» и баллы от 60: остаются строки 2 и 3.','=СЧЁТЕСЛИМН(B2:B5;"Север";D2:D5;">=60")   → 2'],
- ['3. Найди среднее','У СРЗНАЧЕСЛИМН первым идёт диапазон с числами, которые нужно усреднить, а затем пары «диапазон; условие». У «Севера» по математике это (70 + 90) / 2. ОКРУГЛ(…;2) округляет до двух знаков после запятой.','=ОКРУГЛ(СРЗНАЧЕСЛИМН(D2:D5;B2:B5;"Север";C2:C5;"Математика");2)   → 80'],
+ ['3. Найди среднее','У СРЗНАЧЕСЛИМН первым идёт диапазон с числами, которые нужно усреднить, а затем пары «диапазон; условие». У «Севера» по математике это (60 + 90) / 2. ОКРУГЛ(…;2) округляет до двух знаков после запятой.','=ОКРУГЛ(СРЗНАЧЕСЛИМН(D2:D5;B2:B5;"Север";C2:C5;"Математика");2)   → 75'],
  ['4. Подготовь данные для диаграммы','Сначала сделай отдельную таблицу «Школа / Количество записей по математике». Выдели её вместе с заголовками и выбери «Вставка → Диаграмма». Столбцы сравнивают количества, круговая диаграмма показывает доли. В варианте используй тот тип, который указан в условии.','Север | 2\nЮг    | 1']
  ],question:'Сколько строк из примера относятся к математике, если школа не важна?',choices:['2','3','4'],correct:1,explain:'Это строки 2, 3 и 4. Строка 5 — физика. Если условие только одно, можно использовать СЧЁТЕСЛИ(C2:C5;"Математика").'},
 15:{title:'Как писать команды и проверять длину коридора',steps:[
@@ -563,115 +784,272 @@ function interactiveExample(step,code,groups,add){
 }
 
 function renderRobotGuide(host,focusHeading=false){
- const step=Number.isInteger(state.guide15Step)&&state.guide15Step>=0&&state.guide15Step<=3?state.guide15Step:0;
- const completed=Array.isArray(state.guide15Done)?state.guide15Done.filter(n=>Number.isInteger(n)&&n>=0&&n<=3):[];
- let ready=completed.includes(step);
- const titles=['Дай Роботу первую команду','Почему нужен цикл «пока»','Собери программу из строк','Напиши программу сам'];
- host.innerHTML='<section class="g14 g15" aria-labelledby="g15-title"><header class="g14-head"><span class="g14-kicker" id="g15-counter">Шаг '+(step+1)+' из 4</span><div class="g14-progress" aria-hidden="true">'+titles.map((_,i)=>'<span class="'+(i<=step?'has-step':'')+'"></span>').join('')+'</div><h2 id="g15-title" tabindex="-1">'+titles[step]+'</h2></header><div id="g15-task"></div><div class="g14-feedback" id="g15-feedback" role="status">'+(ready?'Этот шаг уже пройден. Можно повторить.':'Попробуй действие выше.')+'</div><div class="g15-line" id="g15-line" hidden></div><div class="g14-controls"><div class="g15-buttons"><button type="button" id="g15-back" '+(!step?'hidden':'')+'>Назад</button><button type="button" id="g15-help">Дать подсказку</button></div><button type="button" class="primary" id="g15-next" '+(ready?'':'disabled')+'>'+(step===3?'К самостоятельному варианту →':'Дальше →')+'</button></div></section>';
- const task=$('g15-task');
- const hints=[
- 'Нажми «Справа свободно?», чтобы проверить путь. Затем нажми «Вправо», а уже в новой клетке нажми «Закрасить».',
- 'Попробуй сначала два шага. На длинном поле их не хватит. Потом запусти «пока справа свободно».',
- 'Открой цикл. Внутри сначала сделай шаг и только потом закрась новую клетку. Закрой цикл словом «кц».',
- 'Справа уже стена. Перед каждым шагом проверяй, свободно ли слева. В цикле сначала шагни влево, затем закрась клетку.'
+ const api=robotLessonApi;
+ const titles=['Проверь путь и сделай шаг','Найди проход в стене','«Если»: спроси один раз','«Пока»: повторяй до стены','Кто закрасит финиш?','Как узнать клетку у стены','Иди вдоль открытой стены','Собери программу с проходом','Самостоятельно: обратный путь','Как повернуть за угол'];
+ const step=Number.isInteger(state.r15Stage)&&titles[state.r15Stage]?state.r15Stage:0;
+ const known=new Set(Array.isArray(state.r15Passed)?state.r15Passed.filter(k=>Number.isInteger(k)&&titles[k]):[]);
+ const $r=id=>host.querySelector('#'+id);
+ const btn=(key,text,extra='')=>'<button type="button" data-r15="'+key+'" '+extra+'>'+text+'</button>';
+ const control=key=>host.querySelector('[data-r15="'+key+'"]');
+ const on=(key,fn)=>{control(key).onclick=fn;};
+ const help=[
+ 'Нажми «Справа свободно?». Если ответ «Да», нажми «Вправо», а затем «Закрасить». Цвет появится под Роботом.',
+ 'Сначала пройди под стеной вправо. Там стенка обрывается: поднимись вверх и вернись влево к цели. Закрась её.',
+ 'На первом поле путь наверх открыт, на втором закрыт. Запусти один и тот же код на обоих полях. Слово «все» закрывает «если».',
+ 'Попробуй два шага на каждом поле. Потом выбери «Пока» и запусти тот же цикл. На длинном поле условие будет дольше отвечать «да».',
+ 'На финише справа стена. Из-за ответа «нет» команда внутри цикла уже не сработает. Где дописать ещё одно «закрасить»?',
+ '«Сверху свободно» верно в проходе. Чтобы получить противоположный ответ, добавь перед проверкой «не».',
+ 'Справа можно идти даже за концом стены. Смотри вниз: пока прохода вниз нет, под Роботом ещё есть стена.',
+ 'Внутри цикла сначала проверь стену сверху и закрась клетку только у стены. Затем сделай шаг вправо даже в проходе. Финиш закрась отдельно.',
+ 'Сначала напиши «нц пока слева свободно». Внутри нужен блок «если» для закраски и отдельная команда «влево» после «все». Финиш примыкает к стене: не забудь закрасить его после «кц».',
+ 'Посмотри на угол: справа уже стена, а снизу проход. Когда первый цикл закончится, нужна другая проверка пути. Выбери «Два цикла» и проследи за сменой строк.'
  ];
- function tell(msg,kind=''){
-  $('g15-feedback').textContent=msg;$('g15-feedback').className='g14-feedback'+(kind?' '+kind:'');
-  $('g15-line').hidden=true;
- }
+ const intros=[
+ 'Синий круг показывает, где стоит Робот. Стрелки двигают его на одну клетку. Жёлтая клетка с буквой Ф — цель: дойди до неё и закрась.',
+ 'Толстая линия — стена. Через неё нельзя пройти, а через тонкую линию сетки можно. Доберись до жёлтой клетки с другой стороны и закрась её.',
+ 'Нужно подняться и закрасить верхнюю клетку, только если туда можно пройти. «Если» задаёт вопрос один раз. При ответе «да» выполняются строки между «то» и «все». При «нет» Робот их пропустит.',
+ 'Длина пути заранее неизвестна. Сравни два шага и цикл. «нц» — начало цикла, «кц» — его конец. Перед каждым повтором «пока» снова спрашивает, открыт ли путь.',
+ 'Закрась весь ряд, включая старт и финиш. В программе ниже Робот сначала красит клетку и только потом идёт. Проследи, какую клетку он пропустит.',
+ 'Закрась клетку под Роботом, только если прямо над ней стена. «Не» меняет ответ на противоположный: «не сверху свободно» означает «сверху стена».',
+ 'Двигайся вправо и крась только клетки над стеной. У края рисунка нет стены. Поэтому важно понять, когда остановиться, даже если впереди пусто.',
+ 'Пройди вправо до конца ряда. Закрась только клетки под толстой стеной. Под проходом оставь клетку чистой. В конце ряда над финишем всегда есть стена.',
+ 'Теперь Робот справа. Иди влево до финиша. В нижнем ряду закрась только клетки под стеной, включая старт и финиш. Проход может быть в другом месте или стать шире.',
+ 'Закрась весь путь от старта до Ф. Сначала иди вправо. В углу справа стена, но снизу свободно. Команды «повернуть» нет: закончи один цикл и начни другой, уже для движения вниз.'
+ ];
+ const label=step<2?'Первые команды':step<5?'Разбор по строкам':step<7?'Стены и условия':step===7?'Сделаем вместе':step===8?'Попробуй сам':'Перед вариантами';
+ host.innerHTML='<section class="g14 g15 r15lesson" aria-labelledby="g15-title"><header class="g14-head"><span class="g14-kicker" id="g15-counter">'+label+' · '+(step+1)+' из '+titles.length+'</span><select id="r15-jump" aria-label="Перейти к шагу урока">'+titles.map((t,i)=>'<option '+(step===i?'selected':'')+'>'+(known.has(i)?'✓ ':'')+(i+1)+'. '+t+'</option>').join('')+'</select><h2 id="g15-title" tabindex="-1">'+titles[step]+'</h2></header><p>'+intros[step]+'</p><div id="g15-task"></div><div class="g14-feedback" id="g15-feedback" role="status"></div><div class="g14-controls"><div class="r15-sub"><button type="button" id="g15-back" '+(!step?'hidden':'')+'>← Назад</button><button type="button" id="g15-help">Подсказка</button></div><div class="r15-sub"><button type="button" class="primary" id="g15-next" '+(known.has(step)?'':'disabled')+'>'+(step===titles.length-1?'К самостоятельному варианту →':'Дальше →')+'</button></div></div></section>';
+ const task=$r('g15-task'),feedback=$r('g15-feedback'),next=$r('g15-next');
+ function tell(msg,kind=''){feedback.textContent=msg;feedback.className='g14-feedback '+kind;}
  function pass(msg){
-  ready=true;
-  if(!completed.includes(step)){completed.push(step);state.guide15Done=completed;save();}
-  tell(msg,'good');$('g15-next').disabled=false;
+   next.disabled=false;tell(msg,'good');
+   if(!known.has(step)){
+     known.add(step);state.r15Passed=[...known];save();
+     const opt=$r('r15-jump').options[step];opt.textContent='✓ '+opt.textContent;
+   }
  }
- function goStep(next){state.guide15Step=next;save();renderRobotGuide(host,true);}
- function board(name,g,result){
-  const pos=result?.pos??g.start,paint=result?.paint??new Set();
-  return '<div class="g15-board"><strong>'+name+'</strong><div class="g15-field" role="img" aria-label="Робот в клетке '+(g.path.indexOf(pos)+1)+' из '+g.path.length+'">'+g.path.map((c,i)=>'<div aria-hidden="true" class="g15-cell'+(paint.has(c)?' g15-painted':g.targets.has(c)?' g15-goal':'')+'">'+(c===pos?'<b>●</b>':'')+'<small>'+(i+1)+'</small>'+(c===g.end?'<i>Ф</i>':'')+'</div>').join('')+'</div></div>';
+ function go(k){state.r15Stage=k;save();renderRobotGuide(host,true);}
+ $r('r15-jump').onchange=e=>go(e.target.selectedIndex);
+ $r('g15-back').onclick=()=>go(step-1);
+ next.onclick=()=>{if(!next.disabled){if(step===titles.length-1)$('g15-skip').click();else go(step+1);}};
+ $r('g15-help').onclick=()=>tell(help[step]);
+ function board(g,r,heading){
+   const count=new Set(g.path.map(p=>p.split(',')[0])).size;
+   const pos=r?.pos||g.start,paint=r?.paint||new Set();
+   const [x,y]=pos.split(',').map(Number);
+   const img=api.svg(g,r).replace('aria-label="Поле Робота: круг обозначает его положение, Ф — финиш"','aria-label="Робот: ряд '+(y+1)+', клетка '+(x+1)+' слева. Закрашено: '+paint.size+'."').replaceAll('#bbf7d0','#ffda9d').replaceAll('#16a34a','#6ac99c');
+   const extra=[...paint].filter(k=>!g.targets.has(k)).length,done=paint.size-extra;
+   return '<div class="r15-num">'+heading+'</div><div style="width:100%;--rw:'+Math.min(380,count*64+8)+'px">'+img+'</div><div class="r15-legend">Синий круг — Робот'+(g.end?' · Ф — финиш':'')+(g.targets.size?'<br>Жёлтое — закрасить · Зелёное — готово<br><b>Закрашено целей: '+done+' из '+g.targets.size+(extra?' · Лишних: '+extra:'')+'</b>':'')+'</div>';
  }
- function msgWithSource(msg,code){
-  const n=Number(msg.match(/[Сс]трок[ае]\s+(\d+)/)?.[1]);
-  const cmd=Number.isInteger(n)?code.split(/\r?\n/)[n-1]?.trim():'';
-  if(cmd){$('g15-line').textContent='Команда в этой строке: '+cmd;$('g15-line').hidden=false;}
+ function gapBoard(n,holes,back=false){
+   const wall=[],targets=[];
+   for(let x=0;x<n;x++)if(!holes.includes(x)){wall.push([x+',0',x+',1']);targets.push(x+',1');}
+   const start='0,1',end=(n-1)+',1';
+   return api.scene(n,2,back?end:start,back?start:end,targets,wall);
  }
- $('g15-help').onclick=()=>tell(hints[step]);
- $('g15-back').onclick=()=>goStep(step-1);
- $('g15-next').onclick=()=>{if(ready){if(step===3)$('g15-skip').click();else goStep(step+1);}};
- if(step===0){
-  const g=robotLessonApi.corridor(3,false,false);
-  let loc=0,paint=new Set(),asked=false,moved=false;
-  const draw=()=>{$('g15-field').innerHTML=board('Круг — Робот. Ф — финиш.',g,{pos:g.path[loc],paint});};
-  task.innerHTML='<p>Сначала проверь, есть ли путь справа. Потом перейди в клетку 2 и закрась её.</p><div id="g15-field"></div><div class="g15-buttons"><button type="button" data-g15-manual="ask">Справа свободно?</button><button type="button" data-g15-manual="right">Вправо</button><button type="button" data-g15-manual="paint">Закрасить</button><button type="button" data-g15-manual="reset">Сначала</button></div>';
-  draw();
-  task.querySelectorAll('[data-g15-manual]').forEach(b=>b.onclick=()=>{
-   const action=b.dataset.g15Manual;
-   if(action==='ask'){
-    if(loc===0)asked=true;
-    tell((loc<2?'Да, справа свободно.':'Нет, справа стена.')+' Робот остался в клетке '+(loc+1)+'. Проверка сама его не двигает.');
-   }else if(action==='right'){
-    if(loc===2)tell('Справа стена. Робот не может сделать шаг из клетки 3.','bad');
-    else{loc++;if(loc===1)moved=true;tell('Робот перешёл в клетку '+(loc+1)+'. Команда «вправо» меняет его место.');}
-   }else if(action==='paint'){
-    paint.add(g.path[loc]);
-    if(loc===1&&asked&&moved)pass('Верно! Закрашена клетка 2, а Робот остался на месте.');
-    else if(loc===1)tell('Закрашена клетка 2. Чтобы увидеть разницу с проверкой, нажми «Сначала» и начни с «Справа свободно?».');
-    else tell('Закрашена клетка '+(loc+1)+'. Команда красит текущую клетку, а нужна клетка 2. Нажми «Сначала» и попробуй снова.','bad');
-   }else {loc=0;paint=new Set();asked=moved=false;tell('Снова на старте. Нажми «Справа свободно?».');}
-   draw();
-  });
- }else if(step===1){
-  const maps=[robotLessonApi.corridor(3),robotLessonApi.corridor(5)];
-  let fixed=false,loop=false;
-  const snippets={fixed:'вправо\nвправо',loop:'нц пока справа свободно\n  вправо\nкц'};
-  const showBoards=(solutions=[])=>{$('g15-fields').innerHTML=maps.map((g,i)=>board(i===0?'Короткий коридор':'Длинный коридор',g,solutions[i])).join('');};
-  task.innerHTML='<p>Одна программа, два поля. Сравни, где остановится Робот после двух шагов и после цикла.</p><div class="g15-boards" id="g15-fields"></div><div class="g15-buttons"><button type="button" data-g15-demo="fixed">Запустить два шага</button><button type="button" data-g15-demo="loop">Запустить цикл «пока»</button></div><pre class="g15-pre" id="g15-demo-code" hidden></pre>';
-  showBoards();
-  task.querySelectorAll('[data-g15-demo]').forEach(b=>b.onclick=()=>{
-   const opt=b.dataset.g15Demo,code=snippets[opt];
-   $('g15-demo-code').textContent=code;$('g15-demo-code').hidden=false;
-   const res=maps.map(g=>robotLessonApi.execute(code,g));showBoards(res);
-   if(opt==='fixed'){fixed=true;tell('На коротком поле Робот дошёл до финиша. На длинном остановился в клетке 3 из 5.');}
-   else{loop=true;tell('На обоих полях Робот дошёл до финиша: перед каждым шагом он проверял, свободно ли справа.','good');}
-   if(fixed&&loop)pass('Цикл работает на обоих полях: он проверяет путь перед каждым шагом и останавливается у стены. Два шага на длинном поле оставляют Робота в клетке 3.');
-  });
- }else if(step===2){
-  let order=[];
-  const lines={loop:'нц пока справа свободно',right:'вправо',paint:'закрасить',end:'кц'};
-  const correct=['loop','right','paint','end'];
-  task.innerHTML='<p>Закрась все клетки справа от старта, <b>но не сам старт</b>. Нажимай на строки в нужном порядке.</p><div class="g15-buttons">'+['paint','end','loop','right'].map(k=>'<button type="button" data-g15-token="'+k+'">'+lines[k]+'</button>').join('')+'</div><pre class="g15-pre" id="g15-built">Здесь появятся выбранные строки</pre><div class="g15-buttons"><button type="button" id="g15-undo">Убрать последнюю</button><button type="button" id="g15-clear">Очистить</button><button type="button" id="g15-check">Проверить порядок</button></div><div id="g15-built-board"></div>';
-  const buttons=[...task.querySelectorAll('[data-g15-token]')];
-  function paintOrder(){$('g15-built').textContent=order.length?order.map(k=>((k==='right'||k==='paint')?'  ':'')+lines[k]).join('\n'):'Здесь появятся выбранные строки';buttons.forEach(b=>{b.disabled=order.includes(b.dataset.g15Token);});$('g15-undo').disabled=!order.length;}
-  buttons.forEach(b=>b.onclick=()=>{order.push(b.dataset.g15Token);paintOrder();});
-  $('g15-undo').onclick=()=>{order.pop();paintOrder();};
-  $('g15-clear').onclick=()=>{order=[];paintOrder();$('g15-built-board').textContent='';};
-  $('g15-check').onclick=()=>{
-   if(order.length!==4){tell('Добавь все четыре строки, затем проверь порядок.','bad');return;}
-   if(order[0]!=='loop'){tell('Начни с «нц пока справа свободно». Эта строка открывает цикл.','bad');return;}
-   if(order.at(-1)!=='end'){tell('«кц» закрывает цикл. Поставь эту строку после действий.','bad');return;}
-   if(order[1]!=='right'){tell('Сначала шаг, потом закрашивание. Иначе закрасишь старт, а последнюю клетку пропустишь.','bad');return;}
-   const g=robotLessonApi.corridor(5,false,true),r=robotLessonApi.execute(correct.map(k=>lines[k]).join('\n'),g);
-   $('g15-built-board').innerHTML=board('Программа на поле',g,r);
-   if(r.ok)pass('Верно! Робот шагнул и закрасил новую клетку. Старт остался чистым.');
-  };
-  paintOrder();
- }else{
-  const maps=[robotLessonApi.corridor(4,true,true),robotLessonApi.corridor(5,true,true)];
-  const put=(res=[],note=0)=>{$('g15-fields').innerHTML=maps.map((g,i)=>board((i===0?'Поле 1':'Поле 2')+(note===i+1?' · здесь ошибка':''),g,res[i])).join('');};
-  task.innerHTML='<p>Теперь Робот справа. Закрась все клетки <b>слева от старта</b>. Стартовую клетку оставь чистой. Программа должна работать на обоих полях. Жёлтые клетки нужно закрасить.</p><div class="g15-boards" id="g15-fields"></div><label for="g15-code">Твоя программа на КуМире</label><textarea class="g15-editor" id="g15-code" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="g15-buttons"><button type="button" class="primary" id="g15-run">Запустить на двух полях</button></div>';
-  put();
-  const code=$('g15-code');code.value=typeof state.guide15Code==='string'?state.guide15Code.slice(0,12000):'алг\nнач\n  \nкон';
-  code.addEventListener('input',()=>{state.guide15Code=code.value;save();});
-  $('g15-run').onclick=()=>{
-   try{
-    const res=maps.map(g=>robotLessonApi.execute(code.value,g)),i=res.findIndex(x=>!x.ok);
-    put(res,i+1);
-    if(i<0){pass('Верно. Оба поля пройдены: закрашены нужные клетки, старт остался чистым.');return;}
-    const r=res[i],cell=maps[i].path.indexOf(r.pos)+1;
-    tell('Поле '+(i+1)+'. '+r.message+' Робот остановился здесь: клетка '+cell+'.','bad');msgWithSource(r.message,code.value);
-   }catch(error){put();tell(error.message,'bad');msgWithSource(error.message,code.value);}
-  };
+ const panes=(left,right)=>'<div class="r15-panes"><div class="r15-pane r15-view" id="r15-board">'+left+'</div><div class="r15-pane">'+right+'</div></div>';
+ if(step<2){
+   const g=step?api.scene(3,2,'1,1','1,0',['1,0'],[['0,0','0,1'],['1,0','1,1']]):api.scene(3,1,'0,0','1,0',['1,0']);
+   const keys=['right','down','left','up'],moves=['вправо','вниз','влево','вверх'],sides=['справа','снизу','слева','сверху'];
+   let r,checked,lines;
+   task.innerHTML=panes('','<strong class="r15-label">Вопрос · стоим на месте</strong><div class="r15-sub">'+btn('test',step?'Сверху свободно?':'Справа свободно?')+'</div><strong class="r15-label">Действие · одна команда</strong><div class="r15-sub">'+btn('left','← Влево')+btn('up','↑ Вверх')+btn('down','↓ Вниз')+btn('right','→ Вправо')+btn('paint','Закрасить')+'</div><div class="r15-note" id="r15-history"></div>')+'<div class="r15-sub">'+btn('reset','Сброс поля')+'</div>';
+   function draw(){
+     const here=r.pos===g.end;
+     $r('r15-board').innerHTML=board(g,r,here?'Ты на цели':step?'Ищи разрыв в толстой линии':'Один шаг до цели');
+     $r('r15-history').textContent=lines.length?'Твои команды: '+lines.slice(-7).join(' → '):'«Закрасить» меняет цвет клетки под Роботом, но не двигает его.';
+     for(const key of [...keys,'paint','test'])control(key).classList.toggle('r15-attention',!step&&(!checked?key==='test':here?!r.paint.has(r.pos)&&key==='paint':key===(r.pos==='0,0'?'right':'left')));
+   }
+   function reset(){
+     next.disabled=true;r={pos:g.start,paint:new Set()};checked=false;lines=[];draw();
+     tell(step?'Нажми «Сверху свободно?». Если сверху стена, поищи проход справа.':'Сначала нажми «Справа свободно?». Это вопрос, а не команда движения.');
+   }
+   on('test',()=>{
+     const d=step?3:0;checked=true;draw();
+     const open=api.free(g,r.pos,d);
+     tell(open?'Да. Робот не сдвинулся. '+(r.pos===g.end?'Ты уже на цели. Нажми «Закрасить».':'Теперь можно шагнуть '+moves[d]+'.'):'Нет. '+(d===3?'Сверху':'Справа')+' стена. '+(r.pos===g.end?'Осталось закрасить клетку.':step?(r.pos.endsWith(',1')?'Иди вправо до прохода.':r.pos==='0,0'?'Теперь вернись вправо к цели.':'Теперь вернись влево к цели.'):'Вернись на одну клетку влево.'));
+     if(r.pos===g.end&&r.paint.has(g.end))pass('Проверка не двигает Робота. Теперь и цель закрашена.');
+   });
+   function act(line){
+     const u=api.execute(line,{...g,start:r.pos});
+     if(!u.ok&&/упёрся/.test(u.message)){
+       const side=sides[moves.indexOf(line)];
+       tell('На пути стена: '+side+' закрыто. В задаче Робот разбился бы. Здесь можешь исправить шаг. '+(step&&r.pos===g.start?'Иди вправо к проходу.':r.pos===g.end?'Остановись на цели и закрась её.':'Выбери другое направление.'),'bad');return;
+     }
+     if(line==='закрасить'&&r.pos!==g.end){
+       tell('Так закрасилась бы клетка под Роботом, а она не жёлтая. Сначала поставь Робота на цель.','bad');return;
+     }
+     next.disabled=true;lines.push(line);r.pos=u.pos;for(const c of u.paint)r.paint.add(c);draw();
+     if(r.pos===g.end&&r.paint.has(g.end)){
+       if(!step&&!checked)tell('Клетка закрашена! Для сравнения нажми «Справа свободно?»: положение не изменится.');
+       else pass(step?'Ты обошёл стену через проход. «Вверх» сработало там, где нет толстой линии.':'Готово! Вопрос проверил путь, «вправо» передвинуло Робота, а «закрасить» изменило клетку под ним.');
+     }else if(r.pos===g.end)tell('Ты на цели. Теперь нажми «Закрасить».');
+     else if(!step)tell(r.pos==='0,0'?'Цель справа. Нажми «Вправо».':'Ты прошёл мимо цели. Вернись на один шаг влево.');
+     else tell(r.pos==='2,1'?'Ты у прохода. Проверь, свободно ли сверху, и поднимись.':r.pos.endsWith(',0')?'Ты над стеной. Жёлтая клетка '+(r.pos==='2,0'?'слева.':'справа.'):'Проход у правого края. Иди вправо.');
+   }
+   keys.forEach((key,d)=>on(key,()=>act(moves[d])));on('paint',()=>act('закрасить'));on('reset',reset);reset();
+ }else guidedProgram();
+ if(focusHeading){$r('g15-title').focus({preventScroll:true});host.scrollIntoView({block:'start'});}
+ function guidedProgram(){
+   const corr=n=>api.corridor(n),all=n=>{const g=corr(n);g.targets=new Set(g.path);return g;};
+   const firstLeg='закрасить\nнц пока справа свободно\n  вправо\n  закрасить\nкц';
+   const examples={
+     9:{maps:[api.bend(2,3),api.bend(4,2)],names:['Длиннее вниз','Длиннее вправо'],tabs:['Один цикл','Два цикла'],
+       src:[firstLeg,firstLeg+'\nнц пока снизу свободно\n  вниз\n  закрасить\nкц'],
+       note:'Запусти один цикл. Где остановится Робот? Затем выбери «Два цикла» и нажимай «Шаг». В углу сравни ответы на вопросы в строках 2 и 6.',
+       done:'Оба участка пройдены. В углу первая проверка ответила «нет», а вторая «да». На другом поле поворот случился в другой клетке, но программа осталась той же.'},
+     2:{maps:[api.scene(1,2,'0,1','0,0',['0,0']),api.scene(1,2,'0,1',null,[],[['0,0','0,1']])],
+       names:['Проход','Стена'],src:['если сверху свободно то\n  вверх\n  закрасить\nвсе'],note:'Сделай один «Шаг»: сначала Робот только ответит на вопрос. Затем запусти код до конца. Сравни оба поля.',
+       done:'В проходе ответ «да»: Робот поднялся и закрасил клетку. У стены ответ «нет»: Робот остался внизу и не разбился.'},
+     3:{maps:[corr(3),corr(5)],names:['3 клетки','5 клеток'],tabs:['Два шага','Пока'],
+       src:['вправо\nвправо','нц пока справа свободно\n  вправо\nкц'],note:'«Запустить» покажет результат на обоих полях. Посмотри, почему два шага не всегда доводят до финиша.',
+       done:'На коротком поле было два шага, на длинном четыре. Одинаковая программа останавливается, когда справа стена.'},
+     4:{maps:[all(4),all(2)],names:['4 клетки','2 клетки'],tabs:['Только в цикле','Ещё раз после «кц»'],
+       src:['нц пока справа свободно\n  закрасить\n  вправо\nкц','нц пока справа свободно\n  закрасить\n  вправо\nкц\nзакрасить'],
+       note:'Запусти исходную программу. Сравни цвет финиша с остальным рядом. Затем выбери, где исправить ошибку.',
+       done:'На финише условие уже ложно, поэтому последнюю клетку красит строка после «кц». Так нужно делать, если красят до шага и финиш тоже входит в цель.'},
+     5:{maps:[api.scene(1,2,'0,1',null,[],[]),api.scene(1,2,'0,1',null,['0,1'],[['0,0','0,1']])],names:['Проход','Стена'],tabs:['Свободно','Не свободно'],
+       src:['если сверху свободно то\n  закрасить\nвсе','если не сверху свободно то\n  закрасить\nвсе'],note:'Выбери проверку. На каком поле она даст ответ «да»? Нажми «Шаг», чтобы узнать.',
+       done:'У стены «сверху свободно» даёт «нет». Слово «не» меняет ответ на «да». А в проходе закрашивать ничего не надо.'},
+     6:{maps:[api.wall(3),api.wall(5)],names:['Короткая стена','Длинная стена'],tabs:['Смотреть вправо','Смотреть вниз'],
+       src:['нц пока справа свободно\n  закрасить\n  вправо\nкц','нц пока не снизу свободно\n  закрасить\n  вправо\nкц'],note:'Сравни две проверки. Только толстая линия — стена. За тонкой границей рисунка поле продолжается.',
+       done:'Двигаемся вправо, но проверяем низ. Как только снизу стало свободно, цикл остановился. Красить клетку за концом стены нельзя.'},
+     7:{maps:[gapBoard(5,[2]),gapBoard(6,[1,2])],names:['Узкий проход','Широкий проход'],note:'Выбирай строки по одной. Внешний цикл отвечает за движение, а внутри «если» решает, нужно ли красить.',
+       done:'Клетки в проходах остались чистыми. Шаг находится за словом «все», поэтому Робот проходит и под стеной, и под разрывом.'},
+     8:{maps:[gapBoard(5,[2],true),gapBoard(6,[1,2],true),gapBoard(7,[3,4,5],true)],names:['Проход в 1 клетку','В 2 клетки','В 3 клетки'],note:'Пиши по одной команде в строке между «нач» и «кон». Удобно сначала проверить движение, затем добавить закраску.',
+       done:'Программа прошла три поля. В вариантах проверяй, что именно нужно красить: весь путь, только повороты или только клетки у стены.'}
+   };
+   const ex=examples[step],maps=ex.maps;
+   const pieces=['нц пока справа свободно','  если не сверху свободно то','    закрасить','  все','  вправо','кц','закрасить'];
+   const leads=['Как повторять действия, пока справа не встретится стена?','Как проверить, что над текущей клеткой стена?','Что сделать в клетке под стеной?','Закрой «если», чтобы следующий шаг не зависел от наличия стены.','Куда шагнуть после проверки, даже если над Роботом проход?','Заверши повторение.','У финиша справа стена. Какая команда после цикла закрасит финиш?','Программа собрана. Запусти её на двух полях.'];
+   let mode=0,index=0,built=0,trial=null,cursor=0,comparison=null;
+   const codeFor=()=>step===8?$r('g15-code').value:step===7?pieces.slice(0,built).join('\n'):ex.src[mode];
+   task.innerHTML=(ex.tabs?'<div class="r15-sub"><strong>'+(step===9?'Маршрут:':step===3?'Способ:':step===4?'Закраска:':'Проверка:')+'</strong>'+btn('base',ex.tabs[0])+btn('alt',ex.tabs[1])+'</div>':'')+
+    panes('','<div class="r15-sub" id="r15-maps">'+ex.names.map((name,i)=>btn('map'+i,name)).join('')+'</div>'+
+    (step===8?'<label for="g15-code">Твоя программа</label><textarea rows="7" id="g15-code" maxlength="12000" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>':'<strong class="r15-label">'+(step===7?'Твой код':'Программа')+'</strong><div class="r15-rows" id="r15-rows"></div>'))+
+    (step===7?'<b id="r15-lead"></b><div class="r15-sub r15-pick" id="r15-build">'+[4,3,2,0,1,5].map(i=>btn('pick'+i,xesc(pieces[i].trim()))).join('')+btn('pick6','закрасить','hidden')+btn('undo','← Убрать строку')+'</div>':'')+
+    '<div class="r15-sub">'+btn('step','Шаг')+btn('run','Запустить на '+maps.length+' полях','class="primary"')+btn('reset','Сброс поля')+'</div>'+
+    (step===9?'<p class="r15-note"><strong>А если на рисунке прямоугольник?</strong> Найди вход снаружи, войди и дойди до угла. Обходи стороны по очереди: на каждой меняй направление и проверку пути. Вдоль проёма шагай дальше, но крась клетку, только если сбоку есть стена.</p>':'')+
+    (step===5?'<details><summary>Два вопроса сразу: «и» или «или»?</summary><p>«И» требует двух ответов «да». Для «или» достаточно хотя бы одного «да». Переключай поля «Проход» и «Стена» и сравнивай.</p><p id="r15-both"></p><div class="r15-sub">'+btn('and','Сверху И справа свободно?')+btn('or','Сверху ИЛИ справа свободно?')+'</div><p role="status" id="r15-bool"></p></details>':'')+
+    (step===8?'<details><summary>Как написать программу в КуМире</summary><p>«алг» объявляет алгоритм, «нач» открывает его команды, «кон» завершает. Отступы помогают видеть, какие команды входят в цикл и условие. Здесь можно писать и без обёртки. В КуМире выбери исполнителя Робот.</p><p>Пример для другой задачи: идти вверх и закрашивать клетки, у которых слева стена.</p><pre>нц пока сверху свободно\n  если не слева свободно то\n    закрасить\n  все\n  вверх\nкц</pre><p>Сравни направления со своим полем. Нужно ли закрасить последнюю клетку отдельно?</p></details>':'');
+   if(step===5)for(const [key,op] of [['and','и'],['or','или']])on(key,()=>{
+     const cond='(сверху свободно) '+op+' (справа свободно)';
+     const res=api.trace('если '+cond+' то\n  закрасить\nвсе',maps[index]);
+     $r('r15-bool').textContent=cond+' → '+(res.result.paint.size?'Да, хотя бы одно направление открыто.':op==='и'?'Нет, справа стена. Для «и» нужны оба прохода.':'Нет, оба пути закрыты.');
+   });
+   const editor=$r('g15-code');
+   if(editor){
+     editor.value=typeof state.r15Script==='string'?state.r15Script.slice(0,12000):'алг\nнач\n  \nкон';
+     editor.oninput=()=>{state.r15Script=editor.value;save();reset(false);};
+   }
+   function render(frame,n=0){
+     if(ex.tabs)['base','alt'].forEach((key,i)=>control(key).setAttribute('aria-pressed',String(i===mode)));
+     maps.forEach((g,i)=>control('map'+i).setAttribute('aria-pressed',String(i===index)));
+     $r('r15-board').innerHTML=board(maps[index],frame,ex.names[index]+(step===6?' · открытое поле':''));
+     maps.forEach((g,i)=>{control('map'+i).textContent=(comparison?(comparison[i].ok?'✓ ':'✗ '):'')+ex.names[i];});
+     const source=codeFor().split(/\r?\n/);
+     if(!editor)$r('r15-rows').innerHTML=source.map((s,i)=>'<code class="'+(n===i+1?'r15-active':'')+'">'+xesc(s||'…')+'</code>').join('');
+     else if(n>0&&n<=source.length){
+       const start=source.slice(0,n-1).reduce((a,s)=>a+s.length+1,0);
+       editor.setSelectionRange(start,start+source[n-1].length);
+       editor.scrollTop=Math.max(0,(n-3)*parseFloat(getComputedStyle(editor).lineHeight));
+     }
+     if(step===5){
+       const a=api.free(maps[index],maps[index].start,3),b=api.free(maps[index],maps[index].start,0);
+       const yes=x=>x?'да':'нет';
+       $r('r15-both').textContent='На этом поле сверху свободно? '+yes(a)+'. Справа свободно? '+yes(b)+'.';
+       $r('r15-bool').textContent='Выбери связку, чтобы проверить ответ.';
+     }
+     if(step===7){
+       $r('r15-lead').textContent=leads[built];control('undo').disabled=!built;
+       for(let i=0;i<7;i++){
+         control('pick'+i).disabled=i<built;
+         control('pick'+i).hidden=i===6?built<6:i===2&&built>=6;
+       }
+       control('run').disabled=control('step').disabled=built<7;
+     }
+   }
+   function reset(note=true){
+     trial=null;cursor=0;control('step').disabled=false;
+     comparison=null;render(null);
+     if(editor&&!note||step===7&&built<7)next.disabled=true;
+     if(note)tell(ex.note);
+     else tell('Код изменён. «Шаг» выполняет одну проверку или действие. «Запустить» проверяет все поля.');
+   }
+   function fail(r){
+     const g=maps[index],prefix=ex.names[index]+'. ';
+     const msg=r.message||'',line=Number(msg.match(/строк[аеуи] (\d+)/i)?.[1])||0;
+     const command=line?codeFor().split(/\r?\n/)[line-1]?.trim():'';
+     const missing=[...g.targets].filter(k=>!r.paint?.has(k)),extra=[...(r.paint||[])].filter(k=>!g.targets.has(k));
+     render(r,line);
+     let why='';
+     if(/упёрся/.test(msg))why='Команда «'+command+'» упирается в толстую линию. Проверь направление шага и путь из этой клетки.';
+     else if(/цикл не заканчивается/.test(msg))why='Меняется ли ответ на вопрос? Шаг должен выполняться и в проходе. Проверь, что он не оказался внутри «если».';
+     else if(step===9)why='Первый цикл довёл Робота только до угла. Нужен второй цикл: выбери «Два цикла» и проверь путь вниз.';
+     else if(step===3)why='Фиксированных шагов не хватает. Выбери «Пока» и запусти ещё раз.';
+     else if(step===4)why='На финише справа стена. Цикл уже кончился. Выбери «Ещё раз после „кц“».';
+     else if(step===5)why='«Сверху свободно» выбирает проход. Поменяй ответ на противоположный с помощью «не».';
+     else if(step===6)why='Впереди свободно даже за концом стены. Попробуй проверять низ, а двигаться вправо.';
+     else if(extra.length)why='Лишняя закраска: клетка '+(Number(extra[0].split(',')[0])+1)+' слева. Если сверху проход, «закрасить» надо пропустить.';
+     else if(r.pos!==g.end)why='Проверь, как повторяется движение влево, пока есть путь. Не ставь шаг внутрь проверки стены сверху.';
+     else if(missing.includes(g.end))why='Пропущен финиш. Там проверка пути уже даёт «нет». Что нужно сделать после «кц»?';
+     else if(missing.includes(g.start))why='Пропущен старт. Проверь стену и закрась нужную клетку до первого шага.';
+     else if(missing.length)why='Не закрашена клетка '+(Number(missing[0].split(',')[0])+1)+' слева. Проверь, с какой стороны стена.';
+     tell(prefix+msg+' '+why,'bad');
+   }
+   function play(full){
+     try{
+       const src=codeFor();
+       if(full){
+         const results=maps.map(g=>api.execute(src,g));comparison=results;
+         const bad=results.findIndex(r=>!r.ok);
+         if(bad!==-1){
+           next.disabled=true;
+           index=bad;trial=null;cursor=0;control('step').disabled=false;
+           fail(results[index]);return;
+         }
+         render(results[index]);trial=null;cursor=0;control('step').disabled=false;
+         pass(ex.done);return;
+       }
+       comparison=null;if(!trial)trial=api.trace(src,maps[index]);
+       const {frames,result}=trial;
+       const f=frames[cursor++];
+       if(f){
+         render(f,f.n);
+         const atEnd=cursor===frames.length&&frames.length<600&&!/Строка \d+/.test(result.message);
+         const transition=step===9&&f.pos===maps[index].corner;
+         const explain=transition&&f.n===2?'Нет, справа стена. Здесь поворот. Первый цикл окончен.'+(mode?' Дальше проверим, можно ли вниз.':''):transition&&f.n===6?'Да, снизу свободно. Второй цикл меняет направление: дальше шаг вниз.':f.step;
+         const msg='Строка '+f.n+' · '+src.split('\n')[f.n-1].trim()+'. '+explain;
+         if(!atEnd){tell(msg+(cursor===600?' Показаны 600 шагов. Дальше будет итог.':''));return;}
+         if(result.ok){
+           control('step').disabled=true;
+           tell(msg+' Это поле пройдено. Теперь нажми «Запустить на '+maps.length+' полях».','good');return;
+         }
+       }
+       control('step').disabled=true;
+       if(!result.ok)fail(result);
+       else {render(result);tell('Это поле пройдено. Запусти на всех полях.','good');}
+     }catch(e){
+       next.disabled=true;
+       const n=Number(e.message.match(/строк[аеуи] (\d+)/i)?.[1])||0;
+       render(null,n);
+       const line=codeFor().split('\n')[n-1]?.trim()||'';
+       const hint=/^(справа|слева|сверху|снизу) свободно/.test(line)?'Это вопрос. Напиши его после «если» или «нц пока».':/неизвестное условие/.test(e.message)?'Вопрос звучит «слева свободно», команда движения — «влево».':'Пиши по одной команде на строку. «кц» закрывает цикл, «все» закрывает «если».';
+       tell(e.message+' '+hint,'bad');
+     }
+   }
+   maps.forEach((g,i)=>on('map'+i,()=>{index=i;if(comparison){trial=null;cursor=0;control('step').disabled=false;if(!comparison[i].ok)fail(comparison[i]);else{render(comparison[i]);tell('На этом поле всё верно. '+(comparison.every(r=>r.ok)?ex.done:'Сравни с полем, отмеченным крестиком.'),'good');}return;}reset();tell('Выбрано поле «'+ex.names[index]+'». Нажми «Шаг», чтобы разобрать код на нём.');}));
+   if(ex.tabs)['base','alt'].forEach((key,i)=>on(key,()=>{mode=i;next.disabled=true;reset();tell('Проверь способ «'+ex.tabs[i]+'». «Шаг» показывает проверку или действие, «Запустить» проверяет оба поля.');}));
+   if(step===7){
+     for(let i=0;i<7;i++)on('pick'+i,()=>{
+       if(i!==built){
+         const why=['Цикл отвечает за весь путь.','«Если» проверяет стену только один раз.','Красить без проверки нельзя: попадёшь в проход.','«все» закрывает проверку «если».','Шаг перед закраской пропустит текущую клетку.','«кц» ставят после всех команд повторения.','Финиш красим отдельно.'];
+         tell(why[i]+' '+leads[built],'bad');return;
+       }
+       built++;reset();tell(leads[built],'good');
+     });
+     on('undo',()=>{if(built)built--;reset();});
+   }
+   on('reset',reset);on('step',()=>play(false));on('run',()=>play(true));reset();
  }
- if(focusHeading)$('g15-title').focus();
 }
 
 function pythonKumirComparison(id,heading,python,kumir,why){
@@ -686,8 +1064,8 @@ function pythonKumirComparison(id,heading,python,kumir,why){
 }
 function renderPythonInputDemo(task,tell,pass,alreadyPassed=false){
  const phases=['1. Прочитать первую строку','2. Превратить текст в число','3. Записать число в n','4. Прочитать вторую строку'];
- let phase=0,raw='',num='',secondRaw='',secondNum='';
- task.innerHTML='<p>В задании числа приходят <b>по одному в строке</b>. Попробуй на двух строках: нажимай кнопки, чтобы разобрать <code>n = int(input())</code> изнутри наружу.</p><div class="g16-io"><label for="g16-line1">Первая строка <input id="g16-line1" maxlength="12" value="3" spellcheck="false" autocomplete="off"></label><label for="g16-line2">Вторая строка <input id="g16-line2" maxlength="12" value="2" spellcheck="false" autocomplete="off"></label><ol id="g16-io-trace" aria-label="Что уже сделала программа"></ol><div class="g15-buttons"><button type="button" class="primary" id="g16-io-step"></button><button type="button" id="g16-io-reset">Сначала</button></div></div><div class="g16-io-math" id="g16-math-controls" hidden><p><b>Зачем превращать текст в число?</b> Сравни, что делает знак +.</p><div class="g15-buttons"><button type="button" data-g16-add="text">Склеить текст</button><button type="button" data-g16-add="num">Сложить числа</button></div><div id="g16-math" role="status"><p id="g16-math-text" hidden></p><p id="g16-math-num" hidden></p></div></div><p class="hint-small"><b>В самом задании:</b> первая строка обычно задаёт <code>n</code>, количество чисел. Дальше каждое новое <code>input()</code> читает следующее число. Здесь для показа разобраны только первые две строки.</p>';
+ let shown=0,phase=0,raw='',num='',secondRaw='',secondNum='';
+ task.innerHTML='<p>Представь: ты вводишь 3, нажимаешь Enter, затем вводишь 2. Программа видит две строки. Можно поменять числа. Разберём <code>n = int(input())</code> изнутри наружу.</p><p><b>Переменная</b> — это имя для значения в памяти. Можно представить ящик с наклейкой <code>n</code>: мы кладём в него число и дальше обращаемся к нему по имени.</p><div class="g16-io"><label for="g16-line1">Первая строка <input id="g16-line1" maxlength="12" value="3" spellcheck="false" autocomplete="off"></label><label for="g16-line2">Вторая строка <input id="g16-line2" maxlength="12" value="2" spellcheck="false" autocomplete="off"></label><ol id="g16-io-trace" aria-label="Что уже сделала программа"></ol><div class="g15-buttons"><button type="button" class="primary" id="g16-io-step"></button><button type="button" id="g16-io-reset">Сначала</button></div></div><div class="g16-io-math" id="g16-math-controls" hidden><p><b>Что покажет print()?</b> Эта команда выводит то, что в скобках. Нажми обе кнопки: сравни два способа сложить данные.</p><p class="g16-small">Склейка строк здесь — учебный показ того, как работает Python. В редакторе тренажёра можно считать с числами, но складывать строки нельзя.</p><div class="g15-buttons"><button type="button" data-g16-add="text">Склеить текст</button><button type="button" data-g16-add="num">Сложить числа</button></div><div id="g16-math" role="status"><p id="g16-math-text" hidden></p><p id="g16-math-num" hidden></p></div></div><p class="hint-small"><b>В самом задании:</b> первая строка обычно задаёт <code>n</code>, количество чисел. Дальше каждое новое <code>input()</code> читает следующее число. Здесь для показа разобраны только первые две строки.</p>';
  const trace=$('g16-io-trace'),next=$('g16-io-step'),a=$('g16-line1'),b=$('g16-line2');
  const intDemo=p16Parse('print(int(input()))');
  function row(name,result,explain){
@@ -700,7 +1078,7 @@ function renderPythonInputDemo(task,tell,pass,alreadyPassed=false){
  }
  function controls(){next.textContent=phases[phase]??'Две строки прочитаны';next.disabled=phase===4;$('g16-math-controls').hidden=phase!==4;}
  function reset(){
-  phase=0;raw=num=secondRaw=secondNum='';
+  $('g16-next').disabled=true;shown=0;phase=0;raw=num=secondRaw=secondNum='';
   trace.replaceChildren();for(const id of ['g16-math-text','g16-math-num']){$(id).hidden=true;$(id).textContent='';}controls();
   tell('Начни с чтения первой строки.');
  }
@@ -718,7 +1096,7 @@ function renderPythonInputDemo(task,tell,pass,alreadyPassed=false){
    }else if(phase===3){
     secondRaw=b.value;secondNum=normalize(secondRaw);
     row('x = int(input())','x = '+secondNum,'Новый input() читает вторую строку. Значение n при этом не меняется.');
-    pass('Второй input() прочитал вторую строку: x = '+secondNum+'. В n осталось '+num+'.');
+    tell('В n осталось '+num+', а в x записано '+secondNum+'. Сравни текст и числа с помощью обеих кнопок ниже.');
    }else return;
    phase++;controls();
   }catch(error){tell(error.message+' После правки начни чтение снова.','bad');}
@@ -726,10 +1104,14 @@ function renderPythonInputDemo(task,tell,pass,alreadyPassed=false){
  a.addEventListener('input',reset);b.addEventListener('input',reset);$('g16-io-reset').onclick=reset;
  task.querySelectorAll('[data-g16-add]').forEach(button=>button.onclick=()=>{
   const text=button.dataset.g16Add==='text',out=$(text?'g16-math-text':'g16-math-num');out.hidden=false;
-  out.textContent=text?JSON.stringify(raw)+' + '+JSON.stringify(secondRaw)+' = '+JSON.stringify(raw+secondRaw)+' · Текст склеивается.':num+' + '+secondNum+' = '+(Number(num)+Number(secondNum))+' · Числа складываются.';
+  const sum=p16Execute(p16Parse('n = int(input())\nx = int(input())\nprint(n + x)'),[num,secondNum]);
+  out.textContent=text?'print('+JSON.stringify(raw)+' + '+JSON.stringify(secondRaw)+') → '+raw+secondRaw+' · Текст склеивается.':'print(n + x) → '+sum+' · Складываем числа: '+num+' и '+secondNum+'.';
+  shown|=text?1:2;
+  if(shown===3)pass('Без int() плюс соединяет две строки. После int() складываются два целых числа. Кавычки в коде обозначают текст, print() выводит его без кавычек.');
+  else tell(text?'Теперь нажми «Сложить числа».':'Теперь нажми «Склеить текст».');
  });
  controls();
- if(alreadyPassed)tell('Этот шаг уже пройден. Можно повторить пример или перейти к счётчику.','good');
+ if(alreadyPassed)tell('Этот шаг уже пройден. Можно повторить пример или перейти к циклу.','good');
  task.append(pythonKumirComparison('g16-compare-input','Как это выглядит в КуМире?',
  'n = int(input())\nx = int(input())\nprint(n, x)',
  'алг\nнач\n  цел n, x\n  ввод n\n  ввод x\n  вывод n, " ", x\nкон',
@@ -737,116 +1119,304 @@ function renderPythonInputDemo(task,tell,pass,alreadyPassed=false){
 }
 
 function renderPythonGuide(host,focusHeading=false){
- const step=Number.isInteger(state.guide16Step)&&state.guide16Step>=-1&&state.guide16Step<=2?state.guide16Step:-1;
- const completed=Array.isArray(state.guide16Done)?state.guide16Done.filter(n=>Number.isInteger(n)&&n>=-1&&n<=2):[];
- let ready=completed.includes(step);
- const titles=['Откуда программа берёт числа','Посмотри, как меняется счётчик','Дополни две строки','Напиши программу сам'];
- host.innerHTML='<section class="g14 g15 g16" aria-labelledby="g16-title"><header class="g14-head"><span class="g14-kicker" id="g16-counter">Шаг '+(step+2)+' из 4</span><div class="g14-progress g16-progress" aria-hidden="true">'+titles.map((_,i)=>'<span class="'+(i<=step+1?'has-step':'')+'"></span>').join('')+'</div><h2 id="g16-title" tabindex="-1">'+titles[step+1]+'</h2></header><div id="g16-task"></div><div class="g14-feedback" id="g16-feedback" role="status">'+(ready?'Этот шаг уже пройден. Можно повторить.':'Попробуй действие выше.')+'</div><div class="g14-controls"><div class="g15-buttons"><button type="button" id="g16-back" '+(step===-1?'hidden':'')+'>Назад</button><button type="button" id="g16-help">Дать подсказку</button></div><button type="button" class="primary" id="g16-next" '+(ready?'':'disabled')+'>'+(step===2?'К самостоятельному варианту →':step===-1?'К счётчику →':'Дальше →')+'</button></div></section>';
- const task=$('g16-task');
- const tips=[
-  'Двигайся изнутри наружу: input() читает текст, int(...) делает из него целое число, знак = сохраняет результат под именем слева.',
-  'Остаток от деления на 2 равен нулю у чётных чисел. Нажми «Прочитать число» и посмотри, меняется ли счётчик.',
-  'Мы считаем, сколько чисел подошло, поэтому прибавляем 1, а не само число. В конце нужен один ответ, поэтому print() пишем после цикла.',
-  '«Строго больше нуля» записывается так: x > 0. Прочитай следующее число внутри цикла, проверь условие и увеличь счётчик. Выведи итог после цикла.'
+ // Historical IDs keep older lesson bookmarks and drafts intact.
+ const path=[
+  [-1,'Как вводить и выводить числа','Сначала input() читает текст. Затем int() делает из него целое число, а знак = сохраняет результат под именем слева. Попробуй ввести 03 и 2.'],
+  [3,'Как прочитать ровно N чисел','Четыре строки не означают четыре повтора. Первую строку мы уже прочитали и сохранили в n. Сколько строк осталось?'],
+  [4,'Как решить, подходит ли число','Подставь число вместо x. «Строго больше» не включает границу, «не меньше» включает. У чётного числа остаток от деления на 2 равен нулю.'],
+  [0,'Количество или сумма?','За одно подходящее число добавь к количеству 1, к сумме прибавь само число. Ноль тоже делится на два без остатка.'],
+  [1,'Какие строки поставить в программу','Сравни: число 6 даёт одну отметку в счётчик, а не шесть. Отступ перед print() поместит его внутрь цикла.'],
+  [5,'Как найти ошибку на границе','Попробуй один ноль. Он не положительный, но проверка x >= 0 его пропускает. Что изменится, если убрать равенство?'],
+  [6,'Допиши программу для суммы','Проверь, что x меньше нуля. К total прибавь само x. Сохрани отступы: действие внутри if сдвинуто правее самого if.'],
+  [2,'Напиши программу для подсчёта','Запиши n и обнули счётчик. Внутри for прочитай x и проверь, что x > 0. Добавь единицу только при успехе. Выведи один итог после цикла.']
  ];
- function tell(msg,kind=''){$('g16-feedback').textContent=msg;$('g16-feedback').className='g14-feedback'+(kind?' '+kind:'');}
- function pass(msg){
-  ready=true;if(!completed.includes(step)){completed.push(step);state.guide16Done=completed;save();}
-  tell(msg,'good');$('g16-next').disabled=false;
+ const at=Math.max(0,path.findIndex(a=>a[0]===state.guide16Step));
+ const [step,title,tip]=path[at];
+ const done=new Set((Array.isArray(state.guide16Done)?state.guide16Done:[]).filter(n=>path.some(a=>a[0]===n)));
+ const last=at===path.length-1,button=(attr,txt,cls='')=>'<button type="button" class="'+cls+'" '+attr+'>'+txt+'</button>';
+ const line=(id,label,cls='')=>button('id="g16-'+id+'"',label,cls);
+ const panel=s=>'<div class="g16-panel">'+s+'</div>';
+ const label=s=>'<span class="g16-label">'+s+'</span>';
+ const code=id=>'<code class="g16-code" id="g16-'+id+'"></code>';
+ host.innerHTML='<section class="g14 g15 g16" aria-labelledby="g16-title"><header class="g14-head"><span class="g14-kicker" id="g16-counter">Шаг '+(at+1)+' из '+path.length+'</span><div class="g14-progress g16-progress" aria-hidden="true">'+path.map((_,i)=>'<span class="'+(i<=at?'has-step':'')+'"></span>').join('')+'</div><h2 id="g16-title" tabindex="-1">'+title+'</h2></header><details><summary>Все шаги урока</summary><div class="g16-nav">'+path.map(([id,name],i)=>button('data-g16-go="'+i+'"'+(i===at?' aria-current="step"':''),(i+1)+'. '+name+(done.has(id)?' ✓':''))).join('')+'</div></details><div id="g16-task"></div><div class="g14-feedback" id="g16-feedback" role="status">'+(done.has(step)?'Этот шаг уже пройден. Можно повторить.':'Попробуй действие выше.')+'</div><div class="g14-controls"><div class="g15-buttons">'+(at?line('back','Назад'):'')+line('help','Дать подсказку')+'</div>'+line('next',last?'К самостоятельному варианту →':'Дальше →','primary')+'</div></section>';
+ const task=$('g16-task'),next=$('g16-next');
+ function paint(id,src,highlight=[]){
+  const block=$('g16-'+id);block.replaceChildren();
+  src.split('\n').forEach((v,i)=>{const s=document.createElement('span');s.textContent=v;if(highlight.includes(i))s.className='now';block.append(s);});
  }
- function goStep(next){state.guide16Step=next;save();renderPythonGuide(host,true);}
- $('g16-help').onclick=()=>tell(tips[step+1]);
- $('g16-back').onclick=()=>goStep(step-1);
- $('g16-next').onclick=()=>{if(ready){if(step===2)$('g16-skip').click();else goStep(step+1);}};
+ function tell(msg,kind=''){
+  $('g16-feedback').textContent=msg;$('g16-feedback').className='g14-feedback'+(kind?' '+kind:'');
+ }
+ function pass(msg){
+  next.disabled=false;
+  if(!done.has(step)){
+   done.add(step);state.guide16Done=[...done];save();
+   host.querySelector('[aria-current=step]').textContent+=' ✓';
+  }
+  tell(msg,'good');
+ }
+ function goStep(i){state.guide16Step=path[i][0];save();renderPythonGuide(host,true);}
+ function wire(name,fn){task.querySelectorAll('[data-g16-'+name+']').forEach(b=>b.onclick=()=>fn(b.getAttribute('data-g16-'+name),b));}
+ function toggle(name,b){task.querySelectorAll('[data-g16-'+name+']').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));}
+ function run(src,input){return p16Execute(p16Parse(src),input);}
+ function output(id,result){$('g16-'+id).textContent=result;}
+ $('g16-help').onclick=()=>tell(tip);
+ host.querySelectorAll('[data-g16-go]').forEach(b=>b.onclick=()=>goStep(Number(b.dataset.g16Go)));
+ if(at)$('g16-back').onclick=()=>goStep(at-1);
+ next.disabled=!done.has(step);
+ next.onclick=()=>{if(!next.disabled){if(last)$('g16-skip').click();else goStep(at+1);}};
  if(step===-1){
-  renderPythonInputDemo(task,tell,pass,ready);
+  renderPythonInputDemo(task,tell,pass,done.has(step));
+ }else if(step===3){
+  const data=[3,4,7,0],src='n = int(input())\nfor i in range(n):\n    x = int(input())\n    print(x)';
+  task.innerHTML='<p><b>Задача:</b> вывести каждое число с новой строки. В первой строке записано, <b>сколько</b> чисел дальше. Она не входит в ответ.</p><div class="g16-split">'+panel(label('Программа')+code('loop-code')+'<p class="g16-small">Двоеточие открывает цикл. Обе строки с отступом в четыре пробела выполняются на каждом повторе.</p>')+panel('<div class="g16-console"><div>'+label('Ввод')+'<code id="g16-stream">'+data.map(v=>'<span>'+v+'</span>').join('')+'</code></div><div>'+label('В памяти')+'<code id="g16-memory"></code></div><div>'+label('Вывод')+'<code id="g16-printed"></code></div></div>')+'</div><div class="g15-buttons">'+line('loop','Прочитать n','primary')+line('reset','Сначала')+'</div><p>Цикл <code>for i in range(n)</code> повторяет команды <b>n раз</b>. Переменная <code>i</code> нумерует повторы с нуля, а <code>x</code> хранит прочитанное число. Сравни их в памяти.</p><div id="g16-reply" hidden><b>Сколько раз выполнилась строка print(x)?</b><div class="g15-buttons">'+[2,3,4].map(v=>button('data-g16-reps="'+v+'"',v)).join('')+'</div></div>';
+  let cursor=0;
+  function refresh(){
+   paint('loop-code',src,cursor===0?[]:cursor===1?[0]:[1,2,3]);
+   [...$('g16-stream').children].forEach((s,i)=>s.className=i===cursor-1?'now':i<cursor?'read':'');
+   output('memory',cursor?'n = 3'+(cursor>1?'\ni = '+(cursor-2)+'\nx = '+data[cursor-1]:''):'—');
+   output('printed',cursor>1?run(src,data).split('\n').slice(0,cursor-1).join('\n'):'—');
+   $('g16-loop').disabled=cursor===4;
+   $('g16-reply').hidden=cursor!==4;
+   output('loop',cursor===0?'Прочитать n':cursor===4?'Цикл окончен':'Повтор '+cursor+' из 3');
+   tell(['Нажми «Прочитать n». Отмеченная строка покажет, что уже выполнилось.','n = 3. Осталось три строки: 4, 7 и 0. Пока ничего не выведено.','Первый повтор: i = 0. Читаем 4 в x, затем print(x) выводит 4.','Второй повтор: i = 1. Теперь x = 7 вместо 4. Первая четвёрка на экране осталась.','Третий повтор: i = 2. Выводим 0. В range(3) нет четвёртого повтора. Ответь на вопрос выше.'][cursor]);
+  }
+  $('g16-loop').onclick=()=>{cursor++;refresh();};$('g16-reset').onclick=()=>{cursor=0;refresh();};
+  wire('reps',(v,b)=>{toggle('reps',b);if(v==='3')pass('Верно. Три повтора: i равен 0, 1, 2. В ответ попали 4, 7 и 0.');else tell(v==='4'?'Первую строку мы прочитали до цикла. Она задаёт количество и не выводится.':'Последний номер повтора равен 2, но первый был 0. Пересчитай строки вывода.','bad');});
+  refresh();
+ }else if(step===4){
+  const questions=[
+   [0,'x > 0','строго больше нуля','Знак > не включает границу. Ноль не больше нуля.'],
+   [0,'x >= 0','не меньше нуля','Знак >= допускает равенство. Ноль равен нулю.'],
+   [4,'x % 2 == 0','чётное','Четыре делится на два без остатка: 4 = 2 × 2 + 0.'],
+   [7,'x % 2 == 0','чётное','7 = 2 × 3 + 1. Остаток 1, а не 0.'],
+   [10,'x >= 10 and x <= 99','от 10 до 99 включительно','Обе проверки верны: 10 равно нижней границе и меньше 99.']
+  ];
+  let i=0;
+  task.innerHTML='<p><code>if</code> значит «если». Команда под ним с отступом сработает, только если условие верно. Реши, получит ли число отметку.</p>'+panel(label('<span id="g16-question"></span>')+code('condition')+'<p id="g16-rule" class="g16-small"></p><b>Выполнится ли print(x)?</b><div class="g15-buttons">'+button('data-g16-yes="1"','Да, вывести')+button('data-g16-yes="0"','Нет, пропустить')+line('again','Повторить')+'</div>')+'<div class="g16-samples" id="g16-verdicts"></div>';
+  function showOne(){
+   const [x,expr,rule]=questions[i];
+   output('question',(i+1)+' из 5 · '+rule);
+   paint('condition','x = '+x+'\nif '+expr+':\n    print(x)',[1]);
+   output('rule',['Знак > значит «строго больше». Равенство не подходит.','Знак >= читается «больше или равно».','Оператор % даёт остаток от деления. Знак == сравнивает два значения, а = записывает значение.','Если число нечётное, при делении на 2 остаётся единица.','Слово and означает «и». Должны выполниться обе части условия.'][i]);
+   task.querySelectorAll('[data-g16-yes]').forEach(b=>b.disabled=false);
+  }
+  wire('yes',v=>{
+   const [x,expr,,why]=questions[i],result=run('x = '+x+'\nif '+expr+':\n    print(x)',[]);
+   if(Boolean(result)!==(v==='1')){tell(why+' Попробуй ещё раз.','bad');return;}
+   const item=document.createElement('div');item.className='g16-check good';item.textContent=expr.replaceAll('x',String(x))+' → '+(result?'вывод: '+result:'нет вывода')+'. '+why;$('g16-verdicts').append(item);
+   if(++i<questions.length){showOne();tell('Верно. '+why+' Теперь проверь новое условие.','good');}
+   else{task.querySelectorAll('[data-g16-yes]').forEach(b=>b.disabled=true);pass('Верно. Сравни первые две проверки: при x = 0 один знак меняет результат.');}
+  });
+  $('g16-again').onclick=()=>{i=0;$('g16-verdicts').replaceChildren();showOne();tell('Начинаем с нуля.');};
+  showOne();
  }else if(step===0){
-  const values=[4,7,0];let cursor=0,count=0;
-  task.innerHTML='<p>Посчитаем чётные числа: <b>4, 7 и 0</b>. Первая строка ввода сообщает, сколько чисел надо прочитать: <b>n = 3</b>.</p><div class="g16-meter"><strong id="g16-value">x: ещё не прочитано</strong><strong id="g16-count">count = 0</strong></div><table class="g16-trace" aria-label="Как счётчик меняется на каждом шаге"><thead><tr><th scope="col">Число x</th><th scope="col">Чётное?</th><th scope="col">Счётчик</th></tr></thead><tbody id="g16-rows"></tbody></table><div class="g15-buttons"><button type="button" class="primary" id="g16-read">Прочитать число</button><button type="button" id="g16-reset">Сначала</button></div><details><summary>Посмотреть код примера</summary><pre class="g15-pre">n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if x % 2 == 0:\n        count += 1\nprint(count)</pre><p><code>x % 2</code> — остаток от деления на 2. Сравнение <code>== 0</code> проверяет, равен ли остаток нулю.</p></details>';
-  task.append(pythonKumirComparison('g16-compare-loop','Показать тот же счётчик на КуМире',
-'n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if x % 2 == 0:\n        count += 1\nprint(count)',
-'алг\nнач\n  цел n, i, x, count\n  ввод n\n  count := 0\n  нц для i от 1 до n\n    ввод x\n    если mod(x, 2) = 0 то\n      count := count + 1\n    все\n  кц\n  вывод count\nкон',
-'В обеих версиях ровно n повторов. В Python range(n) начинается с 0, здесь КуМир считает от 1 до n. Сравнение — == в Python и = в КуМире. Присваивание — = в Python и := в КуМире.'));
+  const values=[4,7,0,6],src='n = int(input())\ncount = 0\ntotal = 0\nfor i in range(n):\n    x = int(input())\n    if x % 2 == 0:\n        count += 1\n        total += x\nprint(count, total)';
+  task.innerHTML='<p>Есть четыре числа: <b>4, 7, 0, 6</b>. Сколько среди них чётных? Чему равна их сумма? Запустим один цикл для двух вопросов.</p><div class="g16-split">'+panel(label('Две переменные начинают с нуля')+code('both'))+panel('<b>В памяти</b><div class="g16-meter"><strong id="g16-value"></strong><strong id="g16-count"></strong><strong id="g16-total"></strong></div><table class="g16-trace"><thead><tr><th>x</th><th>Чётное?</th><th>Сколько</th><th>Сумма</th></tr></thead><tbody id="g16-rows"></tbody></table>'+label('Вывод после цикла')+'<code class="g16-output" id="g16-result"></code>')+'</div><div class="g15-buttons">'+line('read','Прочитать число','primary')+line('reset','Сначала')+'</div><p><code>count += 1</code> означает <code>count = count + 1</code>. Берём прежнее количество и добавляем одну отметку. А <code>total += x</code> прибавляет само число к сумме.</p>';
+  task.append(pythonKumirComparison('g16-compare-loop','Тот же счётчик на КуМире и Python',src.replace('total = 0\n','').replace('        total += x\n','').replace('count, total','count'),'алг\nнач\n  цел n, i, x, count\n  ввод n\n  count := 0\n  нц для i от 1 до n\n    ввод x\n    если mod(x, 2) = 0 то\n      count := count + 1\n    все\n  кц\n  вывод count\nкон','Здесь оставили только количество. В Python i начинается с 0, в этом примере на КуМире с 1. В обоих циклах n повторов. Присваивание: = в Python, := в КуМире. Сравнение: == в Python, = в КуМире.'));
+  let cursor,count,total;
+  function showMemory(){
+   output('value',cursor?'x = '+values[cursor-1]:'n = 4');output('count','count = '+count);output('total','total = '+total);
+   $('g16-read').disabled=cursor===values.length;
+   output('result',cursor===values.length?run(src,[4,...values]):'Пока пусто');
+  }
   $('g16-read').onclick=()=>{
-   if(cursor>=values.length)return;
-   const x=values[cursor++],before=count,even=x%2===0;
-   if(even)count++;
-   $('g16-value').textContent='x = '+x;$('g16-count').textContent='count = '+count;
-   const row=document.createElement('tr');[x,even?'Да':'Нет',before+' → '+count].forEach(value=>{const td=document.createElement('td');td.textContent=value;row.append(td)});$('g16-rows').append(row);
-   const msg=x+(even?' делится на 2: ':' не делится на 2: ')+before+' → '+count+'.';
-   if(cursor===values.length){$('g16-read').disabled=true;pass(msg+' Ноль тоже чётный. Программа выведет число '+count+' один раз после цикла.');}
-   else tell(msg,even?'good':'');
+   const x=values[cursor++],before=count,sum=total,yes=x%2===0;
+   if(yes){count++;total+=x;}
+   paint('both',src,[3,4,5,...(yes?[6,7]:[]),...(cursor===4?[8]:[])]);
+   const tr=$('g16-rows').insertRow();[x,yes?'Да':'Нет',before+' → '+count,sum+' → '+total].forEach(v=>tr.insertCell().textContent=v);
+   showMemory();
+   const msg=x+(yes?' делится на 2. ':' не делится на 2. ')+'Количество: '+before+' → '+count+'. Сумма: '+sum+' → '+total+'. ';
+   if(cursor===4)pass(msg+'Вывод «3 10»: три чётных числа, их сумма 4 + 0 + 6 = 10.');
+   else tell(msg+(x===0?'Ноль чётный. Он даёт одну отметку, но сумму не меняет.':yes?'Выполнились обе строки под if.':'Обе строки под if пропускаем.'));
   };
-  $('g16-reset').onclick=()=>{cursor=0;count=0;$('g16-rows').replaceChildren();$('g16-value').textContent='x: ещё не прочитано';$('g16-count').textContent='count = 0';$('g16-read').disabled=false;tell('Идём с первого числа.');};
+  $('g16-reset').onclick=()=>{cursor=count=total=0;$('g16-rows').replaceChildren();paint('both',src,[0,1,2]);showMemory();tell('Начали с нулей. Нажми «Прочитать число».');};
+  $('g16-reset').onclick();
  }else if(step===1){
-  let countRight=false,printRight=false;
-  task.innerHTML='<p>Нужно <b>посчитать количество</b>, а не сумму чётных чисел. Выбери строку для пропуска.</p><pre class="g15-pre">n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if x % 2 == 0:\n        <span id="g16-increment">[строка пропущена]</span>\n<span id="g16-print-line">[куда поставить print?]</span></pre><div class="g15-buttons"><button type="button" data-g16-code="count"><code>count += 1</code></button><button type="button" data-g16-code="sum"><code>count += x</code></button></div><p><b>Где вывести один итог?</b></p><div class="g15-buttons"><button type="button" data-g16-print="inside">Внутри цикла</button><button type="button" data-g16-print="after">После цикла</button></div>';
-  function verify(msg){if(countRight&&printRight)pass('Верно. Прибавляем 1 за подходящее число, а после цикла выводим один итог.');else tell(msg,'good');}
-  task.querySelectorAll('[data-g16-code]').forEach(b=>b.onclick=()=>{
-   countRight=b.dataset.g16Code==='count';$('g16-increment').textContent=countRight?'count += 1':'[строка пропущена]';
-   if(countRight)verify('Подходящее число одно, поэтому прибавляем 1.');
-   else tell('Так мы суммируем сами числа. Например, для 4 и 0 выйдет 4, хотя подошло два числа.','bad');
+  let action='',where='';
+  task.innerHTML='<p>Требуется <b>только количество</b> чётных чисел. Вход: n = 4, затем 4, 7, 0, 6. Ожидается <b>одно число: 3</b>. Измени программу и сравни вывод.</p><div class="g16-split">'+panel(code('assembled'))+panel(label('1. Что прибавить?')+'<div class="g15-buttons">'+button('data-g16-code="count"','<code>count += 1</code>')+button('data-g16-code="sum"','<code>count += x</code>')+'</div>'+label('2. Где поставить print(count)?')+'<div class="g15-buttons">'+button('data-g16-print="inside"','Внутри цикла')+button('data-g16-print="after"','После цикла')+'</div>'+label('Фактический вывод')+'<code id="g16-current-output" class="g16-output"></code>')+'</div><p class="g16-small">Программа стартует после выбора действия. Сначала print() стоит после цикла. Проверь оба положения и выбери подходящее.</p>';
+  function verify(){
+   const src='n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if x % 2 == 0:\n        '+(action?'count += '+(action==='sum'?'x':'1'):'[выбери действие]')+'\n'+(where==='inside'?'    ':'')+'print(count)';
+   paint('assembled',src,[5,6]);output('current-output',action?run(src,[4,4,7,0,6]):'Выбери действие');
+   if(action==='count'&&where==='after')return pass('Верно. Прибавляем 1 за каждое чётное число и выводим один итог после цикла.');
+   next.disabled=true;
+   if(where==='inside')tell('С отступом print() срабатывает после каждого повтора, даже когда число не подходит. Убери отступ для одного итога.','bad');
+   else if(action==='sum')tell('Получилась сумма: 4 + 0 + 6 = 10. Но сколько чисел мы сложили?','bad');
+   else tell(action?'Прибавляем 1. Теперь укажи, где должен стоять print().':'Выбери строку, которая сработает для каждого чётного числа.');
+  }
+  wire('code',(v,b)=>{action=v;toggle('code',b);verify();});
+  wire('print',(v,b)=>{where=v;toggle('print',b);verify();});
+  if(done.has(step)){
+   task.querySelector('[data-g16-code=count]').click();task.querySelector('[data-g16-print=after]').click();
+  }else verify();
+ }else if(step===5){
+  const cases=[[3,-2],[0],[-7,-1],[6,0,8]];
+  let strict=false,seenZero=false;
+  task.innerHTML='<p>Нужно посчитать числа <b>строго больше нуля</b>. В коде ошибка, но не на каждом наборе она видна. Проверь пример, а затем один ноль.</p><div class="g16-split">'+panel(code('debug'))+panel(label('1. Выбери входные числа')+'<div class="g15-buttons">'+cases.map((a,i)=>button('data-g16-probe="'+i+'"',a.join(', '))).join('')+'</div><div class="g16-samples" id="g16-tests"></div>')+'</div><div id="g16-repair" hidden><b>2. Как исправить условие?</b><div class="g15-buttons">'+button('data-g16-fix="strict"','<code>x &gt; 0</code>')+button('data-g16-fix="equal"','<code>x == 0</code>')+'</div></div><div class="g15-buttons">'+line('reset','Вернуть ошибку')+'</div>';
+  function src(){return 'n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if x '+(strict?'>':'>=')+' 0:\n        count += 1\nprint(count)';}
+  function probe(i){
+   const a=cases[i],expected=a.filter(x=>x>0).length,result=run(src(),[a.length,...a]),ok=String(expected)===result;
+   const box=$('g16-tests').children[i];box.className='g16-check '+(ok?'good':'bad');box.hidden=false;
+   box.textContent='n = '+a.length+' · '+a.join(', ')+': ожидалось '+expected+', получено '+result+(ok?' ✓':' ✗');
+   if(!strict){
+    if(i===1){seenZero=true;$('g16-repair').hidden=false;}
+    tell(ok?'Здесь всё совпало: в наборе нет нуля. Проверь отдельно 0.':'Лишняя единица за ноль: 0 >= 0 верно. '+(seenZero?'Выбери исправление.':'Попробуй отдельно один ноль.'),ok?'':'bad');
+   }else tell('Ноль больше не засчитывается. Все четыре проверки проходят.','good');
+  }
+  function reset(){
+   strict=seenZero=false;paint('debug',src(),[4]);$('g16-tests').innerHTML=cases.map(()=>'<div hidden></div>').join('');
+   $('g16-repair').hidden=true;task.querySelectorAll('[data-g16-fix]').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false');});
+   tell('Начни с 3 и −2. Замечаешь ошибку?');
+  }
+  wire('probe',v=>probe(Number(v)));
+  wire('fix',(v,b)=>{
+   toggle('fix',b);
+   if(v==='equal')return tell('Так мы посчитаем только нули. Для числа 3 условие 3 == 0 неверно, хотя оно положительное.','bad');
+   strict=true;paint('debug',src(),[4]);cases.forEach((_,i)=>probe(i));task.querySelectorAll('[data-g16-fix]').forEach(el=>el.disabled=true);
+   pass('Верно. Ноль не больше нуля. Сравни: на первом наборе обе программы выдали 1, но на одном нуле разница видна сразу.');
   });
-  task.querySelectorAll('[data-g16-print]').forEach(b=>b.onclick=()=>{
-   printRight=b.dataset.g16Print==='after';$('g16-print-line').textContent=printRight?'print(count)':'[куда поставить print?]';
-   if(printRight)verify('После цикла все числа прочитаны. print(count) ставим без отступа.');
-   else tell('Внутри цикла программа печатала бы промежуточный ответ после каждого повтора. Здесь нужен один итог.','bad');
-  });
+  $('g16-reset').onclick=reset;reset();
  }else{
-  const cases=[[4,-2,7,0],[-4,-3],[0,9,0]];
-  task.innerHTML='<p>В первой строке дано число <b>n</b>, затем <b>n</b> целых чисел. Выведи, сколько из них <b>строго больше нуля</b>. Ноль не считается.</p><div class="g16-example"><span><strong>Ввод</strong><code class="g16-input"><b>4</b><span>4</span><span>-2</span><span>7</span><span>0</span></code></span><span><strong>Вывод</strong><code>2</code></span></div><p class="hint-small">Во входе каждое число идёт с новой строки. Первое 4 говорит, сколько чисел предстоит прочитать.</p><label for="g16-editor">Твоя программа на Python</label><textarea id="g16-editor" class="g15-editor" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="g15-buttons"><button type="button" class="primary" id="g16-run">Проверить программу</button></div>';
-  const editor=$('g16-editor');editor.value=typeof state.guide16Code==='string'?state.guide16Code.slice(0,12000):'n = int(input())\ncount = 0\n# Прочитай и проверь n чисел\n\nprint(count)';
-  editor.addEventListener('input',()=>{state.guide16Code=editor.value;save();});
+  const sum=step===6,prop=sum?'guide16Sum':'guide16Code',cases=sum?[[4,-2,-7,0],[4,2,0],[-5],[-4,-3,9,-3]]:[[4,-2,7,0],[-4,-3],[0],[0,9,0],[5],[6,6,6],[1,-1,2,-2,3,-3,4,-4]];
+  const starter=sum?'n = int(input())\ntotal = 0\nfor i in range(n):\n    x = int(input())\n    if ___:\n        total += ___\nprint(total)':'';
+  const expr=sum?'x < 0':'x > 0',act=sum?'total += x':'count += 1';
+  const expected=a=>sum?a.filter(x=>x<0).reduce((s,x)=>s+x,0):a.filter(x=>x>0).length;
+  const anchor=sum?'Найди <b>сумму отрицательных чисел</b>. Если их нет, выведи 0.':'Выведи, <b>сколько чисел строго больше нуля</b>. Ноль не считается.';
+  const intro=sum?'Вместо первого ___ запиши условие, вместо второго — что прибавить.':'Начни с пустого поля. Если пока трудно, открой план или вставь заготовку.';
+  const sketch=sum?'−2 + (−7) = −9. Числа 4 и 0 не прибавляем.':'Подходят 4 и 7. Значит, выводим 2, а не 11.';
+  task.innerHTML='<p>'+anchor+' Сначала дано количество <code>n</code> (от 1 до 1000), затем <code>n</code> целых чисел, каждое на новой строке. Нужен один ответ без пояснений.</p><div class="g16-split">'+panel('<div class="g16-console"><div>'+label('Ввод')+'<code>4\n'+cases[0].join('\n')+'</code></div><div>'+label('Ожидаем')+'<code>'+expected(cases[0])+'</code></div></div><p>Первое 4 задаёт количество. '+sketch+'</p><details><summary>Как рассуждать</summary><ol><li>Считай n, запиши начальный итог 0.</li><li>Выполни n повторов. В каждом получи новое x.</li><li>Если x '+(sum?'отрицательное, прибавь x к сумме.':'положительное, добавь одну отметку.')+'</li><li>Выведи итог после цикла.</li></ol></details>')+panel('<label for="g16-editor">Твоя программа на Python</label><p class="g16-small">'+intro+'</p><textarea id="g16-editor" rows="8" class="g15-editor" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="g15-buttons">'+line('run','Проверить программу','primary')+line('indent','Вставить 4 пробела')+(sum?'':line('starter','Вставить заготовку'))+'</div>')+'</div><div class="g16-samples" id="g16-checks" role="status"></div><details><summary>Подсказка по записи команд</summary><p>Используй латинские буквы. Знак = сохраняет число, == сравнивает. Двоеточие ставим после for и if. Внутри for отступ 4 пробела, внутри вложенного if — 8. Итоговый print() без отступа.</p><details><summary>Показать две строки для условия</summary>'+code('two-lines')+'</details></details><p class="g16-small">Здесь проверяется часть Python: числовые переменные, арифметика, условия, циклы, input(), int(), print(), min(), max() и abs(). Без библиотек, списков и строковых констант. Число шагов ограничено.</p>';
+  paint('two-lines','    if '+expr+':\n        '+act);
+  const editor=$('g16-editor'),checks=$('g16-checks');
+  editor.value=typeof state[prop]==='string'?state[prop].slice(0,12000):starter;
+  if(!sum)$('g16-starter').disabled=!!editor.value.trim();
+  function edited(){
+   if(done.delete(step)){state.guide16Done=[...done];host.querySelector('[aria-current=step]').textContent=(at+1)+'. '+title;}
+   state[prop]=editor.value;save();checks.replaceChildren();next.disabled=true;
+   if(!sum)$('g16-starter').disabled=!!editor.value.trim();
+   tell('Код изменился. Проверь его ещё раз.');
+  }
+  editor.addEventListener('input',edited);
+  $('g16-indent').onclick=()=>{
+   if(editor.value.length>11996)return;
+   editor.setRangeText('    ',editor.selectionStart,editor.selectionStart,'end');editor.focus();edited();
+  };
+  if(!sum)$('g16-starter').onclick=()=>{
+   if(!editor.value.trim()){editor.value='n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if ___:\n        ___\nprint(count)';edited();editor.focus();}
+  };
+  function explain(error){
+   const lines=editor.value.split('\n').map(s=>s.split('#')[0].trim());
+   const idx=lines.findIndex(s=>/^(if|else|elif|for|while)\b/.test(s)&&!s.endsWith(':'));
+   if(idx>=0)return 'Строка '+(idx+1)+': в конце условия или заголовка цикла поставь двоеточие (:).';
+   if(lines.some(s=>/^if\b.*[^!<>=]=[^=]/.test(s)))return 'Знак = записывает значение. Для сравнения на равенство внутри if нужны два знака: ==.';
+   if(/отступ/i.test(error))return error+' После for сдвинь команды вправо на 4 пробела. Внутри if добавь ещё 4.';
+   if(/Входные данные/.test(error))return error+' Первый input() читает n, внутри цикла нужен один input() на повтор. Проверь число повторов.';
+   if(/Нужно число|range\(\) ожидает/.test(error))return error+' input() даёт текст. Для целого числа используй int(input()).';
+   if(/не задана/.test(error))return error+' Проверь, что имя написано одинаково и начальное значение записано до первого использования.';
+   if(/Ожидалось «\)»/.test(error))return error+' У int(input()) две открывающие и две закрывающие скобки.';
+   if(/Неподдерживаемое выражение/.test(error))return error+' Проверь, нет ли русских букв, кавычек, знаков ≥ или ≤. Здесь нужны латинские имена, >= и <=.';
+   return error;
+  }
   $('g16-run').onclick=()=>{
+   checks.replaceChildren();next.disabled=true;
+   if(editor.value.includes('___')){tell('Замени все пропуски ___ на код. Открой подсказку по записи команд, если нужна опора.','bad');return;}
    try{
     const ast=p16Parse(editor.value);
-    for(const [i,values] of cases.entries()){
-     const result=p16Execute(ast,[values.length,...values]).trim(),n=values.filter(x=>x>0).length;
-     if(!/^[+-]?\d+$/.test(result)||Number(result)!==n){
-      const simple=/^[+-]?\d+$/.test(result);
-      const note=values.includes(0)&&simple&&Number(result)===n+values.filter(x=>x===0).length?' Проверь, не включил ли ты ноль.':simple?' Проверь условие и прибавляй 1 за каждое подходящее число.':' Выведи одно число, без пояснений и промежуточных ответов.';
-      tell('Проверка '+(i+1)+'. Числа: '+values.join(', ')+'. Ожидалось '+n+', получилось '+(result?result.slice(0,70).replace(/\n/g,' ↵ '):'пусто')+'.'+note,'bad');return;
+    for(const [i,a] of cases.entries()){
+     const result=p16Execute(ast,[a.length,...a]).trim(),goal=expected(a),numeric=/^[+-]?\d+$/.test(result),ok=numeric&&Number(result)===goal;
+     const got=result?result.slice(0,70).replace(/\n/g,' ↵ '):'пусто';
+     const item=document.createElement('div');item.className='g16-check '+(ok?'good':'bad');item.textContent=(ok?'✓ ':'✗ ')+'n = '+a.length+' · '+a.join(', ')+' → ожидалось '+goal+', получилось '+got+'.';checks.append(item);
+     if(!ok){
+      const why=!result?'Ничего не выведено. Присваивание не печатает ответ: нужен print() после цикла.':!numeric?'Нужно одно целое число. Если строк несколько, проверь отступ: итоговый print() должен стоять после цикла.':sum?'Для суммы прибавляй каждое отрицательное число со знаком, а не единицу. Если подходящих нет, оставь 0.':a.includes(0)&&Number(result)===goal+a.filter(x=>x===0).length?'Проверь, не включил ли ты ноль. Положительные числа строго больше нуля.':'Проверь условие и прибавляй 1 за каждое подходящее число. Не обнуляй счётчик внутри цикла.';
+      tell('Проверка '+(i+1)+': ожидалось '+goal+', получилось '+got+'. '+why,'bad');return;
      }
     }
-    pass('Верно! Пройдены все три проверки, включая набор без положительных чисел.');
-   }catch(error){tell(error.message,'bad');}
+    pass('Верно! Пройдено проверок: '+cases.length+'. '+(sum?'Теперь смени задачу: вместо суммы найди количество.':'В варианте сначала реши, что нужно хранить: количество, сумму или другое значение.'));
+   }catch(error){tell(explain(error.message),'bad');}
   };
  }
- if(focusHeading)$('g16-title').focus();
+ python16Patterns(task,paint,run);
+ if(focusHeading){$('g16-title').focus({preventScroll:true});$('g16-title').scrollIntoView({block:'start'});}
 }
 
+function python16Patterns(task,paint,run){
+ // Small runs over prefixes use the same interpreter as the practice editor.
+ // Each example starts with different data from the independent variants.
+ const groups=[
+  ['Максимум и минимум',[-6,-2,-9],'Запоминай два рекорда: low — самое маленькое число, high — самое большое. Начни с первого числа, не с нуля: нуля в наборе нет. Дальше остаётся n − 1 повторов.','low = int(input())\nhigh = low\nfor i in range(n - 1):\n    x = int(input())\n    low = min(low, x)\n    high = max(high, x)','low, high',['Прочитали первое число: оба рекорда равны −6.','−2 больше −6. Изменился только максимум.','−9 меньше −6. Минимум −9, максимум −2. Для одного рекорда выведи только его.']],
+  ['Размах',[-3,5,-4],'Найди оба рекорда. Размах — максимум минус минимум. Если минимум отрицательный, при вычитании его знак изменится.','lo = int(input())\nhi = lo\nfor i in range(n - 1):\n    x = int(input())\n    lo = min(lo, x)\n    hi = max(hi, x)','hi - lo',['Пока число одно: −3 − (−3) = 0.','Новый максимум 5. Размах 5 − (−3) = 8.','Новый минимум −4. Размах 5 − (−4) = 9.']],
+  ['Сумма цифр одного числа',[407,40,4],'Здесь нет отдельного количества n. Читаем одно число 407. Пока x больше 0, берём последнюю цифру через % 10, затем убираем её целым делением // 10. Для входа 0 цикл даже не начнётся: сумма 0.','x = int(input())\ns = 0\nwhile x > 0:\n    s += x % 10\n    x //= 10','s',['407 % 10 = 7. Сумма 7. После 407 // 10 осталось 40.','40 % 10 = 0. Сумма осталась 7. Теперь x = 4.','4 % 10 = 4. Сумма 7 + 4 = 11. x = 0, цикл окончен.'],true],
+  ['Смена знака у соседей',[-3,2,0,-1],'Храни предыдущее число p. Произведение двух чисел разных знаков отрицательно. Ноль даёт произведение 0. После сравнения всегда обновляй p, даже если встретился ноль.','p = int(input())\nk = 0\nfor i in range(n - 1):\n    x = int(input())\n    if p * x < 0:\n        k += 1\n    p = x','k',['−3 — первое число, ему пока нет пары.','−3 × 2 = −6. Есть смена знака. Теперь p = 2.','2 × 0 = 0. Не считаем. Теперь p = 0.','0 × (−1) = 0. Нельзя перепрыгнуть ноль и сравнивать −1 с 2.']],
+  ['Самая длинная серия',[2,3,0,9],'В k храни длину серии прямо сейчас, в best — рекорд. Новое положительное число удлиняет серию. Иначе (else) обнуляй только k.','k = 0\nbest = 0\nfor i in range(n):\n    x = int(input())\n    if x > 0:\n        k += 1\n        best = max(best, k)\n    else:\n        k = 0','best',['Число 2 начинает серию: k = 1, best = 1.','3 продолжает её: k = 2, best = 2.','0 разрывает серию: k = 0, но best = 2.','После 9 длина новой серии 1. Рекорд всё ещё 2.']],
+  ['Среднее с округлением вниз',[-4,1],'Сначала накопи сумму. Только после цикла раздели её на количество. Оператор // округляет вниз, а не к нулю.','s = 0\nfor i in range(n):\n    x = int(input())\n    s += x','s // n',['Пока прочитали одно число: сумма −4.','Сумма −4 + 1 = −3. Среднее −3 / 2 = −1,5. Ниже него на числовой прямой −2, а не −1.']],
+  ['Модуль и последняя цифра',[-17,27,-3],'Модуль abs(x) — расстояние от нуля: abs(−17) = 17. Возьми остаток от деления модуля на 10. Так найдёшь последнюю цифру и у отрицательного числа.','k = 0\nfor i in range(n):\n    x = int(input())\n    if abs(x) % 10 == 7:\n        k += 1','k',['17 % 10 = 7. Число −17 подходит.','27 заканчивается на 7. Уже два числа.','Модуль −3 равен 3. Цифра 3 не подходит.']],
+  ['Кратность и максимум',[-6,4,9,3],'Ищем наибольшее положительное кратное трём. По условию, если его нет, выводим 0. Поэтому именно здесь можно стартовать с 0. Слово and требует выполнения двух проверок.','best = 0\nfor i in range(n):\n    x = int(input())\n    if x % 3 == 0 and x > best:\n        best = x','best',['−6 кратно трём, но меньше нуля. Рекорд не меняется.','Остаток 4 % 3 равен 1. Число не кратно трём.','9 делится на 3 без остатка и больше 0. Запоминаем 9.','3 кратно трём, но меньше рекорда 9.']],
+  ['Отрицательное и нечётное',[-4,5,-7],'Слово and требует оба свойства сразу. Знак != читается «не равно». Если остаток от деления на 2 не равен 0, число нечётное.','k = 0\nfor i in range(n):\n    x = int(input())\n    if x < 0 and x % 2 != 0:\n        k += 1','k',['−4 отрицательное, но чётное. Не подходит.','5 нечётное, но положительное. Не подходит.','−7 и отрицательное, и нечётное. Добавляем 1.']],
+  ['Сумма модулей',[-4,0,3],'Все числа нужны, поэтому if не требуется. Прибавь к сумме модуль, а не исходное число.','s = 0\nfor i in range(n):\n    x = int(input())\n    s += abs(x)','s',['abs(−4) = 4. Теперь сумма 4.','abs(0) = 0. Сумма остаётся 4.','abs(3) = 3. Итог 4 + 3 = 7.']],
+  ['Сумма квадратов',[2,-3,4],'Квадрат числа — произведение числа на себя. Если нужны квадраты только положительных чисел, сначала проверь знак самого числа.','s = 0\nfor i in range(n):\n    x = int(input())\n    if x > 0:\n        s += x * x','s',['2 положительное. Его квадрат 2 × 2 = 4.','−3 не подходит. Хотя его квадрат положительный, не прибавляем 9.','4 положительное. Получается 4 + 4 × 4 = 20.']],
+  ['Отрезок с границами',[-6,-5,0,2],'Считаем числа от −5 до 0 включительно. Для включённых границ нужны >= и <=. Если задача требует сумму таких чисел, замени прибавление 1 на прибавление x.','k = 0\nfor i in range(n):\n    x = int(input())\n    if x >= -5 and x <= 0:\n        k += 1','k',['−6 левее отрезка. Не учитываем.','−5 равно нижней границе. Добавляем 1.','0 равен верхней границе. Добавляем ещё 1.','2 правее отрезка. Не учитываем.']]
+ ];
+ const lab=document.createElement('details');lab.className='g16-patterns';
+ lab.innerHTML='<summary>Как узнать свой тип задачи? Ещё 12 примеров</summary><label for="g16-pattern">Что требуется найти?</label><select id="g16-pattern">'+groups.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select><p id="g16-about"></p><div class="g16-split"><div class="g16-panel"><span class="g16-label">Код примера</span><code class="g16-code" id="g16-piece"></code></div><div class="g16-panel"><b id="g16-source"></b><div class="g15-buttons"><button type="button" class="primary" id="g16-one"></button><button type="button" id="g16-replay">Сначала</button></div><div class="g16-samples" aria-live="polite" id="g16-story"></div></div></div>';
+ task.parentElement.append(lab);
+ const select=$('g16-pattern'),go=$('g16-one'),story=$('g16-story');
+ function init(){
+  const [,a,meaning,body,expr,steps,single]=groups[Number(select.value)];
+  const src=(single?'':'n = int(input())\n')+body+'\nprint('+expr+')';
+  let i=0;
+  $('g16-about').textContent=meaning;$('g16-source').textContent=single?'Ввод: '+a[0]:'n = '+a.length+' · '+a.join(', ');
+  paint('piece',src);go.disabled=false;story.replaceChildren();
+  go.textContent=single?'Разобрать цифру':'Прочитать число';
+  go.onclick=()=>{
+   const row=document.createElement('div');row.className='g16-check';
+   const last=i===a.length-1;
+   row.textContent=(i+1)+'. '+steps[i];
+   if(!single&&!last)row.textContent+=' Если остановиться здесь: '+run(src,[i+1,...a.slice(0,i+1)])+'.';
+   story.append(row);i++;
+   if(last){
+    go.disabled=true;go.textContent='Готово';
+    const out=document.createElement('div');out.className='g16-check good';out.textContent='Вывод: '+run(src,single?[a[0]]:[a.length,...a]);story.append(out);
+    paint('piece',src,[src.split('\n').length-1]);
+   }
+  };
+ }
+ select.onchange=init;$('g16-replay').onclick=init;init();
+}
+
+
+function openTopicStage(next){
+ clearTimeout(timer);
+ $('g16-return-practice')?.remove();
+ draft();
+ state.lessonView=next==='lesson';
+ if(state.lessonView)exercise=null;
+ save();
+ show(true);
+}
 function renderLesson(n){
- const data=lessonData[n], box=document.getElementById('lesson');box.innerHTML='';
+ const data=lessonData[n],box=$('lesson');box.replaceChildren();
  const add=(parent,tag,value)=>{const e=document.createElement(tag);e.textContent=value;parent.append(e);return e;};
- const root=add(box,'details','');root.open=currentStage()==='lesson';
- add(root,'summary',n===15?'Урок: Робот и команды':'Урок: Python и счётчик');
- root.addEventListener('toggle',()=>{if(!$('study').hidden&&root.isConnected&&root.open!==(currentStage()==='lesson')){state.lessonView=root.open;save();}});
+ const nav=add(box,'nav','');nav.className='lesson-route';nav.setAttribute('aria-label','Разделы задания '+n);
+ const start=add(nav,'button','Учиться по шагам');start.id='g'+n+'-lesson-tab';start.type='button';
+ const practice=add(nav,'button','Решать варианты');practice.id='g'+n+'-skip';practice.type='button';
+ start.onclick=()=>openTopicStage('lesson');
+ practice.onclick=()=>openTopicStage('exam');
+ const root=add(box,'div','');root.className='lesson-topic-body';root.id='topic-guide-body';
+ const host=add(root,'div','');host.id='topic-guide-host';
+ const ref=add(root,'details','');ref.className='details';
  if(n===15){
-   root.classList.add('guided15');
-   const nav=add(root,'div','');nav.className='g15-nav';
-   const skip=add(nav,'button','Перейти к варианту');skip.id='g15-skip';skip.type='button';
-   skip.onclick=()=>{root.open=false;state.lessonView=false;save();$('practiceLabel').focus();};
-   renderRobotGuide(add(root,'div',''));
-   const ref=add(root,'details','');ref.className='details';add(ref,'summary','Справка: команды Робота и слова КуМира');
+   add(ref,'summary','Справка: команды Робота и слова КуМира');
    add(ref,'p','Пять команд меняют поле или положение Робота: вверх, вниз, влево, вправо, закрасить.');
-   add(ref,'p','Четыре проверки пути: сверху свободно, снизу свободно, слева свободно, справа свободно. Проверка не двигает Робота и не красит клетки.');
+   add(ref,'p','Проверки «сверху свободно», «снизу свободно», «слева свободно», «справа свободно» дают ответ да или нет. Они не двигают Робота и не красят клетку.');
    add(ref,'p','«Если» проверяет условие один раз. «Нц пока» проверяет его перед каждым повтором. «Все» закрывает условие, «кц» закрывает цикл.');
    return;
  }
- root.classList.add('guided15');
- const nav=add(root,'div','');nav.className='g15-nav';
- const skip=add(nav,'button','Перейти к варианту');skip.id='g16-skip';skip.type='button';
- skip.onclick=()=>{root.open=false;state.lessonView=false;save();$('practiceLabel').focus();};
- renderPythonGuide(add(root,'div',''));
- const ref=add(root,'details','');ref.className='details';add(ref,'summary','Справка: ввод, цикл, условие, вывод');
- add(ref,'p','Подсказки к строкам примера: нажми на выделенные слова.');
-
+ add(ref,'summary','Справка: ввод, цикл, условие, вывод');
+ add(ref,'p','Нажми на выделенные слова в примерах, чтобы увидеть объяснение.');
  for(let i=0;i<data.steps.length;i++){
-   const [name,meaning,code]=data.steps[i],step=add(ref,'details','');step.open=i===0;
+   const [name,meaning,code]=data.steps[i],step=add(ref,'details','');
    add(step,'summary',name);add(step,'p',meaning);interactiveExample(step,code,termData[n][i],add);
  }
 }
-
 
 const sheetRef=s=>/^[A-L](?:[1-9]\d{0,2}|1000)$/.test(s);
 const sheetXY=s=>[s.charCodeAt(0)-65,Number(s.slice(1))];
@@ -877,6 +1447,7 @@ function sheetEval(raw,formula,seen=new Set()){
    const n=sheetNum(x);if(Number.isFinite(n))return n;
    if(/^"(?:[^"]|"")*"$/.test(x))return x.slice(1,-1).replace(/""/g,'"');
    const read=p=>{if(seen.has(p))throw '#ЦИКЛ!';const next=new Set(seen);next.add(p);return sheetEval(raw,raw(p),next);};
+   if(x==='#ССЫЛКА!')throw '#ССЫЛКА!';
    if(sheetRef(ref))return read(ref);
    if(/^[A-Z]\d+:[A-Z]\d+$/.test(ref)){
      const rect=sheetRect(ref);if(!rect)throw '#ССЫЛКА!';
@@ -918,13 +1489,51 @@ function sheetEval(raw,formula,seen=new Set()){
  }
  return expr(split);
 }
+let sheetClipboard=null;
+function sheetClipboardText(rows){
+ return rows.map(row=>row.map(s=>/[\t\r\n"]/.test(s)?'"'+s.replaceAll('"','""')+'"':s).join('\t')).join('\n');
+}
+function sheetReadClipboard(text){
+ if(!text)return null;
+ if(text.length>1000000)throw Error('Слишком много данных для вставки.');
+ const rows=[];let row=[],part='',quote=false;
+ // A plain single-cell formula often contains quotes, but starts with "=";
+ // quotes wrap whole cells only in tab-separated spreadsheet data.
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];
+  if(quote){
+   if(ch==='"'&&text[i+1]==='"'){part+='"';i++;}
+   else if(ch==='"')quote=false;
+   else part+=ch;
+  }else if(ch==='"'&&!part&&/^(?:"(?:[^"]|"")*")(?=[\t\r\n]|$)/.test(text.slice(i)))quote=true;
+  else if(ch==='\t'){row.push(part);part='';}
+  else if(ch==='\n'||ch==='\r'){
+   if(ch==='\r'&&text[i+1]==='\n')i++;
+   row.push(part);rows.push(row);row=[];part='';
+  }else part+=ch;
+ }
+ if(row.length||part||!/\r?\n$|\r$/.test(text))rows.push([...row,part]);
+ return rows.length?rows:null;
+}
+function sheetShiftFormula(src,dc,dr){
+ if(!src.startsWith('=')||(!dc&&!dr))return src;
+ let invalid=false;
+ const moved=src.replace(/("(?:[^"]|"")*")|(^|[^\p{L}\d_.$])(\$?)([A-Z])(\$?)([1-9]\d{0,3})(?![\p{L}\d_.(])/giu,
+  (token,literal,pre,fixC,col,fixR,row)=>{
+   if(literal)return token;
+   const c=col.toUpperCase().charCodeAt(0)-65+(fixC?0:dc),r=Number(row)+(fixR?0:dr);
+   if(c<0||c>11||r<1||r>1000){invalid=true;return token;}
+   return pre+fixC+String.fromCharCode(65+c)+fixR+r;
+  });
+ return invalid?'=#ССЫЛКА!':moved;
+}
 function examSheet(ex){
  const {sheet,aa,b,ha,hb,hc,a,op,threshold,n,counts,q1,q2,kind,index,training,solution}=ex;
  const fmt=v=>typeof v==='number'?String(Number(v.toFixed(7))).replace('.',','):v??'';
  const letters='ABCDEFGHIJKL';
  let cells={},diagram=null,current='A1',range='A1',start='A1',opened=false,dirty=false,grid,formula,nameBox,status;
  const max=Math.max(24,sheet.length+3);
- const $x=id=>document.getElementById(id);
+ const $x=id=>ex.host?ex.host.querySelector('#'+id):document.getElementById(id);
  const raw=p=>Object.hasOwn(cells,p)?cells[p]:sheet[sheetXY(p)[1]-1]?.[sheetXY(p)[0]]??'';
  const value=p=>sheetEval(raw,raw(p),new Set([p]));
  const display=p=>{try{return fmt(value(p))}catch(e){return String(e)}};
@@ -932,8 +1541,8 @@ function examSheet(ex){
  const address=p=>sheetRef(p)&&sheetXY(p)[1]<=max;
  const preview='<div class="x-preview"><table><thead><tr><th></th>'+[...'ABCD'].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+sheet.slice(0,5).map((row,i)=>'<tr><th>'+(i+1)+'</th>'+row.map(v=>'<td>'+xesc(fmt(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  const title=training?'Учебный пример · школьное тестирование':ex.name;
- const body='<div class="x-paper"><p>В электронную таблицу занесли данные о записях по теме «'+xesc(ex.name)+'». Ниже приведены первые пять строк таблицы.</p>'+preview+'<p>В столбце A записан номер записи, в B — «'+xesc(ha)+'», в C — «'+xesc(hb)+'», в D — «'+xesc(hc)+'». Всего в таблице '+(n-1)+' записей.</p><p><strong>Выполните задание.</strong><br>Откройте электронную таблицу и ответьте на вопросы.</p><ol><li>Сколько записей с «'+xesc(ha)+'» = «'+xesc(a)+'» и значением «'+xesc(hc)+'» '+xesc(tableRel(op,threshold))+'? Запишите ответ в ячейку <strong>H2</strong>.</li><li>Чему равно среднее значение «'+xesc(hc)+'» для «'+xesc(ha)+'» = «'+xesc(ex.avgGroup||a)+'» и «'+xesc(hb)+'» = «'+xesc(b)+'»? Ответ с точностью до двух знаков после запятой запишите в ячейку <strong>H3</strong>.</li><li>Постройте '+(kind==='pie'?'круговую':'столбчатую')+' диаграмму, показывающую количество записей по каждой категории «'+xesc(ha)+'» для «'+xesc(hb)+'» = «'+xesc(b)+'». Используйте категории '+aa.map(x=>'«'+xesc(x)+'»').join(', ')+'. Разместите левый верхний угол диаграммы у ячейки <strong>G6</strong>. Добавьте подписи категорий и числовые значения.</li></ol><div class="actions"><button type="button" class="primary" id="x-open">Открыть таблицу</button><button type="button" id="x-ods">Скачать исходный .ods</button></div></div>'+
- '<section id="x-workbook" class="x-book" aria-label="Учебная электронная таблица" hidden><div class="x-caption"><b>Мини-таблица · Лист1</b><span>Учебная имитация Excel</span></div><div class="x-ribbon"><button type="button" id="x-home" aria-pressed="true">Главная</button><button type="button" id="x-insert" aria-pressed="false">Вставка</button><button type="button" id="x-functions">Формулы</button></div><div id="x-tools" class="x-tools">Выделите ячейку и введите данные в строку формул. Enter или ✓ подтверждает ввод.</div>'+
+ const body='<div class="x-paper"><p>В электронную таблицу занесли данные о записях по теме «'+xesc(ex.name)+'». Ниже приведены первые пять строк таблицы.</p>'+preview+'<p>В столбце A записан номер записи, в B — «'+xesc(ha)+'», в C — «'+xesc(hb)+'», в D — «'+xesc(hc)+'». Всего в таблице '+(n-1)+' записей.</p><p><strong>Выполните задание.</strong><br>Откройте электронную таблицу и ответьте на вопросы.</p><ol><li>Сколько записей с «'+xesc(ha)+'» = «'+xesc(a)+'» и значением «'+xesc(hc)+'» '+xesc(tableRel(op,threshold))+'? Запишите ответ в ячейку <strong>H2</strong>.</li><li>Чему равно среднее значение «'+xesc(hc)+'» для «'+xesc(ha)+'» = «'+xesc(ex.avgGroup||a)+'» и «'+xesc(hb)+'» = «'+xesc(b)+'»? Ответ с точностью до двух знаков после запятой запишите в ячейку <strong>H3</strong>.</li><li>Постройте '+(kind==='pie'?'круговую':'столбчатую')+' диаграмму, показывающую количество записей по каждой категории «'+xesc(ha)+'» для «'+xesc(hb)+'» = «'+xesc(b)+'». Используйте категории '+aa.map(x=>'«'+xesc(x)+'»').join(', ')+'. Разместите левый верхний угол диаграммы у ячейки <strong>G6</strong>. Покажите легенду с названиями категорий и числовые значения.</li></ol><div class="actions"><button type="button" class="primary" id="x-open">Открыть таблицу</button><button type="button" id="x-ods">Скачать исходный .ods</button></div></div>'+
+ '<section id="x-workbook" class="x-book" aria-label="Учебная электронная таблица" hidden><div class="x-caption"><b>Мини-таблица · Лист1</b><span>Учебная имитация Excel</span></div><div class="x-ribbon"><button type="button" id="x-home" aria-pressed="true">Главная</button><button type="button" id="x-insert" aria-pressed="false">Вставка</button><button type="button" id="x-functions">Формулы</button><button type="button" id="x-copy" title="Ctrl+C">Копировать</button><button type="button" id="x-paste" title="Вставить скопированные в тренажёре ячейки">Вставить</button></div><div id="x-tools" class="x-tools">Данные вводятся в строку формул. Enter или ✓ подтверждает ввод. Чтобы перенести ячейку, выдели её, нажми Ctrl+C, затем выбери место и нажми Ctrl+V.</div>'+
  '<div id="x-charttools" class="x-charttools" hidden><label>Диапазон данных<input id="x-range" placeholder="E6:F8"></label><label>Тип диаграммы<select id="x-kind"><option value="pie">Круговая</option><option value="bar">Столбчатая</option></select></label><label>Левый верхний угол<input id="x-anchor" placeholder="Адрес ячейки"></label><button id="x-add" type="button">Вставить диаграмму</button><button id="x-remove" type="button">Удалить диаграмму</button></div>'+
  '<div class="x-form"><input id="x-name" aria-label="Имя ячейки или диапазон" value="A1"><span aria-hidden="true">ƒx</span><input id="x-formula" aria-label="Строка формул" autocomplete="off" spellcheck="false" maxlength="400"><button type="button" id="x-commit" aria-label="Подтвердить ввод">✓</button></div><div class="x-grid-wrap"><table class="x-grid" id="x-grid" aria-label="Лист1"></table></div><div class="x-footer"><b>Лист1</b><span role="status" id="x-status">Готово</span></div></section>';
  function rangePairs(ref){
@@ -951,9 +1560,9 @@ function examSheet(ex){
  function chartSvg(pairs,type){
    const colors=['#107c41','#2271ae','#bc6117','#7331a8','#a93c5b'];
    let marks='',offset=0,total=pairs.reduce((s,p)=>s+p[1],0), peak=Math.max(...pairs.map(p=>p[1]));
-   if(type==='pie')pairs.forEach((p,i)=>{const arc=p[1]/total*251.3274;if(arc>0)marks+='<circle cx="60" cy="63" r="40" fill="none" stroke="'+colors[i%5]+'" stroke-width="76" stroke-dasharray="'+arc+' '+(251.3274-arc)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 60 63)"/>';offset+=arc;});
+   if(type==='pie')pairs.forEach((p,i)=>{const arc=p[1]/total*172.7876;if(arc>0)marks+='<circle cx="60" cy="63" r="27.5" fill="none" stroke="'+colors[i%5]+'" stroke-width="55" stroke-dasharray="'+arc+' '+(172.7876-arc)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 60 63)"/>';offset+=arc;});
    else pairs.forEach((p,i)=>{marks+='<rect x="'+(12+i*100/pairs.length)+'" y="'+(109-90*p[1]/peak)+'" width="'+(75/pairs.length)+'" height="'+(90*p[1]/peak)+'" fill="'+colors[i%5]+'"/>';});
-   return '<svg viewBox="0 0 310 '+Math.max(125,pairs.length*19+15)+'" role="img" aria-label="Диаграмма">'+marks+pairs.map((p,i)=>'<rect x="123" y="'+(10+i*19)+'" width="9" height="9" fill="'+colors[i%5]+'"/><text x="138" y="'+(19+i*19)+'" font-size="12">'+xesc(p[0]+' · '+fmt(p[1]))+'</text>').join('')+'</svg>';
+   return '<svg viewBox="0 0 310 '+Math.max(125,pairs.length*19+15)+'" role="img" aria-label="'+xesc((type==='pie'?'Круговая':'Столбчатая')+' диаграмма: '+pairs.map(p=>p.join(' ')).join(', '))+'">'+marks+pairs.map((p,i)=>'<rect x="123" y="'+(10+i*19)+'" width="9" height="9" fill="'+colors[i%5]+'"/><text x="138" y="'+(19+i*19)+'" font-size="12">'+xesc(p[0]+' · '+fmt(p[1]))+'</text>').join('')+'</svg>';
  }
  function output(){
    grid.querySelectorAll('td').forEach(td=>{const p=td.dataset.cell;td.firstElementChild.textContent=display(p);});
@@ -967,19 +1576,62 @@ function examSheet(ex){
    grid.querySelectorAll('td').forEach(td=>{const [c,r]=sheetXY(td.dataset.cell);td.classList.toggle('x-selected',c>=q[0]&&c<=q[2]&&r>=q[1]&&r<=q[3]);td.classList.toggle('x-active',td.dataset.cell===current);td.tabIndex=td.dataset.cell===current?0:-1;});
    if(scroll)find(b)?.scrollIntoView({block:'nearest',inline:'nearest'});
    if(!$x('x-charttools').hidden&&a!==b)$x('x-range').value=range;
+   if(ex.host)grid.dispatchEvent(new CustomEvent('x-select',{detail:range}));
  }
  function changed(){output();$x('x-workbook').dispatchEvent(new Event('change',{bubbles:true}));}
  function commit(){
    if(!dirty&&String(raw(current))===formula.value)return true;
    const [c,r]=sheetXY(current);
-   if(c<4&&r<=sheet.length){status.textContent='Исходные данные защищены. Введите результат в свободную ячейку.';return false;}
+   if(c<4&&r<=sheet.length){status.textContent='Исходные данные защищены. Нажми на свободную ячейку и введи результат заново.';formula.value=raw(current);dirty=false;return false;}
    const v=formula.value.trim().slice(0,400);if(v)cells[current]=v;else delete cells[current];dirty=false;
    status.textContent=current+' · '+(v?display(current):'очищено')+(v.startsWith('=')&&display(current).startsWith('#')?(display(current)==='#ДИАПАЗОН!'?' — диапазоны должны охватывать одинаковое число ячеек.':' — проверьте формулу, диапазоны и разделитель ;'):'');changed();return true;
+ }
+ function copyCells(event){
+   if(dirty&&!commit())return;
+   const q=sheetRect(range);
+   if(!q)return;
+   const rows=[];
+   for(let r=q[1];r<=q[3];r++){
+     const row=[];for(let c=q[0];c<=q[2];c++)row.push(String(raw(sheetAddr(c,r))));rows.push(row);
+   }
+   const text=sheetClipboardText(rows);
+   sheetClipboard={rows,text,c:q[0],r:q[1]};
+   if(event?.clipboardData){
+    event.clipboardData.setData('text/plain',text);
+    event.preventDefault();
+   }else if(!event){
+    navigator.clipboard?.writeText(text).catch(()=>{});
+   }
+   status.textContent='Скопировано '+range+'. Выбери место и нажми «Вставить» или Ctrl+V.';
+ }
+ function pasteCells(event){
+   try{
+    if(dirty&&!commit())return;
+    if(event&&!event.clipboardData)return;
+    const external=event?.clipboardData?.getData('text/plain');
+    // Keep source coordinates only for text known to be copied by this grid.
+    const book=!event||sheetClipboard?.text===external?sheetClipboard:null;
+    const rows=book?.rows||(event?sheetReadClipboard(external):null);
+    if(!rows){status.textContent=event?'В буфере обмена нет текста.':'Сначала скопируй ячейки в тренажёре. Для текста из другой программы нажми Ctrl+V.';return;}
+    const [c,r]=sheetRect(range);
+    const wide=Math.max(...rows.map(row=>row.length));
+    if(c+wide>letters.length||r+rows.length-1>max)throw Error('Вставка выходит за границы листа. Выбери другое место.');
+    if(c<4&&r<=sheet.length)throw Error('Не вставлено: диапазон затрагивает защищённые исходные данные. Выбери свободные ячейки.');
+    const move=book?value=>sheetShiftFormula(value,c-book.c,r-book.r):value=>value;
+    for(let i=0;i<rows.length;i++)for(let j=0;j<rows[i].length;j++){
+     const addr=sheetAddr(c+j,r+i),v=move(rows[i][j].trim()).slice(0,400);
+     if(v)cells[addr]=v;else delete cells[addr];
+    }
+    start=sheetAddr(c,r);
+    select(start,sheetAddr(c+wide-1,r+rows.length-1),true);
+    changed();find(current)?.focus({preventScroll:true});
+    status.textContent='Вставлено в '+range+'.';
+   }catch(error){status.textContent=error.message||'Не удалось вставить данные.';}
  }
  function setMode(mode){
    $x('x-home').setAttribute('aria-pressed',String(mode==='home'));$x('x-insert').setAttribute('aria-pressed',String(mode==='insert'));$x('x-functions').setAttribute('aria-pressed',String(mode==='form'));
    $x('x-charttools').hidden=mode!=='insert';
-   $x('x-tools').textContent=mode==='insert'?'Диаграммы: выделите два столбца (подписи и значения), выберите тип и укажите ячейку для размещения.':mode==='form'?'СЧЁТЕСЛИ, СЧЁТЕСЛИМН, СРЗНАЧ, СРЗНАЧЕСЛИ, СРЗНАЧЕСЛИМН, ОКРУГЛ, СУММ, СЧЁТ, МИН и МАКС. Аргументы разделяются «;».':'Главная: выделите ячейку и введите данные в строку формул. Enter или ✓ подтверждает ввод.';
+   $x('x-tools').textContent=mode==='insert'?'Диаграммы: выделите два столбца (подписи и значения), выберите тип и укажите ячейку для размещения.':mode==='form'?'СЧЁТЕСЛИ, СЧЁТЕСЛИМН, СРЗНАЧ, СРЗНАЧЕСЛИ, СРЗНАЧЕСЛИМН, ОКРУГЛ, СУММ, СЧЁТ, МИН и МАКС. Аргументы разделяются «;».':'Главная: введи данные в строку формул и нажми Enter или ✓. Копирование ячеек: Ctrl+C, затем Ctrl+V в выбранном месте.';
    if(mode==='insert'&&range.includes(':'))$x('x-range').value=range;
  }
  function init(){
@@ -987,8 +1639,12 @@ function examSheet(ex){
    grid.innerHTML='<thead><tr><th></th>'+[...letters].map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+Array.from({length:max},(_,i)=>'<tr><th scope="row">'+(i+1)+'</th>'+[...letters].map(c=>'<td data-cell="'+c+(i+1)+'" tabindex="-1" aria-label="'+c+(i+1)+'"><span></span></td>').join('')+'</tr>').join('')+'</tbody>';
    $x('x-open').onclick=()=>{if(!opened){opened=true;$x('x-workbook').hidden=false;select(current);}$x('x-workbook').scrollIntoView({block:'nearest'});nameBox.focus({preventScroll:true});};
    $x('x-ods').onclick=()=>download('ОГЭ-14-'+(training?'учебный':index+1)+'.ods',makeOds(sheet),'application/vnd.oasis.opendocument.spreadsheet');
-   let drag=false,last='';grid.onpointerdown=e=>{const td=e.target.closest('td');if(!td||e.button!==0||e.target.closest('.x-chart'))return;if(dirty&&!commit())return;if(e.pointerType!=='touch'){e.preventDefault();drag=true;last=td.dataset.cell;}if(!e.shiftKey)start=td.dataset.cell;select(start,td.dataset.cell);td.focus({preventScroll:true});};
+   let drag=false,last='';grid.onpointerdown=e=>{const td=e.target.closest('td');if(!td||e.button!==0||e.target.closest('.x-chart'))return;if(dirty)commit();if(e.pointerType!=='touch'){e.preventDefault();drag=true;last=td.dataset.cell;}if(!e.shiftKey)start=td.dataset.cell;select(start,td.dataset.cell);td.focus({preventScroll:true});};
    grid.onpointerover=e=>{if(!drag||!e.buttons){drag=false;return}const td=e.target.closest('td');if(td&&td.dataset.cell!==last){last=td.dataset.cell;select(start,last);}};
+   grid.oncopy=event=>copyCells(event);
+   grid.onpaste=event=>{event.preventDefault();pasteCells(event);};
+   $x('x-copy').onclick=()=>copyCells();
+   $x('x-paste').onclick=()=>pasteCells();
    grid.onpointerup=()=>{drag=false;};grid.ondblclick=e=>{if(e.target.closest('td')&&!e.target.closest('.x-chart')){formula.focus();formula.select();}};
    grid.onkeydown=e=>{
      if(e.target.tagName!=='TD')return;
@@ -998,7 +1654,7 @@ function examSheet(ex){
      else if(e.key==='Enter'||e.key==='F2'){e.preventDefault();formula.focus();formula.select();}
      else if(e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();formula.focus();formula.value=e.key;dirty=true;}
    };
-   nameBox.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=nameBox.value.trim().toUpperCase().replace(/\$/g,'').split(':');if(p.length<=2&&p.every(address)&&(!dirty||commit())){start=p[0];select(start,p.at(-1),true);}else status.textContent='Введите адрес ячейки, например H2, или диапазон E6:F8.';}};
+   nameBox.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const p=nameBox.value.trim().toUpperCase().replace(/\$/g,'').split(':');if(p.length<=2&&p.every(address)&&(!dirty||commit())){start=p[0];select(start,p.at(-1),true);find(current)?.focus({preventScroll:true});}else status.textContent='Введите адрес ячейки, например H2, или диапазон E6:F8.';}};
    formula.oninput=e=>{e.stopPropagation();dirty=true;};
    formula.onchange=e=>e.stopPropagation();
    formula.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(commit()){const [c,r]=sheetXY(current);start=sheetAddr(c,Math.min(max,r+1));select(start,start,true);find(start)?.focus({preventScroll:true});}}else if(e.key==='Escape'){formula.value=raw(current);dirty=false;find(current)?.focus();}};
@@ -1006,10 +1662,21 @@ function examSheet(ex){
    $x('x-home').onclick=()=>setMode('home');$x('x-insert').onclick=()=>setMode('insert');$x('x-functions').onclick=()=>setMode('form');
    $x('x-add').onclick=()=>{if(dirty&&!commit())return;try{
       const data=$x('x-range').value.trim().toUpperCase().replace(/\$/g,''), anchor=$x('x-anchor').value.trim().toUpperCase().replace(/\$/g,'');
+      if(!$x('x-kind').value)throw 'Выбери тип диаграммы из условия.';
       if(!address(anchor))throw 'Укажите ячейку для левого верхнего угла диаграммы.';
-      rangePairs(data);diagram={range:data,anchor,kind:$x('x-kind').value};changed();find(anchor)?.scrollIntoView({block:'nearest',inline:'nearest'});status.textContent='Диаграмма размещена у '+anchor+'.';
-   }catch(e){status.textContent=String(e);}};
+      if(ex.host){
+        if(!sheetRect(data)||sheetRect(data).join()!=='4,6,5,8')throw rangeHint14(data);
+        if(anchor!=='G6')throw 'В этом примере верхний левый угол нужен у G6, а не у '+anchor+'. Сам диапазон при этом остаётся E6:F8.';
+      }
+      rangePairs(data);diagram={range:data,anchor,kind:$x('x-kind').value};changed();find(anchor)?.querySelector('.x-chart')?.scrollIntoView({block:'nearest',inline:'nearest'});status.textContent='Диаграмма размещена у '+anchor+'.';
+   }catch(e){status.textContent=String(e);if(ex.host)grid.dispatchEvent(new CustomEvent('x-invalid',{detail:String(e)}));}};
    $x('x-remove').onclick=()=>{diagram=null;changed();status.textContent='Диаграмма удалена.';};
+   if(ex.host){
+     $x('x-workbook').hidden=false;opened=true;
+     $x('x-kind').insertAdjacentHTML('afterbegin','<option value="">Выбери тип</option>');
+     $x('x-kind').value='';
+     $x('x-open').closest('.x-paper').remove();
+   }
    output();
  }
  function correctionForSheet(cell,reason=''){
@@ -1022,8 +1689,8 @@ function examSheet(ex){
    '#ИМЯ?':'Проверь название функции. Для подсчёта по двум условиям есть СЧЁТЕСЛИМН, для среднего — СРЗНАЧЕСЛИМН.',
    '#ЦИКЛ!':'Формула ссылается на свою ячейку, прямо или через другую формулу. Выбери диапазон исходных данных, а не ячейку с ответом.'
   };
-  if(cell==='table')return {label:'Открыть мини-таблицу',help:'Нажми «Открыть мини-таблицу», затем найди H2 через поле адреса слева от ƒx. Формулу вводи справа от ƒx.',jump:()=>$x('x-open').click()};
-  if(cell==='chart')return {label:'К настройкам диаграммы',help:'Укажи диапазон из двух соседних столбцов: в первом подписи, во втором количества. Проверь тип из условия и адрес левого верхнего угла — G6.',jump:()=>{$x('x-insert').click();$x('x-charttools').scrollIntoView({block:'nearest'});$x('x-range').focus({preventScroll:true});}};
+  if(cell==='table')return {label:'Открыть таблицу',help:'Нажми «Открыть таблицу», затем найди H2 через поле адреса слева от ƒx. Формулу вводи справа от ƒx.',jump:()=>$x('x-open').click()};
+  if(cell==='chart')return {label:'К настройкам диаграммы',help:'Например, в E6:E8 впиши три названия из пункта 3. Напротив каждого, в F6:F8, посчитай подходящие записи. Выдели E6:F8, а не H2:H3: нужны и названия, и количества. Нажми «Вставка», выбери тип из условия. G6 — место для угла диаграммы, а не источник данных.',jump:()=>{$x('x-insert').click();$x('x-charttools').scrollIntoView({block:'nearest'});$x('x-range').focus({preventScroll:true});}};
   return {label:'Перейти к '+cell,help:hints[reason]||basic,jump:()=>{
    if(!opened)$x('x-open').click();
    start=cell;select(cell,cell,true);
@@ -1063,83 +1730,180 @@ function examSheet(ex){
    if(v.diagram&&address(v.diagram.anchor)&&sheetRect(v.diagram.range)&&['pie','bar'].includes(v.diagram.kind))diagram=v.diagram;
    output();
  }
- return {title,body,init,check,restore,capture:()=>({cells:{...cells},diagram}),solution,hint:training?
- '1. В поле имени перейдите к H2. Посчитайте строки с «Север» и баллами от 60: диапазоны B2:B7 и D2:D7. 2. Для H3 усредняются баллы из D2:D7; условия берутся из B и C. 3. На свободном месте соберите два столбца «категория» и «количество», выделите их и нажмите «Вставка».':'Проверьте диапазоны B и C с категориями и D с числами. Результаты пишите в H2 и H3. Диаграмма строится из отдельного диапазона с подписями и значениями.'};
+ return {title,body,init,check,restore,select,display,capture:()=>({cells:{...cells},diagram}),solution,hint:training?
+ '1. В поле имени перейдите к H2. Посчитайте строки с «Север» и баллами от 60: диапазоны B2:B7 и D2:D7. 2. Для H3 усредняются баллы из D2:D7; условия берутся из B и C. 3. В E6:E8 введи названия трёх школ, в F6:F8 — сколько раз каждая встречается вместе с «Математика». Нажми E6 и, удерживая Shift, нажми F8. В «Вставке» проверь E6:F8, выбери «Круговая», задай G6 и нажми «Вставить диаграмму».':'Проверьте диапазоны B и C с категориями и D с числами. Результаты пишите в H2 и H3. В E6:E8 впиши названия из пункта 3, в F6:F8 — сколько записей каждой категории соответствует его условию. Выдели E6:F8 (E6, затем Shift + щелчок по F8). Выбери «Вставка», тип по условию, адрес G6 и «Вставить диаграмму».'};
 }
-function example14(){
- const sheet=[['№','Школа','Предмет','Баллы'],[1,'Север','Математика',70],[2,'Север','Математика',90],[3,'Юг','Математика',80],[4,'Север','Физика',50],[5,'Юг','Математика',60],[6,'Центр','Математика',75]];
- return examSheet({sheet,aa:['Север','Юг','Центр'],ha:'Школа',hb:'Предмет',hc:'Баллы',a:'Север',avgGroup:'Юг',b:'Математика',op:0,threshold:60,n:sheet.length,counts:[2,2,1],q1:2,q2:70,kind:'pie',index:0,training:true,name:'школьное тестирование',
+const example14Rows=[['Север','Математика',60],['Север','Математика',90],['Юг','Математика',80],['Север','Физика',50],['Юг','Математика',60],['Центр','Математика',75]];
+function example14(host=null){
+ const sheet=[['№','Школа','Предмет','Баллы'],...example14Rows.map((row,i)=>[i+1,...row])];
+ return examSheet({sheet,aa:['Север','Юг','Центр'],ha:'Школа',hb:'Предмет',hc:'Баллы',a:'Север',avgGroup:'Юг',b:'Математика',op:0,threshold:60,n:sheet.length,counts:[2,2,1],q1:2,q2:70,kind:'pie',index:0,training:true,host,name:'школьное тестирование',
  solution:'H2: =СЧЁТЕСЛИМН(B2:B7;"Север";D2:D7;">=60") → 2\nH3: =ОКРУГЛ(СРЗНАЧЕСЛИМН(D2:D7;B2:B7;"Юг";C2:C7;"Математика");2) → 70\nВ E6:E8 впишите Север, Юг, Центр. В F6: =СЧЁТЕСЛИМН(B2:B7;E6;C2:C7;"Математика"); для двух следующих строк замените E6 на E7 и E8. Выделите E6:F8, выберите «Вставка → Круговая», размещение G6.'});
 }
 
+function rangeHint14(ref){
+ const q=sheetRect(ref);
+ if(!q)return 'Введи адрес прямоугольника E6:F8. Двоеточие соединяет два противоположных угла.';
+ if(q[0]<=7&&q[2]>=7&&q[1]<=3)return 'H2 и H3 отвечают на другие вопросы: количество и средний балл. Нужны три школы и количество участников по математике для каждой.';
+ if(q[0]<4)return 'В A:D каждая строка — один участник. Школы повторяются. Для трёх секторов нужна сводка из трёх строк: E6:F8.';
+ if(q[0]===6)return 'G6 — место для диаграммы. Данные находятся левее: E6:F8.';
+ if(q[0]===q[2]&&q[0]===5)return 'В F есть числа, но нет названий. Прихвати столбец E: иначе не поймём, чей это сектор.';
+ if(q[0]===q[2]&&q[0]===4)return 'В E есть названия, но нет чисел. Для размера каждого сектора нужны количества из F.';
+ return 'Сейчас '+ref+'. Нужны ровно три строки (6, 7 и 8) и два столбца (E и F). Начни в E6 и закончи в F8.';
+}
 function guide14(host,focusHeading=false){
- const step=Number.isInteger(state.guide14)&&state.guide14>=0&&state.guide14<4?state.guide14:0;
- const known=Array.isArray(state.guide14Done)?state.guide14Done.filter(n=>Number.isInteger(n)&&n>=0&&n<=3):[];
- const passed=known.includes(step);
- let correct=passed;
- const headings=['Найди ячейку H2','Посчитай только нужные строки','Найди среднее','Выбери диаграмму'];
- const records=[['Север','Математика',70],['Север','Математика',90],['Юг','Математика',80],['Север','Физика',50],['Юг','Математика',60],['Центр','Математика',75]];
- host.innerHTML='<section class="g14" aria-labelledby="g14-title"><header class="g14-head"><span class="g14-kicker" id="g14-count">Шаг '+(step+1)+' из 4</span><div class="g14-progress" aria-hidden="true">'+headings.map((_,i)=>'<span class="'+(i<=step?'has-step':'')+'"></span>').join('')+'</div><h2 id="g14-title" tabindex="-1">'+headings[step]+'</h2></header><div id="g14-task"></div><div class="g14-feedback" id="g14-feedback" role="status" aria-live="polite">Попробуй выполнить действие выше.</div><div id="g14-why" hidden></div><div class="g14-controls"><div class="g14-control-group"><button type="button" id="g14-back" '+(step===0?'hidden':'')+'>Назад</button> <button type="button" id="g14-help">Дать подсказку</button></div><button type="button" class="primary" id="g14-next" disabled>'+ (step===3?'К учебному примеру →':'Дальше →')+'</button></div></section>';
- const task=$('g14-task'), feedback=$('g14-feedback'), why=$('g14-why');
- function tell(msg,kind=''){
-  feedback.textContent=msg;feedback.className='g14-feedback'+(kind?' '+kind:'');
- }
+ const headings=['Найди ячейку H2','Проверь два условия в одной строке','Посчитай строки в H2','Вычисли средний балл в H3','Собери данные для диаграммы','Выдели шесть ячеек E6:F8','Вставь диаграмму у G6'];
+ const step=Number.isInteger(state.guide14)&&state.guide14>=0&&state.guide14<headings.length?state.guide14:0;
+ const bar=step===6&&state.guide14Bar===true;
+ const known=Array.isArray(state.guide14Done)?state.guide14Done.filter(n=>Number.isInteger(n)&&n>=0&&n<headings.length):[];
+ const records=example14Rows;
+ host.innerHTML='<section class="g14" aria-labelledby="g14-title"><header class="g14-head"><span class="g14-kicker" id="g14-count">Шаг '+(step+1)+' из '+headings.length+'</span><div class="g14-progress" aria-hidden="true">'+headings.map((_,i)=>'<span class="'+(i<=step?'has-step':'')+'"></span>').join('')+'</div><h2 id="g14-title" tabindex="-1">'+headings[step]+'</h2></header><div class="g14-mini"><button type="button" id="g14-jump">'+(step<4?'Сразу к диаграмме':'К началу урока')+'</button></div><div id="g14-task"></div><div class="g14-feedback" id="g14-feedback" role="status" aria-live="polite">Попробуй выполнить действие выше.</div><div id="g14-why" hidden></div><div class="g14-controls"><div class="g14-control-group"><button type="button" id="g14-back" '+(step===0?'hidden':'')+'>Назад</button> <button type="button" id="g14-help">Дать подсказку</button></div><button type="button" class="primary" id="g14-next" disabled>'+['Дальше →','К формуле →','К среднему →','К диаграмме →','Выделить данные →','Перейти ко вставке →','К учебному примеру →'][step]+'</button></div></section>';
+ const task=$('g14-task'), feedback=$('g14-feedback'), why=$('g14-why'),next=$('g14-next');
+ function tell(msg,kind=''){feedback.textContent=msg;feedback.className='g14-feedback'+(kind?' '+kind:'');}
+ function lock(){next.disabled=true;why.hidden=true;}
+ function fail(msg){lock();tell(msg,'bad');}
  function pass(msg){
-  correct=true;
   if(!known.includes(step)){known.push(step);state.guide14Done=known;save();}
-  tell(msg,'good');why.hidden=false;$('g14-next').disabled=false;
+  tell(msg,'good');why.hidden=false;next.disabled=false;
  }
  const hints=[
   'Буква H написана сверху: это столбец. Цифра 2 слева: это строка. Нажми на пустую ячейку на их пересечении.',
-  'Сначала оставь только Север. Потом убери строки, где баллов меньше 60. Ровно 60 подошло бы: «не меньше» включает границу.',
-  'У Юга два результата: 80 и 60. Сложи оба числа и раздели на количество результатов.',
-  'В условии явно названа круговая диаграмма. На ней круг делится на части, по одной на каждую школу.'
+  'Сначала оставь только Север. Потом убери строки, где баллов меньше 60. Первая запись с «Севером» и ровно 60 подходит: «не меньше» включает границу.',
+  'Проверь B2 и B3: обе школы «Север». В D2 и D3 баллы 60 и 90. Ровно 60 тоже считаем. Участник в строке 5 не прошёл порог: 50 < 60. Ответом будет 2.',
+  'В строках 4 и 6 одновременно встречаются «Юг» и «Математика». Их баллы в D4 и D6. Среднее: (80 + 60) ÷ 2 = 70.',
+  'Сначала щёлкни E6, введи Север без кавычек, нажми Enter. Так же введи Юг и Центр ниже. Нажми F6, введи 2, Enter, ещё 2, Enter, затем 1, Enter.',
+  'В поле слева от ƒx введи латинские буквы и цифры: E6:F8. Нажми Enter. Зелёным должны стать шесть ячеек, а не только две крайние.',
+  'Нажми «Вставка». В первом поле E6:F8, во втором «Круговая», в третьем G6 (буква G латинская). Нажми «Вставить диаграмму».'
  ];
+ if(step===6){
+  const button=document.createElement('button');button.type='button';button.id='g14-toggle';
+  button.textContent=bar?'Вернуться к круговой':'Ещё пример: столбчатая';
+  $('g14-jump').after(button);
+  button.onclick=()=>{state.guide14Bar=!bar;save();guide14(host,true);};
+  if(bar)hints[6]='В «Вставке» выбери «Столбчатая» вместо круга. Оставь адреса E6:F8 и G6, затем снова нажми «Вставить диаграмму».';
+ }
  $('g14-help').onclick=()=>tell(hints[step]);
  function jump(target){state.guide14=target;save();guide14(host,true);}
+ $('g14-jump').onclick=()=>jump(step<4?4:0);
  $('g14-back').onclick=()=>jump(step-1);
- $('g14-next').onclick=()=>{if(correct){if(step===3)enter14('train');else jump(step+1);}};
+ next.onclick=()=>{if(!next.disabled){if(step===6)enter14('train');else jump(step+1);}};
  if(step===0){
   task.innerHTML='<p><b>H2</b> читается так: столбец <b>H</b>, строка <b>2</b>. Нажми на эту ячейку.</p><div class="g14-sheet"><div class="g14-formbar"><output id="g14-address" aria-label="Адрес выбранной ячейки">—</output><span aria-hidden="true">ƒx</span><span>Строка для ввода формулы</span></div><table class="g14-addresses" aria-label="Учебный фрагмент таблицы"><thead><tr><th></th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th></tr></thead><tbody>'+[1,2,3].map(r=>'<tr><th scope="row">'+r+'</th>'+['F','G','H','I'].map(c=>'<td><button type="button" data-g14-cell="'+c+r+'" aria-label="Ячейка '+c+r+'" aria-pressed="false">&nbsp;</button></td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   task.querySelectorAll('[data-g14-cell]').forEach(b=>b.onclick=()=>{
    const p=b.dataset.g14Cell;$('g14-address').textContent=p;
    task.querySelectorAll('[data-g14-cell]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
    if(p==='H2')pass('Верно! Слева от ƒx появился адрес H2.');
-   else tell('Сейчас '+p+'. '+(p[0]==='H'?'Столбец выбран верно. Найди строку 2.':p[1]==='2'?'Строка выбрана верно. Найди столбец H.':'Сверь и букву столбца, и номер строки.'),'bad');
+   else fail('Сейчас '+p+'. '+(p[0]==='H'?'Столбец выбран верно. Найди строку 2.':p[1]==='2'?'Строка выбрана верно. Найди столбец H.':'Сверь и букву столбца, и номер строки.'),'bad');
   });
-  why.innerHTML='<p>В настоящем примере выбери H2, щёлкни справа от ƒx и введи формулу. Нажми Enter, чтобы применить её. В ячейке появится ответ, а сама формула останется в строке ввода.</p>';
+  why.innerHTML='<p>В настоящем примере выбери H2, щёлкни справа от ƒx и введи формулу. Нажми Enter, чтобы применить её. В ячейке появится ответ, а сама формула останется в строке ввода.</p><p><b>Двоеточие означает «от и до включительно».</b> B2:B7 — это B2, B3, B4, B5, B6 и B7. Заголовок в B1 не входит. Если записей 54 и первая в строке 2, последняя будет в строке 55: B2:B55.</p>';
  }else if(step===1){
   const selection=new Set();
-  task.innerHTML='<p>Нажми на все строки, где школа <b>«Север»</b> и баллы <b>не меньше 60</b>. Повторное нажатие снимает выбор.</p><div class="g14-sheet"><div class="g14-row-header"><span>№</span><span>Школа</span><span>Предмет</span><span>Баллы</span></div><div class="g14-rows">'+records.map((r,i)=>'<button type="button" class="g14-row" aria-pressed="false" data-g14-row="'+(i+1)+'"><span>'+(i+1)+'</span>'+r.map(v=>'<span>'+v+'</span>').join('')+'</button>').join('')+'</div><button type="button" class="g14-choice" id="g14-check">Проверить строки</button></div><div class="g14-code"><code>=СЧЁТЕСЛИМН(</code><button type="button" class="term" data-g14-term="school">B2:B7;"Север"</button><code>;</code><button type="button" class="term" data-g14-term="condition">D2:D7;"&gt;=60"</button><code>)</code><p id="g14-term-note" class="g14-term-note" role="status">Нажми на часть формулы, чтобы понять её.</p></div>';
-  task.querySelectorAll('[data-g14-row]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.g14Row);if(selection.has(n))selection.delete(n);else selection.add(n);b.setAttribute('aria-pressed',String(selection.has(n)));});
+  task.innerHTML='<p>Нажми на все строки, где школа <b>«Север»</b> и баллы <b>не меньше 60</b>. В строке 1 заголовки, поэтому данные начинаются со строки 2. Слева номер строки листа, справа баллы (D). Нажми ещё раз, чтобы снять выбор.</p><div class="g14-sheet"><div class="g14-row-header"><span>Стр.</span><span>B · Школа</span><span>C · Предмет</span><span>D</span></div><div class="g14-rows">'+records.map((r,i)=>'<button type="button" class="g14-row" aria-pressed="false" data-g14-row="'+(i+2)+'"><span>'+(i+2)+'</span>'+r.map(v=>'<span>'+v+'</span>').join('')+'</button>').join('')+'</div><button type="button" class="g14-choice" id="g14-check">Проверить строки</button></div><div class="g14-code"><code>=СЧЁТЕСЛИМН(</code><button type="button" class="term" data-g14-term="school">B2:B7;"Север"</button><code>;</code><button type="button" class="term" data-g14-term="condition">D2:D7;"&gt;=60"</button><code>)</code><p id="g14-term-note" class="g14-term-note" role="status">Нажми на часть формулы, чтобы понять её.</p></div>';
+  task.querySelectorAll('[data-g14-row]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.g14Row);lock();if(selection.has(n))selection.delete(n);else selection.add(n);b.setAttribute('aria-pressed',String(selection.has(n)));});
   task.querySelectorAll('[data-g14-term]').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{task.querySelectorAll('[data-g14-term]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('g14-term-note').textContent=b.dataset.g14Term==='school'?'В B2:B7 находится название школы. Отбираем строки со словом «Север».':'В D2:D7 находятся баллы. Условие >=60 означает «не меньше 60».';};});
   $('g14-check').onclick=()=>{
-   const bad=[...selection].find(n=>![1,2].includes(n));
-   if(bad){const [school,,points]=records[bad-1];tell('Строка '+bad+' лишняя: '+(school!=='Север'?'здесь школа «'+school+'», а нужна «Север».':points+' меньше 60. Сними выбор с этой строки.'),'bad');}
+   const bad=[...selection].find(n=>![2,3].includes(n));
+   if(bad){const [school,,points]=records[bad-2];tell('Строка '+bad+' лишняя: '+(school!=='Север'?'здесь школа «'+school+'», а нужна «Север».':points+' меньше 60. Сними выбор с этой строки.'),'bad');}
    else if(selection.size<2)tell('Ты отметил '+selection.size+'. Проверь, все ли строки с Севером и баллами от 60 найдены.','bad');
-   else pass('Верно, подходят 2 строки: 1 и 2. В H2 получится 2.');
+   else pass('Верно, подходят строки листа 2 и 3. В H2 получится 2.');
   };
   why.innerHTML='<p><b>Почему не считаем весь Север?</b> У Севера есть ещё строка с 50 баллами. СЧЁТЕСЛИМН считает только там, где выполняются оба условия. Точка с запятой разделяет части формулы.</p>';
- }else if(step===2){
-  task.innerHTML='<p>В H3 нужно найти <b>средний балл</b> по математике для школы «Юг». Подходят две строки: <b>80</b> и <b>60</b>. Что записать в H3?</p><div class="g14-choices">'+[80,140,70].map(n=>'<button type="button" class="g14-choice" data-g14-answer="'+n+'" aria-pressed="false">'+n+'</button>').join('')+'</div>';
-  task.querySelectorAll('[data-g14-answer]').forEach(b=>b.onclick=()=>{
-   task.querySelectorAll('[data-g14-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-   const n=Number(b.dataset.g14Answer);
-   if(n===70)pass('Верно: (80 + 60) ÷ 2 = 70.');
-   else tell(n===80?'80 — балл только из одной строки. Учти и 60.':'140 — сумма. Чтобы получить среднее, раздели её на 2.','bad');
-  });
-  why.innerHTML='<div class="g14-code"><code>=СРЗНАЧЕСЛИМН(D2:D7;B2:B7;"Юг";C2:C7;"Математика")</code></div><p>Первым идёт столбец D с баллами, которые нужно усреднить. Затем два условия: школа и предмет. Если просят два знака после запятой, оберни формулу в <b>ОКРУГЛ(…;2)</b>.</p>';
+
  }else{
-  task.innerHTML='<p>В условии сказано: <b>построй круговую диаграмму</b> по количеству участников по математике. Уже посчитано: Север — 2, Юг — 2, Центр — 1. Какой тип диаграммы выбрать?</p><div class="g14-choices"><button type="button" class="g14-choice" data-g14-chart="bar" aria-pressed="false">Столбчатая</button><button type="button" class="g14-choice" data-g14-chart="pie" aria-pressed="false">Круговая</button></div>';
-  task.querySelectorAll('[data-g14-chart]').forEach(b=>b.onclick=()=>{
-   task.querySelectorAll('[data-g14-chart]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-   if(b.dataset.g14Chart==='pie')pass('Верно. Круг разделится на части: по одной для каждой школы.');
-   else tell('Столбцы тоже показывают числа, но в этом условии просят круговую диаграмму.','bad');
-  });
-  why.innerHTML='<div class="g14-pie"><span aria-hidden="true"></span><ul><li>Север: 2 из 5</li><li>Юг: 2 из 5</li><li>Центр: 1 из 5</li></ul></div><p>В учебном листе запиши названия и числа в соседние столбцы, выдели оба столбца и выбери «Вставка → Круговая». Если в условии указан адрес G6, это место верхнего левого угла диаграммы.</p>';
+  const sheet=example14(task),count='=СЧЁТЕСЛИМН(B2:B7;"Север";D2:D7;">=60")',avg='=ОКРУГЛ(СРЗНАЧЕСЛИМН(D2:D7;B2:B7;"Юг";C2:C7;"Математика");2)';
+  const summary=['Север','Юг','Центр'],numbers=[2,2,1];
+  const formula=step===2?count:avg,target=step===2?'H2':'H3';
+  const lines=[
+   '', '',
+   '<b>Сколько участников из «Севера» набрали не меньше 60?</b> Функция СЧЁТЕСЛИМН считает строки, где совпали все условия. В B2:B7 ищем «Север», в D2:D7 проверяем ≥ 60. Предмет не важен.',
+   '<b>Какой средний балл у «Юга» по математике?</b> Теперь порога нет. Берём баллы из D2:D7 только там, где в B стоит «Юг», а в C — «Математика». СРЗНАЧЕСЛИМН складывает подходящие баллы и делит сумму на их количество. ОКРУГЛ(…;2) округляет до сотых.',
+   '<b>Сколько человек писали математику в каждой школе?</b> В C ищем «Математика», в B смотрим школу. Если взять все строки, школы повторятся и попадёт физика (строка 5). У «Севера» по математике 60 и 90. Нам нужны 2 человека, а не 150 баллов.',
+   '<b>Выдели обе колонки сводки, а не весь лист.</b> Нажми левой кнопкой на <b>E6</b> («Север»), не отпуская протяни до <b>F8</b> (1) и отпусти. Или щёлкни E6, зажми <b>Shift</b> и щёлкни F8.',
+   '<b>Построй круговую диаграмму.</b> Нажми <b>Вставка</b>. Проверь диапазон <b>E6:F8</b>, выбери «Круговая», в «Левый верхний угол» введи <b>G6</b> и нажми <b>Вставить диаграмму</b>.'
+  ];
+  if(bar)lines[6]='<b>Новое условие: построй столбчатую диаграмму числа участников по школам.</b> Данные те же, но теперь нужны вертикальные столбцы. Во «Вставке» выбери «Столбчатая», проверь E6:F8 и G6, нажми «Вставить диаграмму».';
+  let box='';
+  if(step<4){
+   box='<div class="g14-demo"><code>'+xesc(formula)+'</code><button type="button" id="g14-paste">Подставить в строку ƒx</button></div><p>Щёлкни <b>'+target+'</b>, введи формулу справа от ƒx или подставь её кнопкой. Нажми <b>Enter</b> или ✓. В ячейке появится число.</p>';
+  }else if(step===4){
+   box='<div class="g14-demo"><table aria-label="Образец сводки"><tr><th></th><th>E</th><th>F</th></tr>'+summary.map((l,i)=>'<tr><th>'+(6+i)+'</th><td>'+l+'</td><td>'+numbers[i]+'</td></tr>').join('')+'</table><div><b>Впиши образец в жёлтые ячейки.</b> Нажми E6, набери Север и нажми Enter. Ниже введи Юг и Центр. Затем так же заполни F6, F7, F8 числами. Одна строка — один сектор.<br><b>На телефоне:</b> коснись ячейки, затем поля справа от ƒx. Введи значение и нажми ✓. Для следующего значения выбери следующую ячейку.</div></div><details><summary>Как посчитать формулой на большом листе?</summary><p>В F6 введи <code>=СЧЁТЕСЛИМН($B$2:$B$7;E6;$C$2:$C$7;"Математика")</code>. Скопируй F6 (Ctrl+C) и вставь в F7, затем ещё раз в F8 (Ctrl+V). Можно нажать «Копировать» и «Вставить» над листом. Знаки $ удерживают диапазоны данных на месте, а номер строки в E6 автоматически меняется на E7 и E8. На другом листе вместо 7 поставь номер последней строки данных, а предмет возьми из условия.</p></details>';
+  }else if(step===5){
+   box='<div class="g14-demo"><div><b>E6:F8</b> — прямоугольник между двумя углами. В E названия для легенды, в F числа для размеров секторов. H2 и H3 не нужны.</div><div><b>Без мыши:</b> в поле слева от ƒx набери <code>E6:F8</code> и нажми Enter. Буквы латинские.</div></div>';
+  }else{
+   box='<div class="g14-demo"><div><b>Данные:</b> E6:F8. <b>Место:</b> G6. В тренажёре легенда и числа добавятся автоматически.</div></div><details><summary>Как сделать это в Excel?</summary><p>Выдели E6:F8 → «Вставка» → «Круговая» → обычная плоская. Щёлкни диаграмму и через «+» рядом с ней включи «Легенда» и «Подписи данных». В параметрах подписей отметь «Значение», чтобы видеть числа, а не только проценты. Перетащи диаграмму за рамку к G6. В Excel отдельного поля для адреса угла нет.</p><p>Если в другом задании просят столбцы, выбирай вертикальные столбцы, а не круг. Всегда проверяй тип и адрес в условии.</p></details>';
+  }
+  if(bar)box=box.split('<details>')[0]+'<details><summary>Как сделать это в Excel?</summary><p>Выдели E6:F8 → «Вставка» → «Гистограмма» → «Гистограмма с группировкой» (вертикальные столбцы). Включи подписи данных. Проверь названия под столбцами, числа над ними и левый верхний угол у G6.</p></details>';
+  task.innerHTML='<p>'+lines[step]+'</p>'+box+sheet.body;
+  sheet.init();sheet.restore(state.g14Book);
+  const grid=$('x-grid'),book=$('x-workbook');
+  const mark=(ref,name)=>grid.querySelector('[data-cell="'+ref+'"]')?.classList.add('g14-'+name);
+  if(step===2||step===3){
+   mark(target,'target');
+   for(const i of step===2?[2,3]:[4,6])for(const c of step===2?'BD':'BCD')mark(c+i,'source');
+   $('g14-paste').onclick=()=>{
+    sheet.select(target,target,true);
+    const input=$('x-formula');input.value=formula;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();input.setSelectionRange(0,0);
+    tell('Формула пока в строке ввода. Нажми Enter или ✓, чтобы получить число в '+target+'.');
+   };
+   why.innerHTML=step===2?'<p>У «Севера» в строке 2 ровно 60 баллов. С &gt;=60 подойдут 60 и 90, получится 2. С &gt;60 останется только 90, получится 1.</p>':'<p>Среднее не обязано быть целым. Здесь 70 и 70,00 — одно число. Если нужно показать нули в Excel, выбери числовой формат с двумя знаками после запятой.</p>';
+  }else{
+   if(step===4)for(const r of [2,3,4,6,7])for(const c of 'BC')mark(c+r,'source');
+   for(const i of [6,7,8])for(const c of 'EF')mark(c+i,'target');
+   if(step===6)mark('G6','target');
+  }
+  function assess(range){
+   const data=sheet.capture();
+   if(step<4){
+    const value=sheet.display(target);
+    if(value===''){lock();tell('Нужен ответ в '+target+'. Голубым отмечены данные подходящих строк.');return;}
+    if(value.startsWith('#'))return fail(target+': '+value+'. Проверь одинаковые номера строк в диапазонах, кавычки вокруг текста и разделители «;».');
+    if(sheetNum(value)!==(step===2?2:70)){
+     const got=sheetNum(value);
+     const clue=step===2
+       ? got===1?'Проверь знак: «не меньше» включает ровно 60. С >60 подходит только 90; для этой задачи нужно >=60.':'Нужны одновременно «Север» и не меньше 60. В строке 2 ровно 60, она подходит. Строка 5 не подходит: 50 < 60.'
+       : got===140?'140 — это сумма 80 и 60. Участников двое, поэтому раздели сумму на 2.':'Возьми только строки 4 и 6: в них одновременно «Юг» и «Математика». Сложи оба балла и раздели на количество строк.';
+     return fail(target+': получилось '+value+'. '+clue);
+    }
+    return pass(step===2?'В H2 получилось 2: у «Севера» подошли 60 и 90. «Не меньше 60» включает 60.':'В H3 получилось 70: (80 + 60) ÷ 2. В H2 мы считали людей, здесь усредняли баллы.');
+   }
+   for(const c of 'EF')for(let i=0;i<3;i++){
+    const addr=c+(6+i),v=sheet.display(addr);
+    if(v===''){lock();return tell('Заполни '+addr+': '+(c==='E'?'введи название школы «'+summary[i]+'» без кавычек.':'введи количество участников по математике для школы «'+summary[i]+'».'));}
+    if(c==='E'&&v.trim().toLowerCase()!==summary[i].toLowerCase())return fail(addr+': в этом образце нужна школа «'+summary[i]+'». В самостоятельном варианте можно выбрать свой порядок, если числа стоят напротив верных названий.');
+    if(c==='F'&&sheetNum(v)!==numbers[i])return fail(addr+': '+['Север — математика в строках 2 и 3. В строке 5 физика.','Юг — математика в строках 4 и 6.','Центр — только строка 7.'][i]+' Нужны люди, не сумма баллов.');
+   }
+   if(step===4)return pass('Сводка готова: 2 + 2 + 1 = 5. Это все пять участников по математике. Строка с физикой не попала в подсчёт.');
+   if(step===5){
+    if(!range){lock();return tell('После выделения проверь адрес слева от ƒx: E6:F8.');}
+    if(sheetRect(range)?.join()==='4,6,5,8')return pass('Выделено шесть ячеек: три названия и три числа. Выделение сохранится на следующем шаге.');
+    if(range==='E6'){lock();return tell('Начало верное. Теперь, удерживая Shift, нажми F8 или протяни мышью от E6 до F8.');}
+    return fail(rangeHint14(range));
+   }
+   const d=data.diagram;
+   if(!d&&bar){lock();return tell('У двух школ поровну участников: два столбца будут одной высоты.');}
+   if(!d){lock();return tell('Вставь диаграмму. У двух школ поровну участников: два сектора должны быть одинаковыми.');}
+   if(bar&&d.kind!=='bar')return fail('Круг подошёл бы к первому условию. Теперь нужны столбцы: выбери их во «Вставке» и снова нажми «Вставить диаграмму».');
+   if(!bar&&d.kind!=='pie')return fail('Сейчас получились столбцы. По условию нужен круг. Выбери «Круговая» и снова нажми «Вставить диаграмму».');
+   if(d.anchor!=='G6'||sheetRect(d.range)?.join()!=='4,6,5,8')return fail('Проверь диапазон E6:F8 и положение у G6.');
+   if(bar)return pass('Верно! Сверь верхний левый угол с G6 и легенду с E6:F8. У Севера и Юга столбцы равны (по 2), у Центра высота вдвое меньше (1).');
+   pass('Верно! У G6 виден круг. В легенде Север — 2, Юг — 2, Центр — 1. Два равных сектора и третий вдвое меньше. В учебном примере повтори это сам.');
+  }
+  book.addEventListener('change',e=>{if(e.target!==book)return;state.g14Book=sheet.capture();save();assess(step===5?$('x-name').value:null);});
+  grid.addEventListener('x-select',e=>{if(step===5)assess(e.detail);});
+  grid.addEventListener('x-invalid',e=>fail(e.detail));
+  if(step===6){
+   sheet.select('E6','F8');
+   if(state.g14Book?.diagram){$('x-insert').click();$('x-kind').value=state.g14Book.diagram.kind;$('x-anchor').value=state.g14Book.diagram.anchor;}
+  }else sheet.select(step===4?'E6':'A1');
+  const wrap=grid.parentElement;
+  const anchorLeft=grid.querySelector('[data-cell="G6"]').offsetLeft;
+  if(step>=4&&wrap.clientWidth<anchorLeft+(step===6?310:5)){
+   const left=step===6&&state.g14Book?.diagram?'G6':'E6';
+   wrap.scrollLeft=grid.querySelector('[data-cell="'+left+'"]').offsetLeft-40;
+  }
+  if(step<4&&grid.querySelector('[data-cell="'+target+'"]').offsetLeft>wrap.clientWidth-70)wrap.scrollLeft=grid.querySelector('[data-cell="'+target+'"]').offsetLeft-80;
+  assess();
  }
- if(passed){tell('Этот шаг уже пройден. Можно повторить или идти дальше.','good');why.hidden=false;$('g14-next').disabled=false;}
- if(focusHeading)$('g14-title').focus();
+ if(focusHeading){$('g14-title').focus({preventScroll:true});$('g14-title').scrollIntoView({block:'start'});}
 }
 
 function enter14(mode){
@@ -1200,14 +1964,14 @@ function codeCorrection(n,message,kind=''){
  const command=line?editor?.value.split(/\r?\n/)[line-1]?.trim():'';
  let help='';
  if(n===15){
-  if(/упёрся в стену/i.test(message))help='Посмотри, с какой стороны от Робота стена на показанном поле. Команда шага и проверка должны смотреть в одну сторону: например, перед «вправо» проверяют «справа свободно». Сама проверка не двигает Робота.';
+  if(/упёрся в стену/i.test(message))help='Посмотри, с какой стороны от Робота стена на показанном поле. Если нужно узнать, можно ли шагнуть вправо, спроси «справа свободно?». Если Робот идёт вдоль стены, условие может проверять стену сбоку, а шаг направлен вперёд. Сама проверка не двигает Робота.';
   else if(/не на финише|не закрашено нужных|лишних закрашенных/i.test(message))help='Сравни зелёные клетки с теми, которые требует условие. «Закрасить» действует там, где Робот находится сейчас. Если закрашивать до шага, изменится старая клетка, а не новая.';
   else if(/цикл не заканчивается/i.test(message))help='Проверь, меняется ли внутри цикла то, что проверяет условие. Если проверяешь стену справа, но только закрашиваешь клетку и никуда не идёшь, условие может никогда не измениться.';
   else if(line)help='Сверь запись команды с разделом «Команды тренажёра». Например, «нц пока справа свободно» открывает цикл, «кц» закрывает. Команды пишутся по одной на строку.';
  }else if(n===16){
   if(kind==='many-lines')help='Проверь отступ перед print(). Если вывести счётчик внутри for, программа напечатает промежуточный ответ после каждого действия. Поставь итоговый print() после цикла, без его отступа, чтобы получить ровно одну строку.';
   else if(kind==='empty-output')help='Проверь, есть ли print() после обработки входных данных. Само присваивание, например count = 2, ничего не выводит.';
-  else if(kind==='case')help='Возьми первый неудачный пример и пройди числа вручную: для каждого запиши, выполнилось ли условие и как изменился ответ. Если нужно количество, меняй счётчик на 1, а не на само число.';
+  else if(kind==='case')help='Пройди показанный ввод вручную. После каждого шага выпиши значения переменных и сравни свой итог с ожидаемым. Затем посмотри, на какой строке программа начинает считать иначе.';
   else if(/отступ/i.test(message))help='После for или if двоеточие начинает блок. Действия внутри пишут с отступом, обычно в 4 пробела. Итоговый print() после цикла пишут без этого отступа.';
   else if(/входные данные закончились/i.test(message))help='Каждый input() читает новую строку. Если первая строка — это N, прочитай её один раз до цикла, а затем читай по одному числу за каждый из N повторов.';
  }
@@ -1241,21 +2005,32 @@ function setCorrection(result){
 }
 $('correction-jump').onclick=()=>correction?.jump?.();
 
-$('correction-hint').onclick=()=>reveal('hint');
+$('correction-hint').onclick=()=>reveal('correction');
 
 function show(moveFocus=false){
  revision++;
  const n=state.section,i=state.index;
  const mode=xMode();
  document.body.classList.toggle('guide14-mode',mode==='lesson');
- const stage=currentStage();
- exercise=mode==='lesson'?null:mode==='train'?example14():factory[n](i);
+ const stage=currentStage(),learning=stage==='lesson';
+ document.body.classList.toggle('lesson-mode',learning);
+ exercise=learning?null:mode==='train'?example14():factory[n](i);
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',Number(t.dataset.section)===n));
  $('panel').setAttribute('aria-labelledby','tab'+n);
  $('position').textContent=mode==='train'?'Задание 14 / Учебный пример':'Задание '+n+' / Вариант '+(i+1);
  $('title').textContent=exercise?.title||'';
- if(n===14){showLesson14(mode);$('lesson').dataset.section='14';}else if($('lesson').dataset.section!==String(n)){renderLesson(n);$('lesson').dataset.section=String(n);}else{$('lesson').firstElementChild.open=stage==='lesson';}
- for(const id of ['practiceLabel','position','title','exercise','check','hint','solution','next'])$(id).hidden=mode==='lesson';
+ if(n===14){showLesson14(mode);$('lesson').dataset.section='14';}
+ else{
+  if($('lesson').dataset.section!==String(n)){renderLesson(n);$('lesson').dataset.section=String(n);}
+  $('topic-guide-body').hidden=!learning;
+  const host=$('topic-guide-host');
+  if(learning&&!host.firstElementChild)(n===15?renderRobotGuide:renderPythonGuide)(host);
+  for(const [id,active] of [['g'+n+'-lesson-tab',learning],['g'+n+'-skip',!learning]]){
+   if(active)$(id).setAttribute('aria-current','step');else $(id).removeAttribute('aria-current');
+  }
+ }
+ for(const id of ['practiceLabel','position','title','exercise','practice-actions','attempt-result'])$(id).hidden=learning;
+ $('practice-example').hidden=n!==16||learning;
  $('next').textContent=mode==='train'?'К самостоятельным вариантам':'Следующее →';
  $('practiceLabel').textContent=mode==='train'?'Практика с подсказками':'Самостоятельная практика';
  $('exercise').innerHTML=exercise?.body||'';
@@ -1268,13 +2043,45 @@ function show(moveFocus=false){
    const b=document.createElement('button');b.type='button';b.className='variant';b.textContent=x+1;b.setAttribute('aria-current',x===i?'true':'false');b.onclick=()=>go(n,x,true);return b;
  }));
  update();status();
- if(moveFocus){const target=mode==='lesson'?$('g14-title'):stage==='lesson'?$('lesson').querySelector('summary'):$('title');target?.focus({preventScroll:true});}
+ if(moveFocus){
+  const target=learning?$('g'+n+'-title'):$('title');
+  if(target){
+   target.focus({preventScroll:true});
+   const top=target.getBoundingClientRect().top;
+   if(top<0||top>innerHeight*.6)target.scrollIntoView({block:'start',inline:'nearest'});
+  }
+ }
 }
 function go(n,i,choose=false){clearTimeout(timer);draft();const changedSection=state.section!==n;state.section=n;state.index=i;if(n===14&&choose)state.xMode='exam';if(n!==14){if(choose||!changedSection)state.lessonView=false;else state.lessonView=true;}save();show(true)}
 document.querySelectorAll('.tab').forEach(b=>{b.onclick=()=>{const n=Number(b.dataset.section);if(n!==state.section)go(n,0)};b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const n=[14,15,16],i=n.indexOf(Number(b.dataset.section));const v=n[(i+(e.key==='ArrowRight'?1:2))%3];go(v,0);$('tab'+v).focus()})});
 $('exercise').addEventListener('input',()=>{resetCorrection(true);clearTimeout(timer);timer=setTimeout(()=>{draft();save()},180)});
 $('exercise').addEventListener('change',()=>{resetCorrection(true);draft();save()});
 window.addEventListener('pagehide',()=>{if(exercise){draft();save();}});
+$('practice-example').onclick=()=>{
+ if(state.section!==16||currentStage()!=='exam')return;
+ // Indices point to the 12 examples in python16Patterns. A negative value
+ // opens the introductory "Количество или сумма?" lesson instead.
+ const related=[-1,-1,0,0,8,11,6,9,7,11,10,1,2,3,4,5][state.index];
+ if(related===-1){
+  state.guide16Step=0;
+  $('topic-guide-host')?.replaceChildren();
+ }
+ openTopicStage('lesson');
+ const back=document.createElement('button');
+ back.type='button';back.id='g16-return-practice';back.className='practice-example';
+ back.textContent='Вернуться к варианту '+(state.index+1);
+ back.onclick=()=>openTopicStage('exam');
+ if(related>=0){
+  const picker=$('g16-pattern'),lab=picker?.closest('details');
+  if(!picker||!lab)return;
+  lab.before(back);
+  lab.open=true;
+  picker.value=String(related);
+  picker.dispatchEvent(new Event('change'));
+  picker.focus({preventScroll:true});
+  back.scrollIntoView({block:'start',inline:'nearest'});
+ }else $('g16-task')?.before(back);
+};
 $('next').onclick=()=>{if(xMode()==='train'){enter14('exam');return;}const n=state.section,i=state.index;if(i+1<COUNTS[n])go(n,i+1);else go(n===16?14:n+1,0)};
 $('check').onclick=async()=>{
  if($('check').disabled||!exercise)return;
@@ -1286,16 +2093,16 @@ $('check').onclick=async()=>{
  if(stamp===revision){$('reveal').hidden=true;setCorrection(r);f.className='feedback '+(r?.ok?'good':'bad');f.textContent=r?.message||'Проверка не вернула результат.';$('check').disabled=false;}
 };
 function reveal(type){
- const x=(type==='hint'?correction?.help:null)||exercise?.[type];if(!x)return;
- if(xMode()!=='train'){const e=stats();e[type]=true;}save();
- const target=$('reveal');target.textContent=(type==='hint'?'Подсказка\n':'Разбор\n')+x+(type==='solution'&&state.section===15?'\n\nПочему это работает: «нц пока» проверяет, свободен ли следующий шаг. Команды между «нц пока» и «кц» повторяются. Когда путь перекрыт, Робот выходит из цикла. Место команды «закрасить» зависит от того, какие клетки требует условие.':'');target.hidden=false;target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
+ const x=type==='correction'?correction?.help:exercise?.[type];if(!x)return;
+ if(xMode()!=='train'){const e=stats();e[type==='correction'?'hint':type]=true;}save();
+ const target=$('reveal');target.textContent=(type==='correction'?'Объяснение ошибки\n':type==='hint'?'Подсказка\n':'Разбор\n')+x+(type==='solution'&&state.section===15?'\n\nПочему это работает: «нц пока» перед каждым повтором заново проверяет записанное после него условие. Пока ответ «да», Робот выполняет команды до «кц». Когда ответ «нет», он выходит из цикла. Условие может проверять путь впереди или стену сбоку. Место команды «закрасить» зависит от того, какие клетки нужны в задаче.':'');target.hidden=false;target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});
 }
 $('hint').onclick=()=>reveal('hint');$('solution').onclick=()=>reveal('solution');
 $('export').onclick=()=>{refreshHome();$('exportDialog').showModal();};
 $('closeExport').onclick=()=>$('exportDialog').close();
 $('csv').onclick=()=>{const rows=report();download('ОГЭ-результаты.csv',csvString([['Задание','Вариант','Попытки','Результат','Подсказка','Разбор','Последняя попытка (UTC)','Решено (UTC)'],...rows.map(x=>Object.values(x))]),'text/csv;charset=utf-8');};
 $('json').onclick=()=>download('ОГЭ-результаты.json',JSON.stringify({version:1,source:'ОГЭ 14–16',exportedAt:new Date().toISOString(),results:report()},null,2),'application/json');
-$('reset').onclick=()=>{if(confirm('Удалить все результаты и черновики этого тренажёра из текущего браузера?')){clearTimeout(timer);state=blank();exercise=null;showHome(true)}};
+$('reset').onclick=()=>{if(confirm('Удалить все результаты и черновики этого тренажёра из текущего браузера?')){clearTimeout(timer);state=blank();exercise=null;$('lesson').replaceChildren();delete $('lesson').dataset.section;showHome(true)}};
 const homeSections=[14,15,16];
 function canResume(){
  return state.opened===true || (state.opened!==false &&
@@ -1317,7 +2124,7 @@ function refreshHome(){
  $('result-count').textContent='Решено '+done+' из '+total+'.';
 }
 function switchHome(atHome){
- if(atHome)document.body.classList.remove('guide14-mode');
+ if(atHome)document.body.classList.remove('guide14-mode','lesson-mode');
  $('oge-home').hidden=!atHome;
  $('study').hidden=atHome;
  $('study-hero').hidden=atHome;
@@ -1348,7 +2155,7 @@ function startRoute(kind,n=14){
  switchHome(false);
  save();
  show(true);
- window.scrollTo(0,0);
+ if(currentStage()==='lesson')window.scrollTo(0,0);
 }
 $('start-main').onclick=()=>startRoute(canResume()?'resume':'lesson');
 $('start-practice').onclick=()=>startRoute('exam');
