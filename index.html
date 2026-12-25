@@ -750,7 +750,21 @@ body:has(#lesson>.guided15[open]) .work{width:min(100%,850px);margin-inline:auto
 #academy .ac-actionbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.22fr);gap:7px;align-items:stretch}
 #academy .ac-actionbar button{margin:0!important;min-width:0!important;width:100%;padding:8px 6px;min-height:44px;white-space:normal;overflow-wrap:normal;line-height:1.2}
 @media(max-width:480px){#academy .ac-actionbar{grid-template-columns:1fr 1.18fr}#academy .ac-actionbar #academy-help{grid-column:1/-1;width:max-content;max-width:100%;justify-self:start}}
-</style><style>.native-office-review{border:1px solid #d5e0dc;border-radius:8px;background:#f8fbf9;padding:12px;margin:12px 0;font:14px/1.5 system-ui,sans-serif}.native-office-review summary{font-weight:650;cursor:pointer}.native-office-review label{display:block;font-weight:650;margin-bottom:5px}.native-office-review input{max-width:100%;margin-bottom:8px}.native-office-review ul{padding-left:22px;margin-top:8px}.native-office-review li{padding:5px 0;overflow-wrap:anywhere}.native-office-review .nor-ok strong{color:#08775f}.native-office-review .nor-bad strong{color:#a12727}.native-office-review .nor-manual strong{color:#80570c}</style><style>.pf-editor .o13-material [data-pf-act=export-source]{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;max-width:100%;text-align:left}.pf-editor .o13-material [data-pf-act=export-source] svg{width:20px!important;height:20px!important;flex:0 0 20px}</style></head><body>
+</style><style>.native-office-review{border:1px solid #d5e0dc;border-radius:8px;background:#f8fbf9;padding:12px;margin:12px 0;font:14px/1.5 system-ui,sans-serif}.native-office-review summary{font-weight:650;cursor:pointer}.native-office-review label{display:block;font-weight:650;margin-bottom:5px}.native-office-review input{max-width:100%;margin-bottom:8px}.native-office-review ul{padding-left:22px;margin-top:8px}.native-office-review li{padding:5px 0;overflow-wrap:anywhere}.native-office-review .nor-ok strong{color:#08775f}.native-office-review .nor-bad strong{color:#a12727}.native-office-review .nor-manual strong{color:#80570c}</style><style>.pf-editor .o13-material [data-pf-act=export-source]{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;max-width:100%;text-align:left}.pf-editor .o13-material [data-pf-act=export-source] svg{width:20px!important;height:20px!important;flex:0 0 20px}</style>
+<style id="native-review-groups">
+.native-office-review .nor-summary{margin:12px 0 6px;font-weight:700;font-size:1.04em;line-height:1.5}
+.native-office-review .nor-next{margin:0 0 10px;line-height:1.5}
+.native-office-review .nor-group{border:1px solid var(--line,#d6dce4);border-radius:8px;margin:10px 0;padding:10px 12px;overflow-wrap:anywhere}
+.native-office-review .nor-group h4,.native-office-review .nor-group summary{font-weight:700;margin:0 0 6px;font-size:1em}
+.native-office-review .nor-group ul{margin:0;padding-left:1.3em}
+.native-office-review .nor-group li{margin:6px 0;line-height:1.45}
+.native-office-review .nor-group-bad{border-left:4px solid #c23e40}
+.native-office-review .nor-group-manual{border-left:4px solid #ae7919}
+.native-office-review .nor-group-ok{border-left:4px solid #278453}
+.native-office-review .nor-group-ok summary{cursor:pointer}
+.native-office-review input[type=file][hidden]{display:none!important}.native-office-review .nor-choose{max-width:100%;min-height:44px;padding:8px 14px;white-space:normal;margin:2px 0 10px}
+</style>
+</head><body>
 <header class="mast home-mast"><div class="frame"><div class="top"><div class="brand"><div class="logo">ОГЭ</div>Информатика</div><div class="home-bar"><button type="button" id="home-back" class="btn" hidden>На главную</button><button type="button" id="export" class="btn">Мои результаты</button></div></div><div class="hero" id="study-hero" hidden><div><div class="tag">Практическая часть</div><h1>Задания 14–16</h1><p>Работай с таблицами, программируй Робота и решай задачи на Python. Начинай без регистрации и возвращайся к своим решениям.</p></div><div class="meterbox"><div><strong id="score">0</strong><span id="scoreTotal"></span></div><progress id="progressBar" value="0" max="1" aria-label="Общий прогресс"></progress><div class="hint-small">Решено заданий</div></div></div></div></header>
 <main>
 <section id="oge-home" aria-labelledby="home-title">
@@ -1849,9 +1863,16 @@ async function excelReadZip(file){
   files.set(path,{offset,method,packed,length,csrf});
  }
  const crc32=a=>{let n=0xffffffff;for(let v of a){n^=v;for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0);}return (n^0xffffffff)>>>0;};
- const cache=new Map();
- return async path=>{
-   if(cache.has(path))return cache.get(path);
+ const cache=new Map(),rawCache=new Map();
+ return async (path,binary=false)=>{
+   if(binary&&rawCache.has(path))return rawCache.get(path).slice();
+   if(!binary&&cache.has(path))return cache.get(path);
+   if(rawCache.has(path)){
+     const data=rawCache.get(path);let text=new TextDecoder().decode(data);
+     if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('Небезопасный XML в книге.');
+     let doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw Error('Некорректный XML в файле.');
+     cache.set(path,doc);return doc;
+   }
    const item=files.get(path);if(!item)throw Error('В книге отсутствует обязательная часть: '+path);
    const {offset,packed,length,method,csrf}=item;
    if(length>8*1024*1024||length>budget||offset+30>central||u32(offset)!==0x04034b50)throw Error('Книга слишком большая или повреждена.');
@@ -1866,7 +1887,8 @@ async function excelReadZip(file){
      data=new Uint8Array(size);let k=0;for(let chunk of chunks){data.set(chunk,k);k+=chunk.length;}
    }
    if(data.length!==length||crc32(data)!==csrf)throw Error('Нарушена целостность XLSX.');
-   budget-=length;
+   budget-=length;rawCache.set(path,data);
+   if(binary)return data.slice();
    let text=new TextDecoder().decode(data);if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('Небезопасный XML в книге.');
    let doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw Error('Некорректный XML в файле.');
    cache.set(path,doc);return doc;
@@ -7730,7 +7752,7 @@ function norSlideGeometry(slide,isOO){
  return items;
 }
 function norIntersection(a,b){return Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));}
-async function nativeOfficeReview(file,v){
+async function nativeOfficeReviewLegacy(file,v){
  if(!file||!v||!['document','presentation'].includes(v.kind))throw Error('Выберите файл для текущего задания.');
  const ext=String(file.name||'').toLowerCase().split('.').pop();const pres=v.kind==='presentation';if(!((pres?['pptx','odp']:['docx','odt']).includes(ext)))throw Error('Выберите '+(pres?'презентацию PPTX или ODP.':'документ DOCX или ODT.'));
  // excelReadZip is an existing bounded ZIP reader. It checks sizes, CRC and rejects XML DTD/entity declarations.
@@ -7766,12 +7788,679 @@ async function nativeOfficeReview(file,v){
  }
  return {kind:v.kind,rows};
 }
+/* Offline Word/Writer review for explicitly specified advanced 13.2 tasks.
+   Never evaluates document code or claims grading/visual fidelity. */
+async function reviewWordEnhanced(file,v){
+ const t=v?.wfTask,legacy=!!t?.reviewLegacy;
+ if(!t||v.kind!=='document')throw Error('Для этого задания нет подробных требований к документу.');
+ const ext=String(file?.name||'').toLowerCase().split('.').pop(),oo=ext==='docx';
+ if(!oo&&ext!=='odt')throw Error('Выберите DOCX или ODT.');
+ const read=await excelReadZip(file),doc=await read(oo?'word/document.xml':'content.xml');
+ const body=norNodes(doc,oo?'w':'office',oo?'body':'text')[0];
+ if(!body)throw Error('В файле не найден текст документа.');
+ let styles=null;
+ try{styles=await read(oo?'word/styles.xml':'styles.xml');}catch(e){if(!String(e.message).includes('отсутствует обязательная часть'))throw e;}
+ const rows=[],row=(label,bad=[],manual=[],ok='Соответствует условию.')=>rows.push({label,state:bad.length?'bad':manual.length?'manual':'ok',detail:[...bad,...manual.map(x=>'Проверьте вручную: '+x)].join(' ')||ok});
+ const ch=(e,n,k)=>norChild(e,n,k),chs=(e,n,k)=>norChildren(e,n,k),attr=(e,n,k)=>e?.hasAttributeNS(norNS[n],k)?e.getAttributeNS(norNS[n],k):undefined;
+ const wa=(e,k='val')=>attr(e,'w',k),sa=(e,k)=>attr(e,'style',k),ta=(e,k)=>attr(e,'table',k);
+ const norm=x=>String(x??'').replace(/\u00a0/gu,' ').normalize('NFC').trim(),number=x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x))?Number(x):null;
+ const cm=x=>{const n=norLength(x);return Number.isFinite(n)?n:null;},pt=x=>{const n=cm(x);return n===null?null:n*72/2.54;};
+ const fmt=x=>typeof x==='number'?String(Math.round(x*100)/100).replace('.',','):String(x??'?');
+ const flag=x=>x===undefined?null:!['0','false','off','none'].includes(String(x).toLowerCase());
+ const cmp=(actual,want,bad,manual,key,format=fmt,tol=0)=>{
+   if(actual===null||actual===undefined||(typeof actual==='number'&&!Number.isFinite(actual)))manual.push(key+' не удалось надёжно определить.');
+   else if(typeof want==='number'?typeof actual!=='number'||Math.abs(actual-want)>tol:actual!==want)bad.push(key+': нужно '+format(want)+', сейчас '+format(actual)+'.');
+ };
+ const align=x=>({start:'left',end:'right',both:'justify',justify:'justify',left:'left',right:'right',center:'center'})[x]??null;
+ const valign=x=>({center:'middle',middle:'middle',top:'top',bottom:'bottom'})[x]??null;
+ const alabel=x=>({left:'по левому краю',right:'по правому краю',center:'по центру',justify:'по ширине',top:'сверху',middle:'по середине',bottom:'снизу'})[x]||String(x??'?');
+ // ODF automatic + named styles: explicit span -> ancestor span -> paragraph -> default paragraph.
+ const odfStyles=new Map(),odfDefaults=new Map();
+ if(!oo)for(const d of [styles,doc])if(d){
+   for(const e of norNodes(d,'style','style'))odfStyles.set(sa(e,'family')+'|'+sa(e,'name'),e);
+   for(const e of norNodes(d,'style','default-style'))odfDefaults.set(sa(e,'family'),e);
+ }
+ const odfChain=(family,name,includeDefault=true)=>{
+   const list=[],seen=new Set();let unknown=false;
+   for(let i=0;name;i++){
+     if(i>=32||seen.has(name)){unknown=true;break;}
+     seen.add(name);const el=odfStyles.get(family+'|'+name);if(!el){unknown=true;break;}
+     list.push(el);name=sa(el,'parent-style-name');
+   }
+   if(includeDefault&&!unknown&&odfDefaults.has(family))list.push(odfDefaults.get(family));
+   return {list,unknown};
+ };
+ function odfProp(chain,kind,ns,key,fallback){
+   for(const c of chain){
+    for(const e of c.list){const val=attr(ch(e,'style',kind),ns,key);if(val!==undefined)return val;}
+    if(c.unknown)return null;
+   }
+   return fallback;
+ }
+ // DOCX paragraph/character style chains, default properties, direct run overrides.
+ const wStyles=new Map(),wDefault=new Map();
+ if(oo&&styles)for(const e of norNodes(styles,'w','style')){
+   const id=wa(e,'styleId'),kind=wa(e,'type');if(id)wStyles.set(kind+'|'+id,e);
+   if(wa(e,'default')==='1'||wa(e,'default')==='true')wDefault.set(kind,id);
+ }
+ const wdd=ch(styles?.documentElement,'w','docDefaults'),wpd=ch(ch(wdd,'w','pPrDefault'),'w','pPr'),wrd=ch(ch(wdd,'w','rPrDefault'),'w','rPr');
+ const wchain=(family,name,withDefault=true)=>{
+   if(!name&&withDefault)name=wDefault.get(family);
+   const list=[],seen=new Set();let unknown=false;
+   for(let i=0;name;i++){
+     if(i>=32||seen.has(name)){unknown=true;break;}
+     seen.add(name);const e=wStyles.get(family+'|'+name);if(!e){unknown=true;break;}list.push(e);name=wa(ch(e,'w','basedOn'));
+   }
+   return {list,unknown};
+ };
+ const styleLayer=(c,kind)=>({list:c.list.map(e=>ch(e,'w',kind)).filter(Boolean),unknown:c.unknown});
+ function wpick(layers,key,k='val',fall){
+   for(const l of layers){for(const x of l.list){const val=wa(ch(x,'w',key),k);if(val!==undefined)return val;}if(l.unknown)return null;}return fall;
+ }
+ function wpn(layers,key,attributes,fall){
+   for(const l of layers){
+    for(const e of l.list){const x=ch(e,'w',key);if(x&&attributes.some(k=>wa(x,k)!==undefined))return x;}
+    if(l.unknown)return null;
+   }return fall;
+ }
+
+ const localLayer=e=>({list:e?[e]:[],unknown:false});
+ const toggled=(layers,direct,key)=>{
+   const d=ch(direct,'w',key);if(d)return wa(d)===undefined?true:flag(wa(d));
+   let state=false,unknown=false;
+   for(const l of [...layers].reverse()){
+     if(l.unknown)unknown=true;
+     for(const x of [...l.list].reverse()){
+       const v=ch(x,'w',key);if(!v)continue;
+       if(wa(v)===undefined||flag(wa(v)))state=!state;
+     }
+   }
+   return unknown?null:state;
+ };
+ // Table styles may have conditional formatting; do not guess an inherited value when conditional formatting affects that property.
+ const wtableChain=tbl=>wchain('table',wa(ch(ch(tbl,'w','tblPr'),'w','tblStyle')));
+ function wconditional(c,k,prop){
+   return c.list.some(s=>chs(s,'w','tblStylePr').some(e=>!!ch(ch(e,'w',k),'w',prop)));
+ }
+ const wTableLayer=(c,k,prop)=>{if(!c)return localLayer(null);if(wconditional(c,k,prop))return {list:[],unknown:true};return styleLayer(c,k);};
+ const wParagraphLayers=(p,tableC,prop)=>{
+   const a=ch(p,'w','pPr'),s=wchain('paragraph',wa(ch(a,'w','pStyle')));
+   return [localLayer(a),styleLayer(s,'pPr'),wTableLayer(tableC,'pPr',prop),localLayer(wpd)];
+ };
+ function wPara(p,tableC){
+   const layers=prop=>wParagraphLayers(p,tableC,prop),value=(k,a,f)=>wpick(layers(k),k,a,f);
+   const ind=wpn(layers('ind'),'ind',['firstLine','hanging','firstLineChars','hangingChars'],undefined);
+   const first=ind===null||wa(ind,'firstLineChars')!==undefined||wa(ind,'hangingChars')!==undefined?null:wa(ind,'firstLine')!==undefined?(number(wa(ind,'firstLine'))??NaN)*2.54/1440:wa(ind,'hanging')!==undefined?-(number(wa(ind,'hanging'))??NaN)*2.54/1440:0;
+   const line=value('spacing','line','240'),rule=value('spacing','lineRule','auto');
+   const spacing=(side)=>{const a=value('spacing',side+'Autospacing','0'),b=value('spacing',side+'Lines',undefined),c=value('spacing',side,'0');return a===null||flag(a)||b!==undefined?null:number(c)===null?null:Number(c)/20;};
+   return {align:align(value('jc','val','left')),indent:Number.isFinite(first)?first:null,before:spacing('before'),after:spacing('after'),line:rule==='auto'&&number(line)!==null?Number(line)/240:null};
+ }
+ function wRunFormat(r,p,tableC){
+   const direct=ch(r,'w','rPr'),pp=ch(p,'w','pPr'),pc=wchain('paragraph',wa(ch(pp,'w','pStyle'))),rc=wchain('character',wa(ch(direct,'w','rStyle')),false);
+   const layers=k=>[styleLayer(rc,'rPr'),styleLayer(pc,'rPr'),wTableLayer(tableC,'rPr',k),localLayer(wrd)];
+   const value=(k,a,f)=>wpick([localLayer(direct),...layers(k)],k,a,f);
+   const index=value('vertAlign','val','baseline'),sv=value('sz','val',null),uv=value('u','val','none'),b=toggled(layers('b'),direct,'b'),i=toggled(layers('i'),direct,'i');
+   return {size:number(sv)===null?null:Number(sv)/2,b,i,u:uv===null?null:uv!=='none'&&uv!=='0',sup:index===null?null:index==='superscript',sub:index===null?null:index==='subscript'};
+ }
+
+ function odfPara(p){
+   const c=odfChain('paragraph',attr(p,'text','style-name')),get=(ns,k,f)=>odfProp([c],'paragraph-properties',ns,k,f);
+   const ratio=x=>{if(x==='normal')return 1;const m=String(x??'').match(/^(\d+(?:\.\d+)?)%$/);return m?Number(m[1])/100:null;};
+   const lh=get('fo','line-height','100%'),other=get('style','line-height-at-least',undefined),also=get('style','line-spacing',undefined);
+   return {align:align(get('fo','text-align','start')),indent:cm(get('fo','text-indent','0cm')),before:pt(get('fo','margin-top','0pt')),after:pt(get('fo','margin-bottom','0pt')),line:other!==undefined||also!==undefined?null:ratio(lh)};
+ }
+ function odfRunFormat(p,spans){
+   const cs=spans.map(n=>odfChain('text',n,false)).concat([odfChain('paragraph',attr(p,'text','style-name'))]),get=(ns,k,f)=>odfProp(cs,'text-properties',ns,k,f);
+   const weight=get('fo','font-weight','normal'),italic=get('fo','font-style','normal'),underline=get('style','text-underline-style',undefined),underlineType=get('style','text-underline-type','none');
+   const position=get('style','text-position','0% 100%');let ind=null;
+   if(position!==null){const x=String(position).split(/\s+/)[0];ind=x==='super'?'sup':x==='sub'?'sub':/^[+-]?\d+(\.\d+)?%$/.test(x)?parseFloat(x)>0?'sup':parseFloat(x)<0?'sub':'none':null;}
+   return {size:pt(get('fo','font-size',null)),b:weight===null?null:weight==='bold'||Number(weight)>=600,i:italic===null?null:['italic','oblique'].includes(italic),u:underline===null||underlineType===null?null:underline!==undefined?underline!=='none':underlineType!=='none',sup:ind===null?null:ind==='sup',sub:ind===null?null:ind==='sub'};
+ }
+ // Text extraction preserving special symbols/space and formatting per character. Bound the total text per document.
+ let budget=64000;
+ const blankFmt={size:null,b:null,i:null,u:null,sup:null,sub:null};
+ function collectParagraph(p,tableC){
+   let chunks=[],complex=false;
+   const push=(text,f)=>{if(!text)return;budget-=text.length;if(budget<0)throw Error('Слишком много текста для проверки задания.');chunks.push({text,f});};
+   if(oo){
+
+     const process=(node)=>{
+       if(node.nodeType!==1)return;
+       const n=node.localName,ns=node.namespaceURI;if(ns!==norNS.w){complex=true;return;}
+       if(n==='pPr'||['bookmarkStart','bookmarkEnd','proofErr','commentRangeStart','commentRangeEnd','permStart','permEnd'].includes(n))return;
+       if(n==='r'){
+         const f=wRunFormat(node,p,tableC);
+         for(const c of node.children){
+           if(c.namespaceURI!==norNS.w){complex=true;continue;}
+           if(c.localName==='t')push(c.textContent,f);
+           else if(c.localName==='tab')push('\t',f);
+           else if(c.localName==='br'||c.localName==='cr')push('\n',f);
+           else if(c.localName==='sym'){
+             const val=parseInt(wa(c,'char')||'',16);
+             if([0x00b0,0x2032].includes(val))push(String.fromCharCode(val),f);else{complex=true;push('\ufffd',blankFmt);}
+           }else if(!['rPr','lastRenderedPageBreak','noBreakHyphen'].includes(c.localName)){complex=true;}
+           if(c.localName==='noBreakHyphen')push('\u2011',f);
+         }return;
+       }
+       if(['hyperlink','smartTag'].includes(n)){for(const c of node.children)process(c);return;}
+       // Tracking changes, list fields, equations, complex drawing/text containers.
+       complex=true;
+     };for(const x of p.children)process(x);
+   }else{
+     const walk=(e,names,depth=0)=>{
+       if(depth>32){complex=true;return;}
+       const f=odfRunFormat(p,names);
+       for(const c of e.childNodes){
+         if(c.nodeType===3){push(c.data,f);continue;}
+         if(c.nodeType!==1)continue;
+         if(c.namespaceURI!==norNS.text){complex=true;continue;}
+         const n=c.localName;
+         if(n==='span'||n==='a'){const s=attr(c,'text','style-name');walk(c,s?[s,...names]:names,depth+1);}
+         else if(n==='s'){const count=number(attr(c,'text','c')??'1');if(count===null||count<1||count>1000||!Number.isInteger(count))throw Error('Некорректное количество пробелов.');push(' '.repeat(count),f);}
+         else if(n==='tab')push('\t',f);else if(n==='line-break')push('\n',f);
+         else if(!['bookmark','bookmark-start','bookmark-end','soft-page-break','reference-mark','reference-mark-start','reference-mark-end'].includes(n))complex=true;
+       }
+     };walk(p,[]);
+   }
+   const text=chunks.map(c=>c.text).join(''),l=text.length-text.trimStart().length,r=text.trimEnd().length,clean=text.slice(l,r).replace(/\u00a0/gu,' '),chars=[];
+   for(const c of chunks)for(let k=0;k<c.text.length;k++)chars.push(c.f);
+   return {text:clean,chars:chars.slice(l,r),complex,fmt:oo?wPara(p,tableC):odfPara(p)};
+ }
+ const marks=['b','i','u','sup','sub'],markLabel={b:'жирное начертание',i:'курсив',u:'подчёркивание',sup:'верхний индекс',sub:'нижний индекс'};
+ function compareText(a,want,bad,manual){
+   if(a.complex){manual.push('текст содержит сложные поля, символы или исправления; сверьте его с образцом.');return false;}
+   if(norm(a.text)===norm(want))return true;
+   const actual=a.text,expected=String(want),max=Math.min(actual.length,expected.length);
+   let i=0;while(i<max&&actual[i]===expected[i])i++;
+   const snippet=(s)=>s.slice(Math.max(0,i-12),i+24);
+   bad.push('Текст отличается от образца у фрагмента '+(snippet(expected)?'«'+snippet(expected)+'»':'(конец текста)')+'; в файле '+(snippet(actual)?'«'+snippet(actual)+'»':'(отсутствует)')+'. Проверьте буквы, цифры и специальные символы.');
+   return false;
+ }
+ function reviewSize(a,bad,manual){
+   const vals=a.chars.filter((_,i)=>!/\s/u.test(a.text[i]||'')).map(f=>f.size);
+   if(vals.some(n=>n!==null&&Math.abs(n-14)>.05)){const found=[...new Set(vals.filter(n=>n!==null&&Math.abs(n-14)>.05))];bad.push('Размер шрифта: нужно 14 пт, обнаружено '+found.map(fmt).join(', ')+' пт.');}
+   else if(!vals.length||vals.some(n=>n===null))manual.push('размер шрифта 14 пт.');
+ }
+ function reviewMarks(a,expected,bad,manual,exact){
+   if(!exact||a.text.normalize('NFC').length!==a.text.length){if(expected.length||!legacy)manual.push('начертания и индексы после исправления текста.');return;}
+   for(const key of marks){
+     const desired=i=>expected.some(m=>m.kind===key&&m.start<=i&&i<m.end);
+     const badPositions=[],extra=[];let unknown=false;
+     for(let i=0;i<a.chars.length;i++){
+       if(/\s/u.test(a.text[i]||''))continue;
+       const want=desired(i),val=a.chars[i]?.[key];
+       if(val===null||val===undefined){if(want||!legacy)unknown=true;continue;}
+       if(want&&!val)badPositions.push(i);if(!legacy&&!want&&val)extra.push(i);
+     }
+     const snippet=pos=>{let start=pos[0],end=start+1;while(pos.includes(end))end++;return '«'+a.text.slice(start,end)+'»';};
+     if(badPositions.length)bad.push('Примените '+markLabel[key]+' к '+snippet(badPositions)+'.');
+     if(extra.length)bad.push('Уберите лишнее '+markLabel[key]+' у '+snippet(extra)+'.');
+     if(unknown)manual.push(markLabel[key]+' в части текста.');
+   }
+ }
+ const isPara=e=>oo?e.namespaceURI===norNS.w&&e.localName==='p':e.namespaceURI===norNS.text&&['p','h'].includes(e.localName);
+
+ const isTable=e=>e.namespaceURI===norNS[oo?'w':'table']&&e.localName===(oo?'tbl':'table');
+ const bodyBlocks=[...body.children],bodyPars=bodyBlocks.filter(isPara).map(e=>({e,a:collectParagraph(e,null)})),tbls=bodyBlocks.filter(isTable);
+ let meaningful=bodyPars.map(x=>x);
+ while(meaningful.length&&!meaningful.at(-1).a.text&&!meaningful.at(-1).a.complex&&(!tbls.length||bodyBlocks.indexOf(meaningful.at(-1).e)>bodyBlocks.indexOf(tbls.at(-1))))meaningful.pop();
+ // The last empty paragraph after a table is inserted by Word and is not an extra answer paragraph.
+ const structBad=[],structManual=[];
+ if(meaningful.length!==t.paras.length)structBad.push('Нужно '+t.paras.length+' абзаца (заголовок и основной текст), найдено '+meaningful.length+'. Удалите лишние пустые абзацы или добавьте пропущенные.');
+ if(bodyBlocks.some(x=>!isPara(x)&&!isTable(x)&&!(oo&&x.namespaceURI===norNS.w&&x.localName==='sectPr')&&!(x.namespaceURI===norNS.text&&['sequence-decls','user-field-decls','variable-decls','tracked-changes'].includes(x.localName))))structManual.push('есть дополнительные блоки документа, которые не разобраны.');
+ row('Документ: структура абзацев',structBad,structManual,'Найдены заголовок и нужные текстовые абзацы.');
+ for(let i=0;i<t.paras.length;i++){
+   const want=t.paras[i],a=meaningful[i]?.a,label=i?'Абзац '+i:'Заголовок';
+   if(!a){row(label+': текст',['Отсутствует требуемый абзац.']);continue;}
+   const b=[],m=[],match=compareText(a,want.text,b,m);row(label+': текст',b,m,'Текст и специальные символы совпадают с образцом.');
+   const f=a.fmt,fb=[],fm=[];
+   cmp(f.align,want.align,fb,fm,'Выравнивание',alabel);
+   if(!legacy||i>0)cmp(f.indent,want.indent,fb,fm,'Отступ первой строки',x=>fmt(x)+' см',.06);
+   if(!legacy){
+     cmp(f.before,want.before,fb,fm,'Интервал перед абзацем',x=>fmt(x)+' пт',.7);
+     cmp(f.after,want.after,fb,fm,'Интервал после абзаца',x=>fmt(x)+' пт',.7);
+     cmp(f.line,want.line,fb,fm,'Межстрочный интервал',fmt,.02);
+   }else if(i>0){
+     if(f.before===null||f.after===null)fm.push('суммарный интервал перед и после абзаца 12–24 пт.');
+     else if(f.before+f.after<11.3||f.before+f.after>24.7)fb.push('Интервал перед и после абзаца: нужно суммарно 12–24 пт, сейчас '+fmt(f.before+f.after)+' пт.');
+     if(f.line===null)fm.push('межстрочный интервал от 1 до 1,5.');
+     else if(f.line<.98||f.line>1.52)fb.push('Межстрочный интервал: нужно от 1 до 1,5, сейчас '+fmt(f.line)+'.');
+   }
+   reviewSize(a,fb,fm);row(label+': оформление',fb,fm,legacy?'Требуемые параметры этого абзаца и размер 14 пт совпадают.':'Выравнивание, отступы, интервалы и размер 14 пт совпадают.');
+   const mb=[],mm=[];reviewMarks(a,want.marks||[],mb,mm,match);row(label+': начертания и индексы',mb,mm,'Начертания и индексы нужных фрагментов совпадают.');
+ }
+
+ // Table grid (logical column positions, not index of physical cells).
+ const bTable=[],mTable=[];
+ if(tbls.length!==1)bTable.push('Нужна ровно одна таблица, найдено '+tbls.length+'.');
+ const table=tbls[0],grid=[],widthExpected=t.cells[0].length;
+ if(!table){row('Таблица: структура',bTable);row('Внешний вид',[],['вид страницы, переносы, печать и рамки таблицы.']);return {kind:'document',rows};}
+ const tableIndex=bodyBlocks.indexOf(table);
+ if(t.paras.length&&meaningful.slice(0,t.paras.length).some(x=>bodyBlocks.indexOf(x.e)>tableIndex))bTable.push('Таблица должна находиться после всех трёх текстовых абзацев.');
+ const tableC=oo?wtableChain(table):null;
+ const bounded=(x,def=1)=>{if(x===undefined)return def;const n=number(x);if(n===null||!Number.isInteger(n)||n<1||n>64)throw Error('Размер таблицы слишком большой или некорректный.');return n;};
+ const rowCellsLimit=32;
+ const setCell=(r,c,val)=>{if(r>=64||c>=64)throw Error('Размер таблицы превышает допустимый.');if(!grid[r])grid[r]=[];if(grid[r][c]!==undefined)bTable.push('Неправильное объединение в строке '+(r+1)+', столбце '+(c+1)+'.');grid[r][c]=val;};
+ if(oo){
+   const tr=chs(table,'w','tr');
+   if(tr.length>64)throw Error('Слишком много строк таблицы.');
+   const gcols=chs(ch(table,'w','tblGrid'),'w','gridCol').length;
+   if(gcols&&gcols!==widthExpected)bTable.push('Число столбцов: нужно '+widthExpected+', в сетке файла '+gcols+'.');
+   for(let r=0;r<tr.length;r++){
+     let c=number(wa(ch(ch(tr[r],'w','trPr'),'w','gridBefore')))??0;const cs=chs(tr[r],'w','tc');if(cs.length>rowCellsLimit||c<0||c>64)throw Error('Слишком много столбцов таблицы.');
+     grid[r]=[];for(let s=0;s<c;s++)setCell(r,s,{missing:true});
+     for(const el of cs){
+       const props=ch(el,'w','tcPr'),span=bounded(wa(ch(props,'w','gridSpan'))),vm=ch(props,'w','vMerge'),hm=ch(props,'w','hMerge');
+       if(vm||hm)bTable.push('Строка '+(r+1)+', столбец '+(c+1)+': обнаружено лишнее вертикальное или раздельное объединение.');
+       setCell(r,c,{el,span,rs:1,props,row:tr[r]});
+       for(let j=1;j<span;j++)setCell(r,c+j,{covered:true});c+=span;
+     }
+   }
+ }else{
+   const elements=[];const walkRows=(x,depth=0)=>{
+     if(depth>8)throw Error('Слишком сложная структура таблицы.');
+     for(const e of x.children)if(e.namespaceURI===norNS.table){
+        if(e.localName==='table-row')elements.push(e);
+        else if(['table-header-rows','table-rows','table-row-group'].includes(e.localName))walkRows(e,depth+1);
+     }
+   };walkRows(table);
+   let r=0;
+   for(const tr of elements){
+     const reps=bounded(ta(tr,'number-rows-repeated')),cells=[...tr.children].filter(e=>e.namespaceURI===norNS.table&&['table-cell','covered-table-cell'].includes(e.localName));
+
+     if(cells.length>rowCellsLimit)throw Error('Слишком много столбцов таблицы.');
+     for(let q=0;q<reps;q++,r++){
+       if(r>=64)throw Error('Слишком много строк таблицы.');if(!grid[r])grid[r]=[];
+       let c=0;
+       for(const el of cells){
+         const repeats=bounded(ta(el,'number-columns-repeated'));
+         for(let j=0;j<repeats;j++,c++){
+           if(el.localName==='covered-table-cell'){setCell(r,c,{covered:true});continue;}
+           const span=bounded(ta(el,'number-columns-spanned')),rs=bounded(ta(el,'number-rows-spanned'));
+           if(rs!==1)bTable.push('Строка '+(r+1)+', столбец '+(c+1)+': лишнее вертикальное объединение.');
+           setCell(r,c,{el,span,rs,row:tr});
+         }
+       }
+     }
+   }
+ }
+ if(grid.length!==t.cells.length)bTable.push('Число строк: нужно '+t.cells.length+', найдено '+grid.length+'.');
+ for(let r=0;r<Math.max(grid.length,t.cells.length);r++){
+   const ar=grid[r]||[],exp=t.cells[r]||[];
+   if(ar.length!==exp.length)bTable.push('В строке '+(r+1)+' число столбцов '+ar.length+' вместо '+exp.length+'.');
+   for(let c=0;c<Math.max(ar.length,exp.length);c++){
+     const a=ar[c],e=exp[c];
+     if(c>=exp.length||r>=t.cells.length)continue;
+     if(!e){if(!a?.covered)bTable.push('Строка '+(r+1)+', столбец '+(c+1)+' должна быть частью объединённой ячейки.');}
+     else if(!a?.el||a.span!==e.cs||a.rs!==e.rs)bTable.push('Строка '+(r+1)+', столбец '+(c+1)+': '+(e.cs>1?'объедините '+e.cs+' ячеек по горизонтали':'нужна отдельная ячейка')+'.');
+   }
+ }
+ row('Таблица: структура',bTable,mTable,'Число строк и столбцов, объединённая шапка и расположение после текста совпадают.');
+ function wordPageWidth(){
+   // width inside the active page's text margins; multiple sections/columns are ambiguous.
+   const sects=norNodes(body,'w','sectPr');if(sects.length!==1)return null;
+   const sect=sects[0],pg=ch(sect,'w','pgSz'),mar=ch(sect,'w','pgMar'),cols=ch(sect,'w','cols');
+   if(number(wa(cols,'num')??'1')!==1)return null;
+   const a=[wa(pg,'w'),wa(mar,'left'),wa(mar,'right')].map(number);
+   if(a.some(x=>x===null))return null;
+   const gutter=number(wa(mar,'gutter')??'0');return gutter===null?null:a[0]-a[1]-a[2]-gutter;
+ }
+ function odfPageWidth(){
+   const masters=new Map(),layouts=new Map();
+   for(const d of [styles,doc])if(d){
+     for(const m of norNodes(d,'style','master-page'))masters.set(sa(m,'name'),sa(m,'page-layout-name'));
+     for(const l of norNodes(d,'style','page-layout')){
+       const p=ch(l,'style','page-layout-properties'),a=cm(attr(p,'fo','page-width')),all=attr(p,'fo','margin'),left=cm(attr(p,'fo','margin-left')??all),right=cm(attr(p,'fo','margin-right')??all);
+       const columns=ch(p,'style','columns');if(columns&&number(attr(columns,'fo','column-count')??'1')!==1)continue;
+       if(a!==null&&left!==null&&right!==null&&a-left-right>0)layouts.set(sa(l,'name'),a-left-right);
+     }
+   }
+   const first=meaningful[0]?.e,chain=odfChain('paragraph',attr(first,'text','style-name')),mp=chain.list.map(e=>sa(e,'master-page-name')).find(Boolean);
+   if(mp&&masters.has(mp))return layouts.get(masters.get(mp))??null;
+   const valid=[...new Set(layouts.values())];return valid.length===1?valid[0]:null;
+ }
+ function wTableFormat(){
+   const p=ch(table,'w','tblPr'),chain=styleLayer(tableC,'tblPr'),layers=[localLayer(p),chain];
+   const ja=wpick(layers,'jc','val','left'),type=wpick(layers,'tblW','type',undefined),wv=wpick(layers,'tblW','w',undefined);
+   let width=null;
+   if(type==='pct'&&wv!==null&&wv!==undefined)width=String(wv).endsWith('%')?number(String(wv).slice(0,-1)):number(wv)===null?null:Number(wv)/50;
+   else if(type==='dxa'){const page=wordPageWidth();if(page&&number(wv)!==null)width=Number(wv)/page*100;}
+   return {align:align(ja),width};
+ }
+ function odfTableFormat(){
+   const c=odfChain('table',ta(table,'style-name')),get=(ns,n,f)=>odfProp([c],'table-properties',ns,n,f),relative=get('style','rel-width',undefined),length=cm(get('style','width',undefined)),al=get('table','align','left');
+   let width=null;
+   if(relative&&/^\d+(?:\.\d+)?%$/.test(relative))width=parseFloat(relative);
+   else if(length!==null){const p=odfPageWidth();if(p)width=length/p*100;}
+   else if(al==='margins')width=100;
+   return {align:al==='margins'&&width!==null&&Math.abs(width-100)<2?'center':align(al),width};
+ }
+ const tableFmt=oo?wTableFormat():odfTableFormat(),tb=[],tm=[];
+ cmp(tableFmt.align,t.tableAlign,tb,tm,'Выравнивание таблицы',alabel);
+ if(!legacy)cmp(tableFmt.width,t.width,tb,tm,'Заданная ширина таблицы',x=>fmt(x)+'%',2);
+ else if(tableFmt.width===null||!Number.isFinite(tableFmt.width))tm.push('таблица должна быть уже основного текста.');
+ else if(tableFmt.width>=99.5)tb.push('Ширина таблицы: нужно уже основного текста, сейчас '+fmt(tableFmt.width)+'%.');
+ row('Таблица: расположение и ширина',tb,tm,'Ширина и выравнивание таблицы совпадают с условием.');
+ function cellVertical(c){
+   if(oo){
+     const layers=[localLayer(c.props),wTableLayer(tableC,'tcPr','vAlign')];
+     return valign(wpick(layers,'vAlign','val','top'));
+   }
+   const n=ta(c.el,'style-name'),rowDefault=ta(c.row,'default-cell-style-name');
+   if(n)return valign(odfProp([odfChain('table-cell',n)],'table-cell-properties','style','vertical-align','top'));
+
+   if(rowDefault)return valign(odfProp([odfChain('table-cell',rowDefault)],'table-cell-properties','style','vertical-align','top'));
+   // Column-level default cell styles may override default style when no cell or row style is present.
+   const colDefaults=norNodes(table,'table','table-column').some(e=>ta(e,'default-cell-style-name'));
+   if(colDefaults)return null;
+   return valign(odfProp([odfChain('table-cell',null)],'table-cell-properties','style','vertical-align','top'));
+ }
+ for(let r=0;r<t.cells.length;r++)for(let c=0;c<t.cells[r].length;c++){
+   const e=t.cells[r][c],a=grid[r]?.[c];if(!e||!a?.el||a.span!==e.cs||a.rs!==e.rs)continue;
+   const label='Ячейка '+(r+1)+'/'+(c+1)+' («'+e.text+'»)',bb=[],mm=[],ps=[...a.el.children].filter(isPara).map(p=>collectParagraph(p,tableC));
+   const nested=[...a.el.children].some(el=>!isPara(el)&&!(oo&&el.namespaceURI===norNS.w&&el.localName==='tcPr'));
+   while(ps.length>1&&!ps.at(-1).text&&!ps.at(-1).complex)ps.pop();
+   const txt=ps.map(p=>p.text).join('\n'),chars=ps.flatMap((p,i)=>i?[blankFmt,...p.chars]:p.chars),complex=nested||ps.some(p=>p.complex),p={text:txt,chars,complex};
+   const exact=compareText(p,e.text,bb,mm);
+   for(const item of ps){cmp(item.fmt.align,e.align,bb,mm,'Горизонтальное выравнивание',alabel);reviewSize(item,bb,mm);}
+   if(!ps.length)bb.push('Введите текст в ячейку.');
+   cmp(cellVertical(a),e.vertical,bb,mm,'Вертикальное выравнивание',alabel);
+   reviewMarks(p,e.marks||[],bb,mm,exact);
+   row(label,[...new Set(bb)],[...new Set(mm)],'Текст, размер 14 пт, начертания, горизонтальное и вертикальное выравнивание совпадают.');
+ }
+ row('Внешний вид',[],['в самом Word/Writer сверьте вид страницы, границы таблицы, переносы строк и отсутствие лишних объектов. Проверка не заменяет просмотр документа преподавателем.']);
+ return {kind:'document',rows};
+}
+
+
+/* Actual criteria for the original 13.2 tasks and guided exercise.
+   They allow a range for line and paragraph spacing and only require that the centered
+   table be narrower than text; never impose advanced per-variant exact settings. */
+async function reviewWordLegacyEnhanced(file,v){
+ if(v?.kind!=='document'||![v.topic,v.p1,v.p2,v.header,v.bold,v.italic,v.underline].every(x=>typeof x==='string'&&x.length)||!Array.isArray(v.rows)||!v.rows.length||!v.rows.every(r=>Array.isArray(r)&&r.length===2&&r.every(x=>typeof x==='string'))){
+   return nativeOfficeReviewLegacy(file,v);
+ }
+ const mark=(text,phrase,kind)=>{const a=text.indexOf(phrase);return a<0?[]:[{kind,start:a,end:a+phrase.length}];};
+ const cell=(text,align,cs=1,marks=[])=>({text,align,vertical:'middle',cs,rs:1,marks});
+ const task={reviewLegacy:true,tableAlign:'center',paras:[
+    {text:v.topic,align:'center',marks:mark(v.topic,v.topic,'b')},
+    {text:v.p1,align:'justify',indent:1,marks:mark(v.p1,v.bold,'b')},
+    {text:v.p2,align:'justify',indent:1,marks:[...mark(v.p2,v.italic,'i'),...mark(v.p2,v.underline,'u')]}
+ ],cells:[[cell(v.header,'center',2,mark(v.header,v.header,'b')),null],...v.rows.map(r=>[cell(r[0],'center'),cell(r[1],'left')])]};
+ return reviewWordEnhanced(file,{...v,wfTask:task});
+}
+/* Independent file review: presentation only. All document bytes stay local. */
+async function reviewPptEnhanced(file,v){
+ const rows=[],add=(label,state,detail)=>rows.push({label,state:state===null?'manual':state?'ok':'bad',detail});
+ const ext=String(file?.name||'').toLowerCase().split('.').pop();
+ if(!file||v?.kind!=='presentation'||!['odp','pptx'].includes(ext))throw Error('Выберите презентацию PPTX или ODP.');
+ const read=await excelReadZip(file),oo=ext==='pptx',safeRead=async p=>{try{return await read(p);}catch{return null;}};
+ const n=(el,name,attr)=>{const s=el?.getAttribute(name||attr);return s!==null&&s!==undefined&&s.trim()!==''?Number(s):NaN;};
+ const fmt=x=>Number(x.toFixed(2)).toLocaleString('ru-RU'),norm=s=>norNorm(s).toLocaleLowerCase('ru').replace(/ё/g,'е');
+ const txtSame=(a,b)=>norm(a)===norm(b);
+ const cut=s=>String(s||'').slice(0,55)+(String(s||'').length>55?'…':'');
+ const c=(el,ns,name)=>norChild(el,ns,name), k=(el,ns,name)=>norChildren(el,ns,name), at=(el,ns,name)=>norAttr(el,ns,name);
+ const aN=(el,name)=>n(el,name),finite=x=>Number.isFinite(x)&&x>0,relDoc=p=>excelRelsPath(p);
+ const rel=(rels,id,base,type)=>{const r=norNodes(rels,'rel','Relationship').find(e=>(!id||e.getAttribute('Id')===id)&&e.getAttribute('Type')?.endsWith('/'+type)&&e.getAttribute('TargetMode')!=='External');if(!r)return null;try{return excelPath(base,r.getAttribute('Target'));}catch{return null;}};
+ const sizeXML=e=>{const x=aN(e,'sz');return finite(x)?x/100:null;};
+ const pick=(...args)=>args.find(x=>x!==null&&x!==undefined)??null;
+ const geomOO=(e)=>{const x=c(c(e,'p','spPr'),'a','xfrm'),of=c(x,'a','off'),ex=c(x,'a','ext');
+  if(!of||!ex)return null;
+  let b={x:aN(of,'x'),y:aN(of,'y'),w:aN(ex,'cx'),h:aN(ex,'cy')};return [b.x,b.y,b.w,b.h].every(Number.isFinite)&&b.w>0&&b.h>0&&!Number(x.getAttribute('rot')||0)?b:null;};
+ const pos=(b,d)=>b&&d&&d.every(finite)?{x:b.x/d[0],y:b.y/d[1],w:b.w/d[0],h:b.h/d[1]}:null;
+ const shapeTree=d=>norNodes(d,'p','spTree')[0], shapes=d=>Array.from(shapeTree(d)?.children||[]).filter(e=>e.namespaceURI===norNS.p&&e.localName==='sp');
+ const ph=e=>norNodes(e,'p','ph')[0]||null,phType=e=>ph(e)?.getAttribute('type')||'obj';
+ const matchPh=(e,tree)=>{const p=ph(e);if(!p||!tree)return null;const idx=p.getAttribute('idx'),type=phType(e),all=shapes(tree).filter(x=>ph(x));
+   if(idx!==null){const x=all.find(s=>ph(s).getAttribute('idx')===idx);if(x)return x;}
+   const candidates=all.filter(s=>phType(s)===type||['title','ctrTitle'].includes(type)&&['title','ctrTitle'].includes(phType(s)));
+   return candidates.length===1?candidates[0]:null;};
+ const listSize=(e,level)=>sizeXML(c(c(c(c(e,'p','txBody'),'a','lstStyle'),'a','lvl'+(level+1)+'pPr'),'a','defRPr'));
+ const paragraphSize=(p)=>sizeXML(c(c(p,'a','pPr'),'a','defRPr'));
+ const inheritSize=(e,level)=>{const body=c(e,'p','txBody'),ps=k(body,'a','p'),p=ps.find(x=>Number(c(x,'a','pPr')?.getAttribute('lvl')||0)===level);return pick(listSize(e,level),paragraphSize(p));};
+ const slideData=[];
+ if(oo){
+   const meta=await read('ppt/presentation.xml'),refs=await read('ppt/_rels/presentation.xml.rels'),ids=norNodes(meta,'p','sldId');
+   if(ids.length>50)throw Error('Слишком много слайдов для задания.');
+   const dim=norNodes(meta,'p','sldSz')[0],dims=[aN(dim,'cx'),aN(dim,'cy')];
+   for(const id of ids){
+    const path=rel(refs,at(id,'r','id'),'ppt/presentation.xml','slide');if(!path)throw Error('В презентации отсутствует ссылка на слайд.');
+    const doc=await read(path),rels=await safeRead(relDoc(path)),layPath=rel(rels,null,path,'slideLayout'),lay=layPath?await safeRead(layPath):null;
+    const layRels=layPath?await safeRead(relDoc(layPath)):null,masterPath=layPath?rel(layRels,null,layPath,'slideMaster'):null,master=masterPath?await safeRead(masterPath):null;
+    const objects=[],extra={unknown:false},tree=shapeTree(doc);
+    const visit=(node,grouped=false)=>{
+     for(const e of Array.from(node?.children||[])){
+      if(e.namespaceURI!==norNS.p)continue;
+      if(e.localName==='grpSp'){extra.unknown=true;visit(e,true);continue;}
+      if(e.localName==='graphicFrame'){extra.unknown=true;continue;}
+      if(!['sp','pic'].includes(e.localName))continue;
+      const isImage=e.localName==='pic',layout=matchPh(e,lay),masterShape=matchPh(layout||e,master);
+      const b=grouped?null:pos(geomOO(e)||(!c(c(e,'p','spPr'),'a','xfrm')&&(geomOO(layout)||geomOO(masterShape))),dims);
+      if(isImage){const embed=norNodes(e,'a','blip')[0],path2=rel(rels,at(embed,'r','embed'),path,'image');
+       const srcRect=norNodes(e,'a','srcRect')[0],cropped=['t','b','l','r'].some(x=>Number(srcRect?.getAttribute(x)||0)!==0);
+       objects.push({kind:'image',geom:b,path:path2,cropped});continue;}
+      const body=c(e,'p','txBody'),paras=[];
+      const type=phType(e),masterType=['title','ctrTitle'].includes(type)?'titleStyle':['body','subTitle','obj'].includes(type)?'bodyStyle':'otherStyle';
+      for(const p of k(body,'a','p')){
+       const level=Number(c(p,'a','pPr')?.getAttribute('lvl')||0),style=c(c(c(master?.documentElement,'p','txStyles'),'p',masterType),'a','lvl'+(level+1)+'pPr'),defaultStyle=c(c(meta.documentElement,'p','defaultTextStyle'),'a','lvl'+(level+1)+'pPr');
+       const inherited=pick(paragraphSize(p),listSize(e,level),inheritSize(layout,level),inheritSize(masterShape,level),sizeXML(c(style,'a','defRPr')),sizeXML(c(defaultStyle,'a','defRPr')));
+       let text='',sizes=[];
+       for(const run of Array.from(p.children||[])){
+        if(run.namespaceURI!==norNS.a)continue;
+        if(run.localName==='br'){text+=' ';continue;}
+        if(!['r','fld'].includes(run.localName))continue;
+        const t=c(run,'a','t')?.textContent||'';text+=t;if(t.trim())sizes.push(pick(sizeXML(c(run,'a','rPr')),inherited));
+       }
+       if(norNorm(text))paras.push({text:norNorm(text),sizes});
+      }
+      if(paras.length)objects.push({kind:'text',geom:b,paras,text:paras.map(p=>p.text).join(' '),fontScale:Number(c(c(body,'a','bodyPr'),'a','normAutofit')?.getAttribute('fontScale')||100000)/100000,placeholder:!!ph(e)});
+     }
+    };
+    visit(tree);slideData.push({objects,dims,unknown:extra.unknown});
+   }
+ }else{
+   const doc=await read('content.xml'),styles=await safeRead('styles.xml'),body=norNodes(doc,'office','presentation')[0];
+   if(!body)throw Error('В файле не найдена презентация.');
+   const pages=k(body,'draw','page');if(pages.length>50)throw Error('Слишком много слайдов для задания.');
+   const layouts=new Map(),masters=new Map(),styleMap=new Map(),defaults=new Map();
+   for(const tree of [styles,doc]){
+    for(const l of norNodes(tree,'style','page-layout')){const p=c(l,'style','page-layout-properties'),d=[norLength(at(p,'fo','page-width')),norLength(at(p,'fo','page-height'))];if(d.every(finite))layouts.set(at(l,'style','name'),d);}
+    for(const m of norNodes(tree,'style','master-page'))masters.set(at(m,'style','name'),at(m,'style','page-layout-name'));
+    for(const s of norNodes(tree,'style','style'))styleMap.set(at(s,'style','family')+':'+at(s,'style','name'),s);
+    for(const s of norNodes(tree,'style','default-style'))defaults.set(at(s,'style','family'),s);
+   }
+   const prop=(el,base)=>{let x=at(c(el,'style','text-properties'),'fo','font-size');if(!x)return base;const m=x.match(/^([0-9.]+)%$/);if(m)return finite(base)?base*Number(m[1])/100:null;let pt=norLength(x)*72/2.54;return finite(pt)?pt:null;};
+   const styleSize=(family,name,base,seen=new Set())=>{const key=family+':'+name;if(!name)return base;const node=styleMap.get(key);if(!node||seen.has(key)||seen.size>32)return null;seen.add(key);const parent=at(node,'style','parent-style-name');return prop(node,parent?styleSize(family,parent,base,seen):base);};
+   function oText(p,base){
+    let result='',sizes=[];
+    function walk(node,size){
+      for(const x of Array.from(node.childNodes||[])){
+       if(x.nodeType===3){result+=x.nodeValue;if(x.nodeValue.trim())sizes.push(size);continue;}
+       if(x.nodeType!==1)continue;
+       if(x.namespaceURI===norNS.text){
+        if(x.localName==='s'){result+=' ';continue;}
+        if(['line-break','tab'].includes(x.localName)){result+=' ';continue;}
+        if(x.localName==='span'){walk(x,styleSize('text',at(x,'text','style-name'),size));continue;}
+       }
+       walk(x,size);
+      }
+    }
+    walk(p,styleSize('paragraph',at(p,'text','style-name'),base));return {text:norNorm(result),sizes};
+   }
+   for(const page of pages){
+    const dims=layouts.get(masters.get(at(page,'draw','master-page-name')))||(layouts.size===1?[...layouts.values()][0]:null),objects=[],extra={unknown:false};
+    const visit=(node,grouped=false)=>{for(const e of Array.from(node?.children||[])){
+      if(e.namespaceURI!==norNS.draw)continue;
+      if(e.localName==='g'){extra.unknown=true;visit(e,true);continue;}
+      if(e.localName!=='frame'&&e.localName!=='custom-shape'&&e.localName!=='rect')continue;
+      const images=norNodes(e,'draw','image'),paras=[...norNodes(e,'text','p'),...norNodes(e,'text','h')];
+      const b={x:norLength(at(e,'svg','x')),y:norLength(at(e,'svg','y')),w:norLength(at(e,'svg','width')),h:norLength(at(e,'svg','height'))};
+      const g=grouped||at(e,'draw','transform')||![b.x,b.y,b.w,b.h].every(Number.isFinite)||b.w<=0||b.h<=0?null:pos(b,dims);
+      if(images.length){const im=images[0],href=im.getAttributeNS('http://www.w3.org/1999/xlink','href');let path=null;try{path=excelPath('content.xml',href);}catch{}
+       objects.push({kind:'image',geom:g,path,cropped:false});continue;}
+      const pre=at(e,'draw','style-name'),presentation=e.getAttributeNS('urn:oasis:names:tc:opendocument:xmlns:presentation:1.0','style-name');
+      const base=styleSize('graphic',pre,styleSize('presentation',presentation,prop(defaults.get('paragraph'),null)));
+      const tp=paras.map(p=>oText(p,base)).filter(p=>p.text);
+      if(tp.length)objects.push({kind:'text',geom:g,paras:tp,text:tp.map(p=>p.text).join(' '),fontScale:1});
+      else if(norNodes(e,'draw','object').length)extra.unknown=true;
+    }};
+    visit(page);slideData.push({objects,dims,unknown:extra.unknown});
+   }
+ }
+ // Check image identity using bounded, CRC-validated bytes only. Unknown/reencoded
+ // material never receives a false "wrong picture"; exact PNG pixels are strong evidence.
+ const sources=[],pngInfo=arr=>{if(!(arr instanceof Uint8Array)||arr.length<33||![137,80,78,71,13,10,26,10].every((x,i)=>arr[i]===x))return null;
+   const d=new DataView(arr.buffer,arr.byteOffset,arr.byteLength);if(d.getUint32(8)!==13||d.getUint32(12)!==0x49484452)return null;const w=d.getUint32(16),h=d.getUint32(20);return w>0&&h>0&&w*h<=2000000&&w<=3000&&h<=3000?{w,h}:null;};
+ const equal=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+ const pixel=async (bytes,info)=>{if(!info||typeof createImageBitmap!=='function')return null;try{const im=await createImageBitmap(new Blob([bytes],{type:'image/png'}));try{if(im.width!==info.w||im.height!==info.h)return null;const cv=document.createElement('canvas');cv.width=info.w;cv.height=info.h;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0);return ctx.getImageData(0,0,info.w,info.h).data;}finally{im.close();}}catch{return null;}};
+ const allPictures=slideData.flatMap(s=>s.objects.filter(o=>o.kind==='image'));
+ const imageCache=new Map();
+ if(allPictures.length<=20){
+  for(const [j,f] of (v.facts||[]).slice(0,5).entries()){
+   try{const b=await o13Png(f);if(b instanceof Uint8Array)sources.push({j,b,info:pngInfo(b),pixels:null});}catch{}
+  }
+  for(const im of allPictures){
+   im.id=null;
+   if(!im.path)continue;
+   if(imageCache.has(im.path)){im.id=imageCache.get(im.path);continue;}
+   try{
+    const b=await read(im.path,true);
+    if(!(b instanceof Uint8Array))continue;
+    const matches=sources.filter(s=>equal(b,s.b)).map(s=>s.j),info=pngInfo(b);
+    if(!matches.length&&info){
+     let comparable=sources.filter(s=>s.info?.w===info.w&&s.info?.h===info.h);
+     if(comparable.length){
+      const px=await pixel(b,info);
+      if(px)for(const s of comparable){if(!s.pixels)s.pixels=await pixel(s.b,s.info);if(s.pixels&&equal(px,s.pixels))matches.push(s.j);}
+     }
+    }
+    if(matches.length===1)im.id=matches[0];
+   }catch{}
+   imageCache.set(im.path,im.id);
+  }
+ }
+ const validDims=slideData.length>0&&slideData.every(s=>s.dims?.length===2&&s.dims.every(finite));
+ add('Количество слайдов',slideData.length===3,'Найдено '+slideData.length+' из 3. '+(slideData.length===3?'':'Добавьте или удалите лишний слайд: Главная → Создать слайд.'));
+ const ratios=validDims?[...new Set(slideData.map(s=>fmt(s.dims[0]/s.dims[1])))]:[];
+ add('Размер слайдов',validDims?slideData.every(s=>Math.abs(s.dims[0]/s.dims[1]-16/9)<.02):null,validDims?'Соотношение ширины к высоте: '+ratios.join(', ')+'. Требуется 16:9 (Конструктор → Размер слайда).':'Размер слайдов не удалось прочитать; проверьте 16:9.');
+ const texts=s=>s?.objects.filter(o=>o.kind==='text')||[],images=s=>s?.objects.filter(o=>o.kind==='image')||[];
+ const findText=(ts,value,exclude=new Set())=>{const whole=ts.find(o=>!exclude.has(o)&&txtSame(o.text,value));
+  if(whole)return {o:whole,sizes:whole.paras.flatMap(p=>p.sizes)};
+  for(const o of ts){if(exclude.has(o))continue;const p=o.paras.find(p=>txtSame(p.text,value));if(p)return {o,sizes:p.sizes};}return null;};
+ const fontRow=(label,found,size)=>{
+  if(!found){add(label,null,'Сначала добавьте и проверьте нужный текст; затем установите '+size+' пт (Главная → Шрифт).');return;}
+  const sizes=[...new Set(found.sizes.filter(finite).map(x=>Number(x.toFixed(2))))],bad=sizes.some(s=>Math.abs(s-size)>.15),unknown=!found.sizes.length||found.sizes.some(s=>!finite(s))||found.o.fontScale<.995;
+  add(label,bad?false:unknown?null:true,'Требуется '+size+' пт. '+(sizes.length?'Найдено: '+sizes.map(fmt).join(', ')+' пт. ':'')+(bad?'Выделите соответствующий текст, затем Главная → Размер шрифта.':unknown?'Часть размеров унаследована или текст автоматически уменьшен. Сверьте размер в программе.':'Размер совпадает.'));
+ };
+ const cover=slideData[0];
+ if(cover){
+  const ts=texts(cover),title=findText(ts,v.topic),author=findText(ts,String(v.author));
+  add('Слайд 1: название темы',!!title,title?'Тема совпадает.':'Напишите точное название «'+v.topic+'».');
+  add('Слайд 1: номер участника',!!author,author?'Номер совпадает.':'Введите номер '+v.author+'.');
+  fontRow('Слайд 1: Размер шрифта названия',title,40);fontRow('Слайд 1: Размер шрифта номера',author,24);
+  const extra=ts.filter(o=>o!==title?.o&&o!==author?.o);
+  const extraParas=ts.flatMap(o=>o.paras).filter(p=>!txtSame(p.text,v.topic)&&!txtSame(p.text,String(v.author)));
+  const coverOK=images(cover).length===0&&extra.length===0&&(!extraParas.length||ts.every(o=>o===title?.o||o===author?.o)&&txtSame(title?.o.text,v.topic)&&txtSame(author?.o.text,String(v.author)));
+  add('Слайд 1: только тема и номер',coverOK?true:cover.unknown?null:false,coverOK?'Лишних текстов и рисунков не найдено.':'Оставьте на первом слайде только название и номер участника.');
+ }
+ const boxesLabel=(o,i)=>o.kind==='text'?'«'+cut(o.text)+'»':'рисунок '+(o.id!==null&&o.id!==undefined?o.id+1:i+1);
+ for(const [i,s] of slideData.entries()){
+  const relevant=s.objects,boxes=relevant.filter(o=>o.geom),unresolved=s.unknown||relevant.length!==boxes.length;
+  const outside=boxes.filter(o=>{const b=o.geom;return b.x<-.008||b.y<-.008||b.x+b.w>1.008||b.y+b.h>1.008;});
+  add('Слайд '+(i+1)+': Границы объектов',outside.length?false:unresolved||!boxes.length?null:true,outside.length?'За пределами слайда: '+outside.map((o,j)=>boxesLabel(o,j)).join('; ')+'. Переместите или уменьшите объект.':unresolved?'Некоторые объекты сгруппированы, повернуты или используют унаследованное расположение. Проверьте их визуально.':boxes.length?'Все распознанные рамки внутри слайда.':'Не найдено рамок для проверки.');
+  const collisions=[],maybe=[];
+  for(let a=0;a<boxes.length;a++)for(let b=a+1;b<boxes.length;b++){
+   const x=boxes[a],y=boxes[b],g=x.geom,h=y.geom,area=norIntersection(g,h),part=area/Math.min(g.w*g.h,h.w*h.h);
+   if(part>.03){const label=boxesLabel(x,a)+' / '+boxesLabel(y,b);
+    // Geometry alone proves intersecting frames, not actual text ink. A
+    // nearly coincident text frame or intersecting picture is actionable.
+    if(x.kind==='image'&&y.kind==='image'&&part>.08||x.kind!==y.kind&&part>.20||x.kind==='text'&&y.kind==='text'&&part>.45)collisions.push(label);
+    else maybe.push(label);
+   }
+  }
+  add('Слайд '+(i+1)+': Перекрытия рамок',collisions.length?false:maybe.length||unresolved||!boxes.length?null:true,collisions.length?'Сильно пересекаются рамки: '+collisions.slice(0,4).join('; ')+'. Разведите их, чтобы объекты не закрывали друг друга.':maybe.length?'Есть частичные пересечения рамок: '+maybe.slice(0,4).join('; ')+'. Проверьте, не задет ли видимый текст.':unresolved?'Проверьте положение сгруппированных или повернутых объектов.':'Значимых пересечений рамок не обнаружено.');
+  if(i<1||i>2)continue;
+  const ts=texts(s),ims=images(s),ref=pfReference(v,i),facts=ref.pairs.map(p=>({p,f:v.facts[p.fact]})),used=new Set();
+  const subtitle=ref.subtitle?findText(ts,ref.subtitle.text):null;if(subtitle)used.add(subtitle.o);
+  const matches=[];
+  for(const {p,f} of facts){
+    let m=findText(ts,f[1],used);
+    if(!m){
+      const candidates=ts.filter(o=>!used.has(o)&&Array.isArray(f[2])&&f[2].length&&f[2].every(q=>norm(o.text).includes(norm(q))));
+      if(candidates.length===1)m={o:candidates[0],sizes:candidates[0].paras.flatMap(p=>p.sizes)};
+    }
+    if(m){used.add(m.o);matches.push({p,f,m});}else matches.push({p,f,m:null});
+  }
+  // Conditions permit a student's own meaningful title, so a different title
+  // is not an error by itself. Use upper-zone text or explicit title placeholder.
+  let title=findText(ts,v.sections?.[i-1]||'',used);
+  if(!title){const candidates=ts.filter(o=>!used.has(o)&&o.geom&&o.geom.y<.20).sort((a,b)=>a.geom.y-b.geom.y);
+   if(candidates.length&&(!ref.subtitle||candidates[0]!==subtitle?.o)){title={o:candidates[0],sizes:candidates[0].paras.flatMap(p=>p.sizes)};}}
+  if(title)used.add(title.o);
+  add('Слайд '+(i+1)+': Заголовок',title?true:ts.some(o=>!used.has(o)&&!o.geom)?null:false,title?'Найден «'+cut(title.o.text)+'». '+(txtSame(title.o.text,v.sections?.[i-1])?'':'Убедитесь, что свой заголовок передаёт тему слайда.'):'Добавьте заголовок в верхнюю область слайда.');
+  fontRow('Слайд '+(i+1)+': Размер шрифта заголовка',title,24);
+  if(ref.subtitle){
+   add('Слайд '+(i+1)+': Подзаголовок',!!subtitle,subtitle?'Текст подзаголовка совпадает.':'Добавьте отдельный подзаголовок «'+ref.subtitle.text+'».');
+   fontRow('Слайд '+(i+1)+': Размер шрифта подзаголовка',subtitle,ref.subtitle.size);
+  }
+  const remaining=ts.filter(o=>!used.has(o));
+  for(const {p,f,m} of matches){
+   const label='Слайд '+(i+1)+': подпись «'+cut(f[0])+'»';
+   add(label,m?txtSame(m.o.text,f[1])?true:null:remaining.length?null:false,m?(txtSame(m.o.text,f[1])?'Текст совпадает с исходным материалом.':'Распознаны ключевые слова; смысл сокращённого текста нужно сверить вручную.'):remaining.length?'Исходный текст не распознан точно. Если использовали собственную краткую подпись, сверьте её смысл с материалом о теме «'+f[0]+'».':'Не найдена подпись к материалу «'+f[0]+'». Добавьте текстовое поле и кратко передайте смысл.');
+   fontRow('Слайд '+(i+1)+': Размер шрифта подписи «'+cut(f[0])+'»',m,20);
+  }
+  add('Слайд '+(i+1)+': Количество рисунков',ims.length===facts.length?true:s.unknown?null:false,'Найдено '+ims.length+' из '+facts.length+'. '+(ims.length===facts.length?'':'Вставка → Рисунки: используйте только материалы для этого слайда.'));
+  const identified=ims.filter(o=>o.id!==null&&o.id!==undefined),expected=new Set(facts.map(x=>x.p.fact));
+  const ids=identified.map(o=>o.id),wrong=ids.filter(id=>!expected.has(id)||ids.filter(x=>x===id).length>1);
+  add('Слайд '+(i+1)+': Соответствие рисунков',wrong.length?false:identified.length===facts.length&&new Set(ids).size===facts.length&&ims.length===facts.length?true:null,wrong.length?'Найден рисунок с другого слайда или повторяющийся рисунок. Проверьте материалы '+facts.map(x=>x.p.fact+1).join(', ')+'.':identified.length===facts.length&&ims.length===facts.length?'Все рисунки совпали с исходными изображениями по данным файла.':'Точно распознано '+identified.length+' из '+ims.length+' рисунков. После изменения размера при сохранении или перекодирования сравните изображения с исходными вручную.');
+  const badAspect=ims.filter(o=>o.geom&&Math.abs((o.geom.w*s.dims[0]/(o.geom.h*s.dims[1]))/1.6-1)>.055);
+  add('Слайд '+(i+1)+': Пропорции рисунков',badAspect.length?false:ims.length&&ims.every(o=>o.geom&&!o.cropped)?true:null,badAspect.length?'Нарушены пропорции у '+badAspect.length+' рисунков. Используйте угловой маркер или Формат рисунка → Размер → Сохранить пропорции.':ims.length&&ims.every(o=>o.geom&&!o.cropped)?'Соотношение сторон рамок соответствует исходным 8:5.':'Границы или обрезка отдельных рисунков не определены; проверьте их вручную.');
+  if(v.pfNew){
+   // Pair objects using identified picture identity where available; otherwise
+   // use unique plausible geometry. This validates arrangement, not identity.
+   const available=matches.every(x=>x.m?.o.geom)&&ims.length===facts.length&&ims.every(o=>o.geom);
+   function isPair(x,im){return (!Number.isInteger(im.id)||im.id===x.p.fact)&&pfPairPlace(im,x.m.o,x.p);}
+   function canPair(j,taken){if(j===matches.length)return true;return ims.some((im,k)=>!taken.has(k)&&isPair(matches[j],im)&&canPair(j+1,new Set([...taken,k])));}
+   const okay=available?canPair(0,new Set()):null;
+   const titlePos=title?.o.geom?pfCenter(title.o.geom):null,subtitlePos=subtitle?.o.geom?pfCenter(subtitle.o.geom):null;
+   const titleOkay=titlePos?Math.abs(titlePos[0]-pfCenter(ref.title)[0])<=.24&&Math.abs(titlePos[1]-pfCenter(ref.title)[1])<=.13:null;
+   const subOkay=ref.subtitle?(subtitlePos?Math.abs(subtitlePos[0]-pfCenter(ref.subtitle.geom)[0])<=.15&&Math.abs(subtitlePos[1]-pfCenter(ref.subtitle.geom)[1])<=.10:null):true;
+   add('Слайд '+(i+1)+': Расположение по схеме',okay===false||titleOkay===false||subOkay===false?false:okay===true&&titleOkay===true&&subOkay===true?true:null,okay===false?'Рисунки и подписи не образуют нужные пары по схеме. Сверьте направления и размещение блоков «'+facts.map(x=>x.f[0]).join('», «')+'».':titleOkay===false||subOkay===false?'Заголовок или подзаголовок смещён от верхней области схемы. Переместите текстовые поля.':okay===true&&titleOkay===true&&subOkay===true?'Расположение рамок согласуется со схемой задания.':'Не удалось надёжно сопоставить все рамки; сравните размещение с образцом вручную.');
+  }else add('Слайд '+(i+1)+': Расположение по схеме',null,'Для прежнего варианта визуально сравните взаимное расположение блоков с образцом; допустимо свободное оформление.');
+ }
+ add('Внешний вид',null,'Проверьте в режиме слайд-шоу отсутствие обрезанного текста, читаемость, контраст и единый стиль. Проверка анализирует сохранённые размеры и рамки, а не экранную отрисовку, и не заменяет оценку преподавателя.');
+ return {kind:'presentation',rows};
+}
+
+async function nativeOfficeReview(file,v){
+ if(!file||!v||!['document','presentation'].includes(v.kind))throw Error('Выберите файл для текущего задания.');
+ const ext=String(file.name||'').toLowerCase().split('.').pop(),pres=v.kind==='presentation';
+ if(!(pres?['pptx','odp']:['docx','odt']).includes(ext))throw Error('Выберите '+(pres?'презентацию PPTX или ODP.':'документ DOCX или ODT.'));
+ if(pres&&typeof reviewPptEnhanced==='function')return reviewPptEnhanced(file,v);
+ if(!pres&&v.wfTask&&typeof reviewWordEnhanced==='function')return reviewWordEnhanced(file,v);
+ if(!pres&&!v.wfTask&&typeof reviewWordLegacyEnhanced==='function')return reviewWordLegacyEnhanced(file,v);
+ return nativeOfficeReviewLegacy(file,v);
+}
 function bindNativeOfficeReview(root,v,options){
  if(options?.exam||!root||!v)return;
  const materials=root.querySelector('.o13-material');if(!materials||root.querySelector('#real-office-file'))return;
- const panel=document.createElement('details');panel.className='native-office-review';panel.innerHTML='<summary>Проверить работу, созданную в настоящем '+(v.kind==='presentation'?'PowerPoint или Impress':'Word или Writer')+'</summary><p>Если решали задание в установленной программе, выберите сохранённый результат. Предварительная проверка структуры работает прямо в браузере, файл никуда не отправляется. Она не изменяет работу во встроенном редакторе и не выставляет итоговые баллы.</p><label for="real-office-file">Готовая работа ('+(v.kind==='presentation'?'PPTX или ODP':'DOCX или ODT')+')</label><input id="real-office-file" type="file" accept="'+(v.kind==='presentation'?'.pptx,.odp':'.docx,.odt')+'"><div id="real-office-check-result" role="status" aria-live="polite"></div>';
+ const panel=document.createElement('details');panel.className='native-office-review';panel.innerHTML='<summary>Проверить работу, созданную в настоящем '+(v.kind==='presentation'?'PowerPoint или Impress':'Word или Writer')+'</summary><p>Если решали задание в установленной программе, выберите сохранённый результат. Тренажёр сравнит содержимое файла с требованиями именно этого задания. Если найдёт ошибку, подскажет, что исправить. Файл проверяется в браузере, никуда не отправляется. Это учебная обратная связь, а не итоговая оценка ОГЭ.</p><label for="real-office-file">Готовая работа ('+(v.kind==='presentation'?'PPTX или ODP':'DOCX или ODT')+')</label><input id="real-office-file" type="file" accept="'+(v.kind==='presentation'?'.pptx,.odp':'.docx,.odt')+'"><div id="real-office-check-result" role="status" aria-live="polite"></div>';
  materials.after(panel);const file=panel.querySelector('#real-office-file'),result=panel.querySelector('#real-office-check-result');let seq=0;
- file.addEventListener('change',async()=>{const f=file.files?.[0],ticket=++seq;if(!f){result.textContent='';return;}result.textContent='Проверяем содержимое файла…';try{const review=await nativeOfficeReview(f,v);if(!panel.isConnected||ticket!==seq)return;result.replaceChildren();const h=document.createElement('b');h.textContent='Проверено содержимое: '+f.name;result.append(h);const ul=document.createElement('ul');for(const r of review.rows){const li=document.createElement('li');li.className='nor-'+r.state;const b=document.createElement('strong');b.textContent=(r.state==='ok'?'✓ ':r.state==='bad'?'! ':'? ')+r.label+': ';li.append(b,document.createTextNode(r.detail));ul.append(li);}result.append(ul);}catch(e){if(!panel.isConnected||ticket!==seq)return;result.textContent='Не удалось проверить файл: '+String(e.message||e).replace(/книг[ауыией]+ XLSX/gi,'офисным файлом').replace(/XLSX/g,'офисного файла');}});
+ const choose=document.createElement('button');choose.type='button';choose.className='nor-choose';choose.textContent='Выбрать файл ('+(v.kind==='presentation'?'PPTX или ODP':'DOCX или ODT')+')';panel.querySelector('label[for="real-office-file"]').replaceWith(choose);file.hidden=true;choose.addEventListener('click',()=>file.click());
+ file.addEventListener('change',async()=>{const f=file.files?.[0],ticket=++seq;if(!f)return;file.value='';result.textContent='Проверяем содержимое файла…';
+ try{
+  const review=await nativeOfficeReview(f,v);if(!panel.isConnected||ticket!==seq)return;
+  result.replaceChildren();const h=document.createElement('b');h.textContent='Проверено содержимое: '+f.name;result.append(h);
+  const rows=review.rows.filter(r=>['bad','manual','ok'].includes(r.state)),count=state=>rows.filter(r=>r.state===state).length;
+  const summary=document.createElement('p');summary.className='nor-summary';summary.textContent='Исправить: '+count('bad')+' · Проверить вручную: '+count('manual')+' · Совпадает: '+count('ok');result.append(summary);
+  const note=document.createElement('p');note.className='nor-next';note.textContent=count('bad')?'Исправь замечания в '+(v.kind==='presentation'?'PowerPoint или Impress':'Word или Writer')+', сохрани документ и выбери этот же файл ещё раз.':count('manual')?'По автоматически проверенным требованиям ошибок не найдено. Ниже указано, что ещё нужно сверить вручную.':'Все автоматически проверенные требования совпали. Сверь работу с образцом задания перед сдачей.';result.append(note);
+  for(const [state,title,icon] of [['bad','Что исправить','!'],['manual','Что проверить вручную','?'],['ok','Что получилось','✓']]){
+   const items=rows.filter(r=>r.state===state);if(!items.length)continue;
+   const box=document.createElement(state==='ok'?'details':'section');box.className='nor-group nor-group-'+state;
+   const heading=document.createElement(state==='ok'?'summary':'h4');heading.textContent=title+' ('+items.length+')';box.append(heading);if(state==='ok')box.open=!count('bad');
+   const ul=document.createElement('ul');for(const r of items){const li=document.createElement('li');li.className='nor-'+state;const b=document.createElement('strong');b.textContent=icon+' '+r.label+': ';li.append(b,document.createTextNode(r.detail));ul.append(li);}box.append(ul);result.append(box);
+  }
+  file.setAttribute('aria-describedby','real-office-check-result');
+ }catch(e){if(!panel.isConnected||ticket!==seq)return;result.textContent='Не удалось проверить файл: '+String(e.message||e).replace(/книг[ауыией]+ XLSX/gi,'офисным файлом').replace(/XLSX/g,'офисного файла')+'. Проверь формат, сохрани работу заново и повтори загрузку.';}});
 }
 const nativeOfficeOriginalVariant=officeVariant;
 officeVariant=function(index){const work=nativeOfficeOriginalVariant(index),init=work.init,v=(index&&typeof index==='object'?index:officeTopic.variants[index]);work.init=function(opts={}){const result=init.call(work,opts);bindNativeOfficeReview(typeof activeOfficeRoot==='function'?activeOfficeRoot(opts):document.getElementById('o13-root'),v,opts);return result;};return work;};
